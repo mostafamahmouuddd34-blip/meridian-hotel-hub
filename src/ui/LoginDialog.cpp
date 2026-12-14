@@ -7,6 +7,8 @@
 #include <QFormLayout>
 #include <QHBoxLayout>
 #include <QLineEdit>
+#include <QCoreApplication>
+#include <QFileInfo>
 #include <QSettings>
 #include <QShortcut>
 #include <QSpinBox>
@@ -45,11 +47,19 @@ LoginDialog::LoginDialog(QWidget *parent) : QDialog(parent)
     m_serverBox = new QWidget;
     auto *server = new QFormLayout(m_serverBox);
     server->setContentsMargins(0, 0, 0, 0);
-    m_host = new QLineEdit(s.value(QStringLiteral("db/host"), QStringLiteral("localhost")).toString());
+    // server.ini next to the program (shipped to the office computers) says where the shared database is;
+    // without it, the last server used on this computer, else this computer.
+    QSettings shipped(serverFile(), QSettings::IniFormat);
+    const bool hasFile = QFileInfo::exists(serverFile());
+    auto pick = [&](const char *fileKey, const char *userKey, const QVariant &fallback) {
+        return hasFile && shipped.contains(QLatin1String(fileKey)) ? shipped.value(QLatin1String(fileKey))
+                                                                   : s.value(QLatin1String(userKey), fallback);
+    };
+    m_host = new QLineEdit(pick("database/host", "db/host", QStringLiteral("localhost")).toString());
     m_port = new QSpinBox;
     m_port->setRange(1, 65535);
-    m_port->setValue(s.value(QStringLiteral("db/port"), 5432).toInt());
-    m_database = new QLineEdit(s.value(QStringLiteral("db/name"), QStringLiteral("meridian")).toString());
+    m_port->setValue(pick("database/port", "db/port", 5432).toInt());
+    m_database = new QLineEdit(pick("database/name", "db/name", QStringLiteral("meridian")).toString());
     server->addRow(Ui::fieldLabel(QStringLiteral("Server")), m_host);
     server->addRow(Ui::fieldLabel(QStringLiteral("Port")), m_port);
     server->addRow(Ui::fieldLabel(QStringLiteral("Database")), m_database);
@@ -141,5 +151,16 @@ void LoginDialog::trySignIn()
     s.setValue(QStringLiteral("db/host"), c.host);
     s.setValue(QStringLiteral("db/port"), c.port);
     s.setValue(QStringLiteral("db/name"), c.database);
+    if (QFileInfo::exists(serverFile())) {   // keep the shipped file in step if the server was changed here
+        QSettings shipped(serverFile(), QSettings::IniFormat);
+        shipped.setValue(QStringLiteral("database/host"), c.host);
+        shipped.setValue(QStringLiteral("database/port"), c.port);
+        shipped.setValue(QStringLiteral("database/name"), c.database);
+    }
     accept();
+}
+
+QString LoginDialog::serverFile()
+{
+    return QCoreApplication::applicationDirPath() + QStringLiteral("/server.ini");
 }

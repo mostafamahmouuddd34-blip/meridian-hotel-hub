@@ -3,7 +3,9 @@
 #include "data/Database.h"
 #include "data/PgRepositories.h"
 #include "ui/CreateAccountDialog.h"
+#include "ui/LoginDialog.h"
 #include "ui/MainWindow.h"
+#include <QFileInfo>
 #include "ui/PasswordDialogs.h"
 #include "ui/pages/AddOptionsPage.h"
 #include <QDialog>
@@ -93,7 +95,7 @@ private slots:
     }
     void operations() { openAllPages(QStringLiteral("nour"), Team::Operations); }
     void sales() { openAllPages(QStringLiteral("salma"), Team::Sales); }
-    void manager() { openAllPages(QStringLiteral("ahmed"), Team::Manager); }
+    void manager() { openAllPages(QStringLiteral("mustafa"), Team::Manager); }
 
     void openNamed(const QString &login)
     {
@@ -104,6 +106,27 @@ private slots:
         c.user = login;
         c.password = creds.value(QStringLiteral("staff/") + login).toString();
         Database::open(c, login);
+    }
+
+    // An office computer gets server.ini next to the program: the sign-in screen must use it.
+    void serverFileGivesTheDatabaseAddress()
+    {
+        const QString file = LoginDialog::serverFile();
+        QVERIFY(!QFileInfo::exists(file));
+        {
+            QSettings ini(file, QSettings::IniFormat);
+            ini.setValue(QStringLiteral("database/host"), QStringLiteral("192.168.1.6"));
+            ini.setValue(QStringLiteral("database/port"), 5432);
+            ini.setValue(QStringLiteral("database/name"), QStringLiteral("meridian"));
+        }
+        {
+            LoginDialog d;
+            QCOMPARE(d.settings().host, QStringLiteral("192.168.1.6"));
+            QCOMPARE(d.settings().database, QStringLiteral("meridian"));
+        }
+        QFile::remove(file);
+        LoginDialog d;   // without the file: this computer
+        QVERIFY(d.settings().host != QStringLiteral("192.168.1.6"));
     }
 
     void editDealDialogOpens()
@@ -120,11 +143,11 @@ private slots:
         if (!signIn(salesLogin))
             QSKIP("Database not reachable.");
         // a quoted event of our own to edit
-        openNamed(QStringLiteral("ahmed"));
+        openNamed(QStringLiteral("mustafa"));
         openNamed(QStringLiteral("nour"));
         int eventId = 0;
         {
-            PgRepositories mgr(QStringLiteral("ahmed")), ops(QStringLiteral("nour")), sales;
+            PgRepositories mgr(QStringLiteral("mustafa")), ops(QStringLiteral("nour")), sales;
             EventDraft d;
             d.client = QStringLiteral("UI Test Client %1").arg(QDateTime::currentMSecsSinceEpoch());
             d.name = QStringLiteral("Edit Deal UI Test");
@@ -175,8 +198,8 @@ private slots:
             edit->click();
             QVERIFY(opened);
         }
-        PgRepositories(QStringLiteral("ahmed")).cancelEvent(eventId, QStringLiteral("UI test finished"));
-        Database::close(QStringLiteral("ahmed"));
+        PgRepositories(QStringLiteral("mustafa")).cancelEvent(eventId, QStringLiteral("UI test finished"));
+        Database::close(QStringLiteral("mustafa"));
         Database::close(QStringLiteral("nour"));
         Database::close();
     }
@@ -271,12 +294,12 @@ private slots:
         }
         {   // wrong Manager password
             CreateAccountDialog d(server);
-            fill(d, QStringLiteral("ahmed"), QStringLiteral("wrong-password"));
+            fill(d, QStringLiteral("mustafa"), QStringLiteral("wrong-password"));
             QVERIFY(errorShown(d));
         }
         {   // Manager approves: the new person can sign in
             CreateAccountDialog d(server);
-            fill(d, QStringLiteral("ahmed"), creds.value(QStringLiteral("staff/ahmed")).toString());
+            fill(d, QStringLiteral("mustafa"), creds.value(QStringLiteral("staff/mustafa")).toString());
             QCOMPARE(d.createdLogin(), login);
             ConnectionSettings c = server;
             c.user = login;
@@ -316,7 +339,7 @@ private slots:
         };
         QVERIFY(forgot(QStringLiteral("salma"), creds.value(QStringLiteral("staff/salma")).toString(), QStringLiteral("forgot-pw-1")));
         QVERIFY(!canSignIn(QStringLiteral("forgot-pw-1")));
-        QVERIFY(!forgot(QStringLiteral("ahmed"), creds.value(QStringLiteral("staff/ahmed")).toString(), QStringLiteral("forgot-pw-1")));
+        QVERIFY(!forgot(QStringLiteral("mustafa"), creds.value(QStringLiteral("staff/mustafa")).toString(), QStringLiteral("forgot-pw-1")));
         QVERIFY(canSignIn(QStringLiteral("forgot-pw-1")));
 
         // ---- Change my password (signed in): needs the current password
@@ -348,8 +371,8 @@ private slots:
 
         // tidy up: delete the test account
         ConnectionSettings boss = server;
-        boss.user = QStringLiteral("ahmed");
-        boss.password = creds.value(QStringLiteral("staff/ahmed")).toString();
+        boss.user = QStringLiteral("mustafa");
+        boss.password = creds.value(QStringLiteral("staff/mustafa")).toString();
         Database::open(boss, QStringLiteral("cleanup"));
         {
             PgRepositories repo(QStringLiteral("cleanup"));

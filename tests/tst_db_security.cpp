@@ -58,7 +58,7 @@ private slots:
         if (!QFile::exists(QStringLiteral(MERIDIAN_DEV_CREDENTIALS)))
             QSKIP("No dev credentials: run scripts/setup-db.ps1 first.");
         QVERIFY(Database::driverAvailable());
-        for (const char *u : {"ahmed", "nour", "salma"}) {
+        for (const char *u : {"mustafa", "nour", "salma"}) {
             try {
                 openAs(QString::fromLatin1(u));
             } catch (const DomainError &e) {
@@ -68,13 +68,13 @@ private slots:
     }
     void cleanupTestCase()
     {
-        for (const char *u : {"ahmed", "nour", "salma"})
+        for (const char *u : {"mustafa", "nour", "salma"})
             Database::close(QString::fromLatin1(u));
     }
 
     void teamsResolveFromGroupRoles()
     {
-        QCOMPARE(PgRepositories(QStringLiteral("ahmed")).currentStaff().team, Team::Manager);
+        QCOMPARE(PgRepositories(QStringLiteral("mustafa")).currentStaff().team, Team::Manager);
         QCOMPARE(PgRepositories(QStringLiteral("nour")).currentStaff().team, Team::Operations);
         QCOMPARE(PgRepositories(QStringLiteral("salma")).currentStaff().team, Team::Sales);
     }
@@ -105,7 +105,7 @@ private slots:
 
     void nobodyWritesTablesDirectly()
     {
-        QVERIFY(!tryExec(QStringLiteral("ahmed"), QStringLiteral("UPDATE app.events SET status = 'booked'")).isEmpty());
+        QVERIFY(!tryExec(QStringLiteral("mustafa"), QStringLiteral("UPDATE app.events SET status = 'booked'")).isEmpty());
         QVERIFY(!tryExec(QStringLiteral("nour"), QStringLiteral("INSERT INTO app.activity_log(team, kind, summary) VALUES ('x','x','x')")).isEmpty());
         QVERIFY(!tryExec(QStringLiteral("salma"), QStringLiteral("DELETE FROM app.hotel_options")).isEmpty());
     }
@@ -129,7 +129,7 @@ private slots:
 
     void deleteStaff()
     {
-        PgRepositories mgr(QStringLiteral("ahmed"));
+        PgRepositories mgr(QStringLiteral("mustafa"));
         const QString login = QStringLiteral("del%1").arg(QDateTime::currentMSecsSinceEpoch() % 10000000);
         Staff s;
         s.login = login;
@@ -140,14 +140,14 @@ private slots:
         // only a Manager may delete, and not themselves
         QVERIFY(!tryExec(QStringLiteral("nour"), QStringLiteral("SELECT app.delete_staff(%1)").arg(id)).isEmpty());
         QVERIFY(!tryExec(QStringLiteral("salma"), QStringLiteral("SELECT app.delete_staff(%1)").arg(id)).isEmpty());
-        QVERIFY(!tryExec(QStringLiteral("ahmed"), QStringLiteral("SELECT app.delete_staff(app.me())")).isEmpty());
+        QVERIFY(!tryExec(QStringLiteral("mustafa"), QStringLiteral("SELECT app.delete_staff(app.me())")).isEmpty());
 
         mgr.deleteStaff(id);
         bool listed = false;
         for (const Staff &x : mgr.allStaff())
             listed |= x.id == id;
         QVERIFY(!listed);                                     // gone from the lists
-        QCOMPARE(scalar(QStringLiteral("ahmed"), QStringLiteral("SELECT count(*) FROM pg_roles WHERE rolname = '%1'").arg(login)), 0);   // login removed
+        QCOMPARE(scalar(QStringLiteral("mustafa"), QStringLiteral("SELECT count(*) FROM pg_roles WHERE rolname = '%1'").arg(login)), 0);   // login removed
         QVERIFY_THROWS_EXCEPTION(DomainError, mgr.deleteStaff(id));   // already deleted
 
         // the sign-in name can be used again
@@ -158,7 +158,7 @@ private slots:
 
     void fullWorkflow()
     {
-        PgRepositories mgr(QStringLiteral("ahmed")), ops(QStringLiteral("nour")), sales(QStringLiteral("salma"));
+        PgRepositories mgr(QStringLiteral("mustafa")), ops(QStringLiteral("nour")), sales(QStringLiteral("salma"));
 
         // 1. Manager sends the event
         EventDraft d;
@@ -263,7 +263,7 @@ private slots:
     // The client takes only one of the hotels, for part of the event.
     void dealWithSomeHotelsAndNights()
     {
-        PgRepositories mgr(QStringLiteral("ahmed")), ops(QStringLiteral("nour")), sales(QStringLiteral("salma"));
+        PgRepositories mgr(QStringLiteral("mustafa")), ops(QStringLiteral("nour")), sales(QStringLiteral("salma"));
         EventDraft d;
         d.client = QStringLiteral("Test Client %1").arg(QDateTime::currentMSecsSinceEpoch());
         d.name = QStringLiteral("Partial Dates Test Expo");

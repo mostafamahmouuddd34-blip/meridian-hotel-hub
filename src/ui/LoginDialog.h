@@ -13,6 +13,7 @@ class LoginDialog : public QDialog {
 public:
     explicit LoginDialog(QWidget *parent = nullptr);
     ConnectionSettings settings() const;
+    static QString serverFile();   // server.ini next to the program, if present
 private:
     void trySignIn();
     QLineEdit *m_user;

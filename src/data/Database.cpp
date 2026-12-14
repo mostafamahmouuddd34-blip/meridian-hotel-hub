@@ -48,7 +48,10 @@ void Database::open(const ConnectionSettings &s, const QString &name)
             msg = QStringLiteral("Your access has been switched off. Ask the Manager.");
         else if (raw.contains(QLatin1String("Connection refused")) || raw.contains(QLatin1String("could not connect"))
                  || raw.contains(QLatin1String("timeout")))
-            msg = QStringLiteral("Cannot reach the database server at %1:%2. Is it running?").arg(s.host).arg(s.port);
+            msg = (s.host == QLatin1String("localhost") || s.host == QLatin1String("127.0.0.1"))
+                      ? QStringLiteral("Cannot reach the database server at %1:%2. Is it running?").arg(s.host).arg(s.port)
+                      : QStringLiteral("Cannot reach the main Meridian computer (%1). Make sure it is switched on and "
+                                       "connected to the office network.").arg(s.host);
         else
             msg = raw;
         db = QSqlDatabase();

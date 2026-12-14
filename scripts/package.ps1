@@ -46,6 +46,28 @@ if (Test-Path $zip) { Remove-Item $zip }
 $zipStage = Join-Path $env:TEMP "meridian-zip-$stamp\Meridian Hotel Operations Hub"
 Copy-Item $out $zipStage -Recurse
 Compress-Archive -Path $zipStage -DestinationPath $zip
+
+# Zip for the other office computers: same program, plus server.ini pointing at this computer
+# (where the shared database runs) and a one-click desktop shortcut maker.
+$ip = (Get-NetIPAddress -AddressFamily IPv4 | Where-Object {
+        $_.IPAddress -notmatch '^(127\.|169\.254\.)' -and $_.InterfaceAlias -notmatch 'vEthernet|Loopback|VirtualBox|VMware' -and $_.PrefixOrigin -ne 'WellKnown'
+      } | Sort-Object InterfaceMetric | Select-Object -First 1).IPAddress
+if ($ip) {
+    Set-Content -Path "$zipStage\server.ini" -Encoding ascii -Value @(
+        '; Where the shared Meridian database is: the main office computer.',
+        '; If that computer gets a new address, change host= below (or press Ctrl+Shift+S on the sign-in screen).',
+        '[database]', "host=$ip", 'port=5432', 'name=meridian')
+    Set-Content -Path "$zipStage\Add desktop icon.cmd" -Encoding ascii -Value @(
+        '@echo off',
+        'rem Creates a "Meridian Hotel Operations Hub" icon on this computer''s desktop.',
+        'powershell -NoProfile -ExecutionPolicy Bypass -Command "$exe = Join-Path ''%~dp0'' ''Meridian Hotel Operations Hub.exe''; $w = New-Object -ComObject WScript.Shell; $s = $w.CreateShortcut([IO.Path]::Combine($w.SpecialFolders(''Desktop''), ''Meridian Hotel Operations Hub.lnk'')); $s.TargetPath = $exe; $s.WorkingDirectory = ''%~dp0''; $s.IconLocation = $exe + '',0''; $s.Save()"',
+        'echo Done. Open Meridian from the icon on your desktop.',
+        'pause')
+    $officeZip = Join-Path $zipDir 'Meridian-for-office-computers.zip'
+    if (Test-Path $officeZip) { Remove-Item $officeZip }
+    Compress-Archive -Path $zipStage -DestinationPath $officeZip
+    Write-Host "Office zip: $officeZip (database at $ip)"
+}
 Remove-Item (Split-Path $zipStage) -Recurse -Force
 
 # Remove older versions that are not in use (a running copy keeps its folder until it closes)

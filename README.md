@@ -87,3 +87,11 @@ Each employee has their own PostgreSQL login in one group role: `ops_team`, `sal
 - `Working app/`: an older browser prototype, kept for reference only.
 
 Sample data only. Companies, hotels, people and GTBeds references are fictional.
+
+## Using Meridian on other office computers
+The database runs on the main computer (this one); the other computers connect to it over the office network.
+1. On the main computer run `scripts\package.ps1`. It also makes `D:\Builds\MeridianHub\package\Meridian-for-office-computers.zip`, whose `server.ini` holds this computer's network address.
+2. Copy that zip to the other computer, right-click it, choose **Extract All**, and pick a folder such as `C:\Meridian`.
+3. In the extracted folder double-click **Add desktop icon.cmd**, then open Meridian from the desktop icon and sign in.
+The main computer must be switched on, with the database running, while others work. If its network address changes, edit `host=` in `server.ini` (or press Ctrl+Shift+S on the sign-in screen).
+Network access is limited to the 192.168.1.x office network (PostgreSQL `pg_hba.conf` and the Windows Firewall rule "Meridian database (office network)"); the `postgres` admin account cannot sign in from the network.
