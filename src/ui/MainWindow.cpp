@@ -1,5 +1,4 @@
 #include "ui/MainWindow.h"
-#include "ui/PasswordDialogs.h"
 #include "ui/Widgets.h"
 #include "ui/pages/AccessPage.h"
 #include "ui/pages/AddOptionsPage.h"
@@ -95,14 +94,6 @@ QWidget *MainWindow::buildSidebar()
     connect(out, &QPushButton::clicked, this, [this] {
         QApplication::exit(kSignOutExitCode);
     });
-    auto *pw = new QPushButton(QStringLiteral("Change password"));
-    pw->setObjectName(QStringLiteral("signOutButton"));
-    pw->setCursor(Qt::PointingHandCursor);
-    connect(pw, &QPushButton::clicked, this, [this] {
-        ChangePasswordDialog dlg(m_ctx, this);
-        dlg.exec();
-    });
-    bl->addWidget(pw, 0, Qt::AlignLeft);
     bl->addWidget(out, 0, Qt::AlignLeft);
     who->addWidget(box);
     l->addLayout(who);

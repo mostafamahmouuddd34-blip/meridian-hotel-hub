@@ -49,7 +49,7 @@ Sign in with a name from the table below and its password from the ini file.
 
 To use a database on another computer, press **Ctrl+Shift+S** on the sign-in window to show the server settings.
 
-On the sign-in window, **Create a new account** and **Forgot password?** both need a Manager to approve with their own sign-in name and password. Once signed in, anyone can click **Change password** under their name.
+On the sign-in window, **Create a new account** and **Forgot password?** both need a Manager to approve with their own sign-in name and password. The Manager can also reset any password on **Access and roles**.
 
 ## For developers
 
