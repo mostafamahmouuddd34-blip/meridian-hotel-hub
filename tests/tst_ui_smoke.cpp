@@ -5,6 +5,8 @@
 #include "ui/CreateAccountDialog.h"
 #include "ui/MainWindow.h"
 #include "ui/PasswordDialogs.h"
+#include "ui/pages/AddOptionsPage.h"
+#include <QDoubleSpinBox>
 #include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
@@ -90,6 +92,59 @@ private slots:
     void operations() { openAllPages(QStringLiteral("nour"), Team::Operations); }
     void sales() { openAllPages(QStringLiteral("salma"), Team::Sales); }
     void manager() { openAllPages(QStringLiteral("ahmed"), Team::Manager); }
+
+    void addHotelWithForm()
+    {
+        if (!signIn(QStringLiteral("nour")))
+            QSKIP("Database not reachable.");
+        const QString hotel = QStringLiteral("Form Test Hotel %1").arg(QDateTime::currentMSecsSinceEpoch() % 100000);
+        {
+            AppContext ctx;
+            ctx.signIn();
+            MainWindow w(ctx);
+            w.show();
+            w.navigate(Page::AddOptions, 1);   // Digital Health Berlin: still open for options
+            AddOptionsPage *page = w.findChild<AddOptionsPage *>();
+            QVERIFY(page);
+            QLineEdit *name = nullptr;
+            for (auto *e : page->findChildren<QLineEdit *>())
+                if (e->placeholderText().startsWith(QLatin1String("Hotel name")))
+                    name = e;
+            QDoubleSpinBox *net = nullptr;
+            for (auto *s : page->findChildren<QDoubleSpinBox *>())
+                if (s->prefix().contains(QChar(0x20AC)))
+                    net = s;
+            QVERIFY(name && net);
+
+            // empty form is refused
+            m_errors.clear();
+            for (auto *b : page->findChildren<QPushButton *>())
+                if (b->text() == QLatin1String("Add hotel"))
+                    b->click();
+            bool found = false;
+            for (const auto &o : ctx.options->options(1))
+                found |= o.hotel.isEmpty();
+            QVERIFY(!found);
+
+            name->setText(hotel);
+            net->setValue(155.5);
+            for (auto *b : page->findChildren<QPushButton *>())
+                if (b->text() == QLatin1String("Add hotel"))
+                    b->click();
+            QVERIFY2(m_errors.isEmpty(), qPrintable(m_errors.join(QLatin1Char('|'))));
+            int id = 0;
+            for (const auto &o : ctx.options->options(1))
+                if (o.hotel == hotel) {
+                    id = o.id;
+                    QCOMPARE(o.netRate, 155.5);
+                    QVERIFY(!o.submitted);
+                }
+            QVERIFY(id > 0);
+            QVERIFY(name->text().isEmpty());   // form cleared for the next hotel
+            ctx.options->removeOption(id);     // tidy up
+        }
+        Database::close();
+    }
 
     void createAccountNeedsManagerApproval()
     {

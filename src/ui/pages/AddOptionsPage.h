@@ -4,10 +4,13 @@
 #include "ui/Widgets.h"
 
 class QComboBox;
+class QDateEdit;
+class QDoubleSpinBox;
+class QLineEdit;
+class QSpinBox;
 class QTableView;
-class QListWidget;
 
-// Operations: add hotel options found in GTBeds (manual rows or CSV import), attach export files, submit.
+// Operations: type each hotel found in GTBeds into a form, see the list for the event, submit to Sales.
 class AddOptionsPage : public PageView {
     Q_OBJECT
 public:
@@ -17,18 +20,31 @@ public:
 private:
     int currentEventId() const;
     void loadEvent();
-    bool save();
+    void clearForm();
+    void editSelected();
+    void saveForm();
+    void removeSelected();
     void submit();
-    void importCsv();
-    void attachFile();
-    void saveFileCopy();
+    HotelOption selectedOption() const;
     AppContext &m_ctx;
     QComboBox *m_event;
     QLabel *m_summary;
-    QLabel *m_message;
-    OptionDraftModel *m_model;
+    // form
+    QLabel *m_formTitle;
+    QLineEdit *m_hotel, *m_roomType, *m_ref, *m_cancellation;
+    QComboBox *m_stars, *m_board;
+    QDoubleSpinBox *m_distance, *m_net;
+    QSpinBox *m_rooms;
+    QDateEdit *m_validUntil;
+    QPushButton *m_saveBtn, *m_cancelEditBtn;
+    QLabel *m_formMessage;
+    int m_editingId = 0;
+    // list
+    RowTableModel *m_model;
     QTableView *m_table;
-    QListWidget *m_files;
-    QVector<AttachedFile> m_fileList;
+    QVector<HotelOption> m_options;
+    QLabel *m_message;
+    QPushButton *m_submitBtn;
+    Event m_eventInfo;
     bool m_loading = false;
 };
