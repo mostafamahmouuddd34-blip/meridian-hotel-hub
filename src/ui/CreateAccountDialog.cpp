@@ -1,15 +1,12 @@
 #include "ui/CreateAccountDialog.h"
 #include "application/Services.h"
 #include "data/PgRepositories.h"
+#include "ui/PasswordDialogs.h"
 #include "ui/Widgets.h"
-#include <QApplication>
 #include <QComboBox>
+#include <QGridLayout>
 #include <QHBoxLayout>
 #include <QLineEdit>
-
-namespace {
-const QString kApprovalConnection = QStringLiteral("account-approval");
-}
 
 CreateAccountDialog::CreateAccountDialog(const ConnectionSettings &server, QWidget *parent)
     : QDialog(parent), m_server(server)
@@ -104,32 +101,15 @@ void CreateAccountDialog::create()
         return;
     }
 
-    ConnectionSettings c = m_server;
-    c.user = m_managerUser->text().trimmed().toLower();
-    c.password = m_managerPassword->text();
-
     Staff s;
     s.fullName = m_fullName->text().trimmed();
     s.login = m_login->text().trimmed().toLower();
     s.email = m_email->text().trimmed();
     s.team = static_cast<Team>(m_team->currentData().toInt());
 
-    QApplication::setOverrideCursor(Qt::WaitCursor);
-    QString error;
-    try {
-        Database::open(c, kApprovalConnection);
-        PgRepositories repo(kApprovalConnection);
-        const Staff manager = repo.currentStaff();
-        if (manager.team != Team::Manager)
-            throw DomainError(QStringLiteral("Only a Manager can approve a new account. %1 is not a Manager.").arg(c.user));
-        Session session(manager);
-        AccessService access(session, repo);
-        access.createStaff(s, m_password->text());
-    } catch (const DomainError &e) {
-        error = e.message();
-    }
-    Database::close(kApprovalConnection);
-    QApplication::restoreOverrideCursor();
+    const QString pw = m_password->text();
+    const QString error = runWithManagerApproval(m_server, m_managerUser->text(), m_managerPassword->text(),
+                                                 [&](AccessService &a) { a.createStaff(s, pw); });
     m_managerPassword->clear();
 
     if (!error.isEmpty()) {

@@ -137,7 +137,7 @@ void BookingPage::refresh()
     // Cost-above-quote alerts
     Ui::clearLayout(m_alerts);
     for (const auto &b : m_bookings) {
-        if (b.status != QLatin1String("confirmed") || !b.costAboveQuote())
+        if (!b.needsCostAlert())
             continue;
         auto *a = Ui::card(QStringLiteral("alertCard"));
         auto *al = new QVBoxLayout(a);

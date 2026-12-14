@@ -62,6 +62,11 @@ void PgRepositories::resetPassword(int staffId, const QString &password)
     run(QStringLiteral("SELECT app.reset_password(:s, :p)"), {{":s", staffId}, {":p", password}});
 }
 
+void PgRepositories::changeOwnPassword(const QString &password)
+{
+    run(QStringLiteral("SELECT app.change_my_password(:p)"), {{":p", password}});
+}
+
 // ------------------------------------------------------------------ events
 int PgRepositories::sendEvent(const EventDraft &d)
 {
@@ -310,7 +315,7 @@ QVector<Booking> PgRepositories::bookings()
     auto q = run(QStringLiteral(
         "SELECT b.id, b.event_id, e.name, c.name, e.check_in, e.check_out, b.hotel_name, b.room_type, b.rooms, "
         "b.quoted_net, b.status, b.gtbeds_booking_ref, b.hotel_confirmation, coalesce(b.booked_net, -1), "
-        "b.free_cancel_until, b.gtbeds_pay_by, b.guest_names, b.note "
+        "b.free_cancel_until, b.gtbeds_pay_by, b.guest_names, b.note, (e.status = 'cancelled') "
         "FROM app.bookings b JOIN app.events e ON e.id = b.event_id JOIN app.clients c ON c.id = e.client_id "
         "ORDER BY (b.status = 'to_book') DESC, e.check_in, b.id"));
     QVector<Booking> out;
@@ -334,6 +339,7 @@ QVector<Booking> PgRepositories::bookings()
         b.gtbedsPayBy = q.value(15).toDate();
         b.guestNames = q.value(16).toString();
         b.note = q.value(17).toString();
+        b.eventCancelled = q.value(18).toBool();
         out << b;
     }
     return out;

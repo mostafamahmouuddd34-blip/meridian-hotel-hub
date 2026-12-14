@@ -138,6 +138,10 @@ public:
     void changeTeam(int staffId, Team team);
     void setActive(int staffId, bool active);
     void resetPassword(int staffId, const QString &password);
+    // Manager resets the password of the person with this sign-in name ("Forgot password?").
+    void resetPasswordFor(const QString &login, const QString &password);
+    // Any signed-in person changes their own password.
+    void changeMyPassword(const QString &password, const QString &confirm);
 private:
     const Session &m_session;
     IStaffRepository &m_staff;

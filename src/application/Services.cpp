@@ -431,7 +431,7 @@ QVector<Booking> FinanceService::costAlerts()
     m_session.require({Team::Manager});
     QVector<Booking> out;
     for (const auto &b : m_bookings.bookings())
-        if (b.status == QLatin1String("confirmed") && b.costAboveQuote())
+        if (b.needsCostAlert())
             out << b;
     return out;
 }
@@ -586,4 +586,27 @@ void AccessService::resetPassword(int staffId, const QString &password)
     if (password.size() < 8)
         throw DomainError(QStringLiteral("Password must be at least 8 characters."));
     m_staff.resetPassword(staffId, password);
+}
+
+void AccessService::resetPasswordFor(const QString &login, const QString &password)
+{
+    m_session.require({Team::Manager});
+    const QString name = login.trimmed().toLower();
+    for (const Staff &s : m_staff.allStaff()) {
+        if (s.login == name) {
+            resetPassword(s.id, password);
+            return;
+        }
+    }
+    throw DomainError(QStringLiteral("There is no account with the sign-in name \"%1\".").arg(name));
+}
+
+void AccessService::changeMyPassword(const QString &password, const QString &confirm)
+{
+    m_session.require({Team::Operations, Team::Sales, Team::Manager});
+    if (password.size() < 8)
+        throw DomainError(QStringLiteral("The new password must be at least 8 characters."));
+    if (password != confirm)
+        throw DomainError(QStringLiteral("The two new passwords are not the same."));
+    m_staff.changeOwnPassword(password);
 }

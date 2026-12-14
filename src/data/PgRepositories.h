@@ -21,6 +21,7 @@ public:
     void changeTeam(int staffId, Team team) override;
     void setActive(int staffId, bool active) override;
     void resetPassword(int staffId, const QString &password) override;
+    void changeOwnPassword(const QString &password) override;
 
     // IEventRepository
     int sendEvent(const EventDraft &d) override;

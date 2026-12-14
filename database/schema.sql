@@ -566,9 +566,19 @@ BEGIN
   PERFORM log_activity('password_reset', NULL, format('Reset password for %s', st.full_name), false);
 END $$;
 
+-- Any staff member changes their OWN password (the app checks the current password first).
+CREATE FUNCTION change_my_password(p_password text) RETURNS void
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = app, pg_temp AS $$
+BEGIN
+  IF me() IS NULL THEN RAISE EXCEPTION 'Your account is not an active staff member.' USING ERRCODE = '42501'; END IF;
+  IF length(coalesce(p_password, '')) < 8 THEN RAISE EXCEPTION 'Password must be at least 8 characters.'; END IF;
+  EXECUTE format('ALTER ROLE %I PASSWORD %L', session_user, p_password);
+  PERFORM log_activity('password_changed', NULL, 'Changed their own password', false);
+END $$;
+
 -- ------------------------------------------------------------------ function permissions
 REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA app FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION my_team(), me() TO ops_team, sales_team, manager_team;
+GRANT EXECUTE ON FUNCTION my_team(), me(), change_my_password(text) TO ops_team, sales_team, manager_team;
 GRANT EXECUTE ON FUNCTION send_event(text,text,text,text,date,date,int,text,int,numeric,numeric,date,text,int,int),
                           cancel_event(int,text), record_payment(text,int,int,numeric,date,text,text),
                           create_staff(text,text,text,text,text), change_team(int,text),

@@ -4,6 +4,7 @@
 #include "data/PgRepositories.h"
 #include "ui/CreateAccountDialog.h"
 #include "ui/MainWindow.h"
+#include "ui/PasswordDialogs.h"
 #include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
@@ -112,7 +113,7 @@ private slots:
                 if (b->text() == QLatin1String("Create account"))
                     b->click();
         };
-        auto errorShown = [](CreateAccountDialog &d) {
+        auto errorShown = [](QWidget &d) {
             for (auto *l : d.findChildren<QLabel *>())
                 if (l->objectName() == QLatin1String("errorText") && !l->isHidden() && !l->text().isEmpty())
                     return true;
@@ -141,6 +142,66 @@ private slots:
             QCOMPARE(PgRepositories(QStringLiteral("newcomer")).currentStaff().team, Team::Operations);
             Database::close(QStringLiteral("newcomer"));
         }
+
+        // ---- Forgot password: needs a Manager
+        auto forgot = [&](const QString &approver, const QString &approverPw, const QString &newPw) -> bool {
+            ForgotPasswordDialog d(server, login);
+            auto edits = d.findChildren<QLineEdit *>();
+            if (edits.size() != 5)   // login, new, confirm, manager name, manager password
+                qFatal("ForgotPasswordDialog layout changed");
+            edits[1]->setText(newPw);
+            edits[2]->setText(newPw);
+            edits[3]->setText(approver);
+            edits[4]->setText(approverPw);
+            for (auto *b : d.findChildren<QPushButton *>())
+                if (b->text() == QLatin1String("Change password"))
+                    b->click();
+            return errorShown(d);
+        };
+        auto canSignIn = [&](const QString &pw) {
+            ConnectionSettings c = server;
+            c.user = login;
+            c.password = pw;
+            try {
+                Database::open(c, QStringLiteral("probe"));
+            } catch (const DomainError &) {
+                Database::close(QStringLiteral("probe"));
+                return false;
+            }
+            Database::close(QStringLiteral("probe"));
+            return true;
+        };
+        QVERIFY(forgot(QStringLiteral("salma"), creds.value(QStringLiteral("staff/salma")).toString(), QStringLiteral("forgot-pw-1")));
+        QVERIFY(!canSignIn(QStringLiteral("forgot-pw-1")));
+        QVERIFY(!forgot(QStringLiteral("ahmed"), creds.value(QStringLiteral("staff/ahmed")).toString(), QStringLiteral("forgot-pw-1")));
+        QVERIFY(canSignIn(QStringLiteral("forgot-pw-1")));
+
+        // ---- Change my password (signed in): needs the current password
+        ConnectionSettings me = server;
+        me.user = login;
+        me.password = QStringLiteral("forgot-pw-1");
+        Database::open(me);
+        {
+            AppContext ctx;
+            ctx.signIn();
+            auto change = [&](const QString &current, const QString &newPw) {
+                ChangePasswordDialog d(ctx);
+                auto edits = d.findChildren<QLineEdit *>();
+                QCOMPARE(edits.size(), 3);
+                edits[0]->setText(current);
+                edits[1]->setText(newPw);
+                edits[2]->setText(newPw);
+                for (auto *b : d.findChildren<QPushButton *>())
+                    if (b->text() == QLatin1String("Change password"))
+                        b->click();
+            };
+            change(QStringLiteral("not-my-password"), QStringLiteral("changed-pw-2"));
+            QVERIFY(!canSignIn(QStringLiteral("changed-pw-2")));
+            change(QStringLiteral("forgot-pw-1"), QStringLiteral("changed-pw-2"));
+            QVERIFY(canSignIn(QStringLiteral("changed-pw-2")));
+            QVERIFY(!canSignIn(QStringLiteral("forgot-pw-1")));
+        }
+        Database::close();
     }
 };
 

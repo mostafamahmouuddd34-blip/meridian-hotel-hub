@@ -23,7 +23,9 @@ struct FakeRepo : IStaffRepository, IEventRepository, IOptionRepository, IQuotat
     int createStaff(const Staff &, const QString &) override { return 99; }
     void changeTeam(int, Team) override {}
     void setActive(int, bool) override {}
-    void resetPassword(int, const QString &) override {}
+    void resetPassword(int id, const QString &) override { lastReset = id; }
+    void changeOwnPassword(const QString &) override { ++ownChanged; }
+    int lastReset = 0, ownChanged = 0;
     // events
     int sendEvent(const EventDraft &) override { return ++sent; }
     QVector<Event> events() override { return ev; }
@@ -93,6 +95,20 @@ private slots:
         QCOMPARE(t.sell, 34550.4);   // (30*179.36 + 20*162.84) * 4
         QCOMPARE(t.cost, 29280.0);   // (30*152 + 20*138) * 4
         QVERIFY(qAbs(t.marginPct() - 15.2542) < 0.001);
+    }
+
+    void costAlertOnlyForLiveEvents()
+    {
+        Booking b;
+        b.status = QStringLiteral("confirmed");
+        b.quotedNet = 205;
+        b.bookedNet = 210;
+        QVERIFY(b.needsCostAlert());
+        b.eventCancelled = true;
+        QVERIFY(!b.needsCostAlert());
+        b.eventCancelled = false;
+        b.bookedNet = 205;
+        QVERIFY(!b.needsCostAlert());
     }
 
     // ---------------- permissions matrix (CLAUDE.md)
@@ -232,6 +248,27 @@ private slots:
         Session nobody;
         EventService none(nobody, repo, repo);
         QVERIFY_THROWS_EXCEPTION(DomainError, none.events());
+    }
+
+    void passwordRules()
+    {
+        FakeRepo repo;
+        Session ops(person(2, Team::Operations)), mgr(person(1, Team::Manager)), nobody;
+        AccessService opsAccess(ops, repo), mgrAccess(mgr, repo), noAccess(nobody, repo);
+
+        // anyone signed in changes their own password
+        opsAccess.changeMyPassword(QStringLiteral("new-password"), QStringLiteral("new-password"));
+        QCOMPARE(repo.ownChanged, 1);
+        QVERIFY_THROWS_EXCEPTION(DomainError, opsAccess.changeMyPassword(QStringLiteral("short"), QStringLiteral("short")));
+        QVERIFY_THROWS_EXCEPTION(DomainError, opsAccess.changeMyPassword(QStringLiteral("new-password"), QStringLiteral("different-1")));
+        QVERIFY_THROWS_EXCEPTION(DomainError, noAccess.changeMyPassword(QStringLiteral("new-password"), QStringLiteral("new-password")));
+        QCOMPARE(repo.ownChanged, 1);
+
+        // "Forgot password?" needs a Manager
+        QVERIFY_THROWS_EXCEPTION(DomainError, opsAccess.resetPasswordFor(QStringLiteral("u4"), QStringLiteral("new-password")));
+        mgrAccess.resetPasswordFor(QStringLiteral(" U4 "), QStringLiteral("new-password"));
+        QCOMPARE(repo.lastReset, 4);
+        QVERIFY_THROWS_EXCEPTION(DomainError, mgrAccess.resetPasswordFor(QStringLiteral("nobody"), QStringLiteral("new-password")));
     }
 
     void salesOnlySeesSubmittedEvents()

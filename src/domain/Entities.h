@@ -160,8 +160,11 @@ struct Booking {
     QDate gtbedsPayBy;
     QString guestNames;
     QString note;
+    bool eventCancelled = false;
     int nights() const { return checkIn.daysTo(checkOut); }
     bool costAboveQuote() const { return bookedNet >= 0 && bookedNet > quotedNet + 0.004; }
+    // Alert only for live events: a cancelled event's booking is no longer a cost to watch.
+    bool needsCostAlert() const { return status == QLatin1String("confirmed") && !eventCancelled && costAboveQuote(); }
 };
 
 // What Sales may see about a booking: never costs.

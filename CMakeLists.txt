@@ -70,6 +70,8 @@ add_library(meridian_ui STATIC
     src/ui/pages/AccessPage.cpp
     src/ui/CreateAccountDialog.h
     src/ui/CreateAccountDialog.cpp
+    src/ui/PasswordDialogs.h
+    src/ui/PasswordDialogs.cpp
 )
 target_link_libraries(meridian_ui PUBLIC meridian_core Qt6::Widgets Qt6::PrintSupport)
 

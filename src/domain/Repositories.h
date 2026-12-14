@@ -13,6 +13,7 @@ public:
     virtual void changeTeam(int staffId, Team team) = 0;
     virtual void setActive(int staffId, bool active) = 0;
     virtual void resetPassword(int staffId, const QString &password) = 0;
+    virtual void changeOwnPassword(const QString &password) = 0;   // the signed-in person's own password
 };
 
 class IEventRepository {
