@@ -91,24 +91,6 @@ AccessPage::AccessPage(AppContext &ctx, QWidget *parent)
         g->setColumnStretch(c, 1);
     body()->addWidget(form);
 
-    // Permission matrix (read-only reference)
-    body()->addWidget(Ui::label(QStringLiteral("What each role can do"), QStringLiteral("sectionTitle")));
-    auto *matrix = new RowTableModel({QStringLiteral("Page"), QStringLiteral("Operations"), QStringLiteral("Sales"), QStringLiteral("Manager")}, this);
-    QVector<RowTableModel::Row> rows;
-    for (Page p : Permissions::pagesFor(Team::Manager)) {
-        RowTableModel::Row r;
-        auto yes = [p](Team t) { return Permissions::canOpen(t, p) ? QStringLiteral("Yes") : QStringLiteral("No"); };
-        r.cells = {Permissions::pageTitle(p), yes(Team::Operations), yes(Team::Sales), yes(Team::Manager)};
-        for (int c = 1; c <= 3; ++c)
-            r.colors.insert(c, r.cells.at(c).toString() == QLatin1String("Yes") ? Theme::Green : Theme::Muted);
-        rows << r;
-    }
-    matrix->setRows(rows);
-    body()->addWidget(Ui::table(matrix, true));
-    body()->addWidget(Ui::label(QStringLiteral("Operations never sees selling prices, markup or profit. Sales sees net rates of submitted "
-                                               "options only, never GTBeds booking costs or payments."),
-                                QStringLiteral("muted")));
-
     connect(regen, &QPushButton::clicked, this, [this] { m_password->setText(randomPassword()); });
     connect(add, &QPushButton::clicked, this, &AccessPage::create);
     connect(m_table->selectionModel(), &QItemSelectionModel::currentRowChanged, this, [this] {
