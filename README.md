@@ -95,3 +95,4 @@ The database runs on the main computer (this one); the other computers connect t
 3. In the extracted folder double-click **Add desktop icon.cmd**, then open Meridian from the desktop icon and sign in.
 The main computer must be switched on, with the database running, while others work. If its network address changes, edit `host=` in `server.ini` (or press Ctrl+Shift+S on the sign-in screen).
 Network access is limited to the 192.168.1.x office network (PostgreSQL `pg_hba.conf` and the Windows Firewall rule "Meridian database (office network)"); the `postgres` admin account cannot sign in from the network.
+The database runs as the Windows service **MeridianPostgreSQL** (starts automatically with Windows, restarts itself if it stops).
