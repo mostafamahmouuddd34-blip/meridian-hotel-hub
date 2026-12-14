@@ -8,6 +8,7 @@
 #include <QHBoxLayout>
 #include <QLineEdit>
 #include <QSettings>
+#include <QShortcut>
 #include <QSpinBox>
 
 LoginDialog::LoginDialog(QWidget *parent) : QDialog(parent)
@@ -33,9 +34,6 @@ LoginDialog::LoginDialog(QWidget *parent) : QDialog(parent)
     root->addLayout(brand);
 
     root->addWidget(Ui::label(QStringLiteral("Sign in"), QStringLiteral("pageTitle")));
-    root->addWidget(Ui::label(QStringLiteral("Use the sign-in name and password the Manager gave you. "
-                                             "You will only see the pages for your role."),
-                              QStringLiteral("muted")));
 
     m_user = new QLineEdit(s.value(QStringLiteral("login/user")).toString());
     m_user->setPlaceholderText(QStringLiteral("for example nour"));
@@ -56,8 +54,9 @@ LoginDialog::LoginDialog(QWidget *parent) : QDialog(parent)
     server->addRow(Ui::fieldLabel(QStringLiteral("Port")), m_port);
     server->addRow(Ui::fieldLabel(QStringLiteral("Database")), m_database);
     m_serverBox->setVisible(false);
-    auto *toggle = Ui::button(QStringLiteral("Server settings"), QStringLiteral("link"));
-    connect(toggle, &QPushButton::clicked, this, [this] { m_serverBox->setVisible(!m_serverBox->isVisible()); adjustSize(); });
+    // Server settings are hidden; Ctrl+Shift+S shows them (only needed when the database is on another computer).
+    auto *serverKey = new QShortcut(QKeySequence(QStringLiteral("Ctrl+Shift+S")), this);
+    connect(serverKey, &QShortcut::activated, this, [this] { m_serverBox->setVisible(!m_serverBox->isVisible()); adjustSize(); });
     auto *newAccount = Ui::button(QStringLiteral("Create a new account"), QStringLiteral("link"));
     newAccount->setToolTip(QStringLiteral("Needs a Manager's approval"));
     connect(newAccount, &QPushButton::clicked, this, [this] {
@@ -81,7 +80,6 @@ LoginDialog::LoginDialog(QWidget *parent) : QDialog(parent)
         }
     });
     auto *links = new QHBoxLayout;
-    links->addWidget(toggle);
     links->addStretch(1);
     links->addWidget(forgot);
     links->addWidget(newAccount);
