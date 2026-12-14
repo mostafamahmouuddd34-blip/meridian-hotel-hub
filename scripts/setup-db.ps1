@@ -8,7 +8,7 @@ $pgBin   = 'D:\PostgreSQL\pgsql\bin'
 $dataDir = 'D:\PostgreSQL\data'
 $logFile = 'D:\PostgreSQL\server.log'
 $creds   = Join-Path $root 'database\dev-credentials.local.ini'
-$staff   = 'ahmed', 'nour', 'karim', 'salma', 'youssef', 'mariam'
+$staff   = 'ahmed', 'nour', 'karim', 'salma', 'youssef', 'mariam', 'mustafa'
 
 function New-Password {
     $chars = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'.ToCharArray()
@@ -33,6 +33,13 @@ if (-not (Test-Path $creds)) {
     Write-Host "Created $creds"
 }
 $ini = Read-Ini $creds
+# Staff added after the file was created get a password too (you can edit it in the file)
+foreach ($s in $staff) {
+    if (-not $ini.ContainsKey("staff.$s")) {
+        Add-Content -Path $creds -Value "$s=$(New-Password)" -Encoding ascii
+        $ini["staff.$s"] = (Read-Ini $creds)["staff.$s"]
+    }
+}
 
 if (-not (Test-Path (Join-Path $dataDir 'PG_VERSION'))) {
     Write-Host 'Initialising the database cluster on D:...'

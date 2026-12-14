@@ -1,6 +1,6 @@
 -- Sample data for development. Companies, hotels and GTBeds references are fictional.
 -- Run as the superuser after schema.sql, with psql variables pw_ahmed, pw_nour, pw_karim,
--- pw_salma, pw_youssef, pw_mariam (setup-db.ps1 generates them).
+-- pw_salma, pw_youssef, pw_mariam, pw_mustafa (setup-db.ps1 reads them from the credentials file).
 \set ON_ERROR_STOP on
 SET search_path = app, pg_temp;
 
@@ -8,7 +8,8 @@ SET search_path = app, pg_temp;
 SELECT format('CREATE ROLE %I LOGIN PASSWORD %L IN ROLE %I', r.login, r.pw, r.grp)
 FROM (VALUES ('ahmed', :'pw_ahmed', 'manager_team'), ('nour', :'pw_nour', 'ops_team'),
              ('karim', :'pw_karim', 'ops_team'), ('salma', :'pw_salma', 'sales_team'),
-             ('youssef', :'pw_youssef', 'sales_team'), ('mariam', :'pw_mariam', 'sales_team')) AS r(login, pw, grp)
+             ('youssef', :'pw_youssef', 'sales_team'), ('mariam', :'pw_mariam', 'sales_team'),
+             ('mustafa', :'pw_mustafa', 'manager_team')) AS r(login, pw, grp)
 WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = r.login) \gexec
 
 INSERT INTO staff (id, login_name, full_name, email, team) VALUES
@@ -17,8 +18,9 @@ INSERT INTO staff (id, login_name, full_name, email, team) VALUES
  (3, 'karim',   'Karim Fathy',   'karim@meridian.example',   'operations'),
  (4, 'salma',   'Salma Hassan',  'salma@meridian.example',   'sales'),
  (5, 'youssef', 'Youssef Samir', 'youssef@meridian.example', 'sales'),
- (6, 'mariam',  'Mariam Ali',    'mariam@meridian.example',  'sales');
-SELECT setval('staff_id_seq', 6);
+ (6, 'mariam',  'Mariam Ali',    'mariam@meridian.example',  'sales'),
+ (7, 'mustafa', 'Mustafa',       'mustafa@meridian.example', 'manager');
+SELECT setval('staff_id_seq', 7);
 
 INSERT INTO clients (id, name, contact_name, contact_email, country, payment_days_before_arrival) VALUES
  (1, 'Nordlicht Expo GmbH',      'Lena Vogt',     'lena@nordlicht.example',  'Germany',   30),
