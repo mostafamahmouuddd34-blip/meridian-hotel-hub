@@ -27,6 +27,7 @@ CREATE TABLE staff (
   email       text NOT NULL DEFAULT '',
   team        text NOT NULL CHECK (team IN ('operations','sales','manager')),
   active      boolean NOT NULL DEFAULT true,
+  deleted     boolean NOT NULL DEFAULT false,   -- deleted staff keep their row so past work keeps its name
   created_at  timestamptz NOT NULL DEFAULT now()
 );
 
@@ -566,6 +567,25 @@ BEGIN
   PERFORM log_activity('password_reset', NULL, format('Reset password for %s', st.full_name), false);
 END $$;
 
+-- Deletes a staff member: their login is removed for good and they leave the staff lists, but their
+-- name stays on the events, options, quotes, bookings and activity they worked on. The sign-in name
+-- becomes free to use again.
+CREATE FUNCTION delete_staff(p_staff int) RETURNS void
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = app, pg_temp AS $$
+DECLARE st staff%ROWTYPE;
+BEGIN
+  PERFORM require_team('manager');
+  SELECT * INTO st FROM staff WHERE id = p_staff AND NOT deleted;
+  IF st.id IS NULL THEN RAISE EXCEPTION 'Staff member not found.'; END IF;
+  IF st.login_name = session_user THEN RAISE EXCEPTION 'You cannot delete your own account.'; END IF;
+  IF st.team = 'manager' AND (SELECT count(*) FROM staff WHERE team = 'manager' AND active AND NOT deleted AND id <> st.id) = 0 THEN
+    RAISE EXCEPTION 'You cannot delete the last Manager.';
+  END IF;
+  EXECUTE format('DROP ROLE IF EXISTS %I', st.login_name);
+  UPDATE staff SET deleted = true, active = false, login_name = st.login_name || '~deleted~' || st.id WHERE id = st.id;
+  PERFORM log_activity('staff_deleted', NULL, format('Deleted the account of %s (%s)', st.full_name, st.login_name), false);
+END $$;
+
 -- Any staff member changes their OWN password (the app checks the current password first).
 CREATE FUNCTION change_my_password(p_password text) RETURNS void
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = app, pg_temp AS $$
@@ -582,7 +602,7 @@ GRANT EXECUTE ON FUNCTION my_team(), me(), change_my_password(text) TO ops_team,
 GRANT EXECUTE ON FUNCTION send_event(text,text,text,text,date,date,int,text,int,numeric,numeric,date,text,int,int),
                           cancel_event(int,text), record_payment(text,int,int,numeric,date,text,text),
                           create_staff(text,text,text,text,text), change_team(int,text),
-                          set_staff_active(int,boolean), reset_password(int,text)
+                          set_staff_active(int,boolean), reset_password(int,text), delete_staff(int)
       TO manager_team;
 GRANT EXECUTE ON FUNCTION add_option(int,text,int,numeric,text,text,numeric,int,date,text,text),
                           update_option(int,text,int,numeric,text,text,numeric,int,date,text,text),

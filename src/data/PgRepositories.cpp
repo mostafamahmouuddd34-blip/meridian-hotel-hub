@@ -32,7 +32,7 @@ Staff PgRepositories::currentStaff()
 QVector<Staff> PgRepositories::allStaff()
 {
     auto q = run(QStringLiteral("SELECT id, login_name, full_name, email, team, active FROM app.staff "
-                                "ORDER BY CASE team WHEN 'manager' THEN 0 WHEN 'operations' THEN 1 ELSE 2 END, full_name"));
+                                "WHERE NOT deleted ORDER BY CASE team WHEN 'manager' THEN 0 WHEN 'operations' THEN 1 ELSE 2 END, full_name"));
     QVector<Staff> out;
     while (q.next())
         out << readStaff(q);
@@ -65,6 +65,11 @@ void PgRepositories::resetPassword(int staffId, const QString &password)
 void PgRepositories::changeOwnPassword(const QString &password)
 {
     run(QStringLiteral("SELECT app.change_my_password(:p)"), {{":p", password}});
+}
+
+void PgRepositories::deleteStaff(int staffId)
+{
+    run(QStringLiteral("SELECT app.delete_staff(:s)"), {{":s", staffId}});
 }
 
 // ------------------------------------------------------------------ events

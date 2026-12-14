@@ -601,6 +601,14 @@ void AccessService::resetPasswordFor(const QString &login, const QString &passwo
     throw DomainError(QStringLiteral("There is no account with the sign-in name \"%1\".").arg(name));
 }
 
+void AccessService::deleteStaff(int staffId)
+{
+    m_session.require({Team::Manager});
+    if (staffId == m_session.staff().id)
+        throw DomainError(QStringLiteral("You cannot delete your own account."));
+    m_staff.deleteStaff(staffId);
+}
+
 void AccessService::changeMyPassword(const QString &password, const QString &confirm)
 {
     m_session.require({Team::Operations, Team::Sales, Team::Manager});

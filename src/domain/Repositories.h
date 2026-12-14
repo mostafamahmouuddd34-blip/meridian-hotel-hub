@@ -14,6 +14,7 @@ public:
     virtual void setActive(int staffId, bool active) = 0;
     virtual void resetPassword(int staffId, const QString &password) = 0;
     virtual void changeOwnPassword(const QString &password) = 0;   // the signed-in person's own password
+    virtual void deleteStaff(int staffId) = 0;   // removes the login; past work keeps the name
 };
 
 class IEventRepository {

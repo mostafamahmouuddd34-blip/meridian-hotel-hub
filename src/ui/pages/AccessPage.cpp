@@ -55,6 +55,9 @@ AccessPage::AccessPage(AppContext &ctx, QWidget *parent)
     al->addWidget(m_changeBtn);
     al->addWidget(m_toggleBtn);
     al->addWidget(m_resetBtn);
+    m_deleteBtn = Ui::button(QStringLiteral("Delete"), QStringLiteral("urgent"));
+    m_deleteBtn->setToolTip(QStringLiteral("Delete this account. Their past work stays in the records."));
+    al->addWidget(m_deleteBtn);
     body()->addWidget(act);
 
     m_message = Ui::label(QString());
@@ -118,6 +121,25 @@ AccessPage::AccessPage(AppContext &ctx, QWidget *parent)
         const bool me = s.id == m_ctx.session.staff().id;
         m_changeBtn->setEnabled(!me);
         m_toggleBtn->setEnabled(!me);
+        m_deleteBtn->setEnabled(!me);
+    });
+    connect(m_deleteBtn, &QPushButton::clicked, this, [this] {
+        const Staff s = selected();
+        if (s.id == 0)
+            return;
+        if (!Ui::confirm(this, QStringLiteral("Delete account"),
+                         QStringLiteral("Delete the account of %1 (%2)?\n\n"
+                                        "They will no longer be able to sign in, and they will disappear from the staff lists. "
+                                        "Their name stays on the events, options, quotes and bookings they worked on.\n\n"
+                                        "This cannot be undone. To block someone only for a while, use Switch off access instead.")
+                             .arg(s.fullName, s.login),
+                         QStringLiteral("Delete")))
+            return;
+        if (Ui::guarded(this, [&] { m_ctx.access->deleteStaff(s.id); })) {
+            m_selectedLabel->setText(QStringLiteral("Select a person above."));
+            Ui::guarded(this, [this] { refresh(); });
+            Ui::setMessage(m_message, QStringLiteral("The account of %1 is deleted.").arg(s.fullName), true);
+        }
     });
     connect(m_changeBtn, &QPushButton::clicked, this, [this] {
         const Staff s = selected();

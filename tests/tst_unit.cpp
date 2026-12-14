@@ -25,7 +25,8 @@ struct FakeRepo : IStaffRepository, IEventRepository, IOptionRepository, IQuotat
     void setActive(int, bool) override {}
     void resetPassword(int id, const QString &) override { lastReset = id; }
     void changeOwnPassword(const QString &) override { ++ownChanged; }
-    int lastReset = 0, ownChanged = 0;
+    void deleteStaff(int id) override { lastDeleted = id; }
+    int lastReset = 0, ownChanged = 0, lastDeleted = 0;
     // events
     int sendEvent(const EventDraft &) override { return ++sent; }
     QVector<Event> events() override { return ev; }
@@ -269,6 +270,13 @@ private slots:
         mgrAccess.resetPasswordFor(QStringLiteral(" U4 "), QStringLiteral("new-password"));
         QCOMPARE(repo.lastReset, 4);
         QVERIFY_THROWS_EXCEPTION(DomainError, mgrAccess.resetPasswordFor(QStringLiteral("nobody"), QStringLiteral("new-password")));
+
+        // only a Manager deletes, and never their own account
+        QVERIFY_THROWS_EXCEPTION(DomainError, opsAccess.deleteStaff(4));
+        QVERIFY_THROWS_EXCEPTION(DomainError, mgrAccess.deleteStaff(1));
+        QCOMPARE(repo.lastDeleted, 0);
+        mgrAccess.deleteStaff(4);
+        QCOMPARE(repo.lastDeleted, 4);
     }
 
     void salesOnlySeesSubmittedEvents()

@@ -23,5 +23,5 @@ private:
     QComboBox *m_newRole, *m_changeRole;
     QLineEdit *m_fullName, *m_login, *m_email, *m_password;
     QLabel *m_message, *m_selectedLabel;
-    QPushButton *m_changeBtn, *m_toggleBtn, *m_resetBtn;
+    QPushButton *m_changeBtn, *m_toggleBtn, *m_resetBtn, *m_deleteBtn;
 };

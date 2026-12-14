@@ -127,6 +127,35 @@ private slots:
         QVERIFY(!tryExec(QStringLiteral("nour"), QStringLiteral("SELECT app.create_staff('zz_hacker', 'H', '', 'manager', 'password123')")).isEmpty());
     }
 
+    void deleteStaff()
+    {
+        PgRepositories mgr(QStringLiteral("ahmed"));
+        const QString login = QStringLiteral("del%1").arg(QDateTime::currentMSecsSinceEpoch() % 10000000);
+        Staff s;
+        s.login = login;
+        s.fullName = QStringLiteral("Temporary Person");
+        s.team = Team::Sales;
+        const int id = mgr.createStaff(s, QStringLiteral("temp-password-1"));
+
+        // only a Manager may delete, and not themselves
+        QVERIFY(!tryExec(QStringLiteral("nour"), QStringLiteral("SELECT app.delete_staff(%1)").arg(id)).isEmpty());
+        QVERIFY(!tryExec(QStringLiteral("salma"), QStringLiteral("SELECT app.delete_staff(%1)").arg(id)).isEmpty());
+        QVERIFY(!tryExec(QStringLiteral("ahmed"), QStringLiteral("SELECT app.delete_staff(app.me())")).isEmpty());
+
+        mgr.deleteStaff(id);
+        bool listed = false;
+        for (const Staff &x : mgr.allStaff())
+            listed |= x.id == id;
+        QVERIFY(!listed);                                     // gone from the lists
+        QCOMPARE(scalar(QStringLiteral("ahmed"), QStringLiteral("SELECT count(*) FROM pg_roles WHERE rolname = '%1'").arg(login)), 0);   // login removed
+        QVERIFY_THROWS_EXCEPTION(DomainError, mgr.deleteStaff(id));   // already deleted
+
+        // the sign-in name can be used again
+        const int again = mgr.createStaff(s, QStringLiteral("temp-password-2"));
+        QVERIFY(again != id);
+        mgr.deleteStaff(again);
+    }
+
     void fullWorkflow()
     {
         PgRepositories mgr(QStringLiteral("ahmed")), ops(QStringLiteral("nour")), sales(QStringLiteral("salma"));

@@ -202,6 +202,20 @@ private slots:
             QVERIFY(!canSignIn(QStringLiteral("forgot-pw-1")));
         }
         Database::close();
+
+        // tidy up: delete the test account
+        ConnectionSettings boss = server;
+        boss.user = QStringLiteral("ahmed");
+        boss.password = creds.value(QStringLiteral("staff/ahmed")).toString();
+        Database::open(boss, QStringLiteral("cleanup"));
+        {
+            PgRepositories repo(QStringLiteral("cleanup"));
+            for (const Staff &x : repo.allStaff())
+                if (x.login == login)
+                    repo.deleteStaff(x.id);
+        }
+        Database::close(QStringLiteral("cleanup"));
+        QVERIFY(!canSignIn(QStringLiteral("changed-pw-2")));
     }
 };
 

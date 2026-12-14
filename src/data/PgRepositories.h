@@ -22,6 +22,7 @@ public:
     void setActive(int staffId, bool active) override;
     void resetPassword(int staffId, const QString &password) override;
     void changeOwnPassword(const QString &password) override;
+    void deleteStaff(int staffId) override;
 
     // IEventRepository
     int sendEvent(const EventDraft &d) override;

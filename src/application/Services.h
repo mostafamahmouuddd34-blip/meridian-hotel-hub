@@ -140,6 +140,8 @@ public:
     void resetPassword(int staffId, const QString &password);
     // Manager resets the password of the person with this sign-in name ("Forgot password?").
     void resetPasswordFor(const QString &login, const QString &password);
+    // Manager deletes someone's account (not their own). Their past work stays in the records.
+    void deleteStaff(int staffId);
     // Any signed-in person changes their own password.
     void changeMyPassword(const QString &password, const QString &confirm);
 private:
