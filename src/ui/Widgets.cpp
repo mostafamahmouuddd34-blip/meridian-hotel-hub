@@ -168,7 +168,14 @@ QTableView *Ui::table(QAbstractItemModel *model, bool fitRows)
         fitTableHeight(t);
     } else {
         t->setMinimumHeight(220);
+        // size columns to their text so event and client names are not cut off
+        QObject::connect(model, &QAbstractItemModel::modelReset, t, [t] {
+            t->resizeColumnsToContents();
+            t->horizontalHeader()->setStretchLastSection(true);
+        });
+        t->resizeColumnsToContents();
     }
+    t->horizontalHeader()->setMaximumSectionSize(380);
     return t;
 }
 
