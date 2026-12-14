@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Team performance</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EEF2F6}
+a{color:#0F2236}a:hover{color:#9C6F12}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-variant-numeric:tabular-nums}
+.t th{text-align:left;font-weight:500;color:#4A5A6E;font-size:14px;padding:10px 12px;border-bottom:1px solid #D9E0E8}
+.t td{padding:10px 12px;border-bottom:1px solid #D9E0E8;font-size:15px}
+.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:'Schibsted Grotesk',system-ui,sans-serif;color:#0F2236;background:#EEF2F6">
+<dc-import name="Sidebar" active="team" role="mgmt" hint-size="252px,1000px"></dc-import>
+<main style="flex:999 1 560px;min-width:0;max-width:1188px;box-sizing:border-box;padding:32px 40px 60px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+<div>
+<h1 style="margin:0;font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-0.5px">{{headline}}</h1>
+<p style="margin:8px 0 0;color:#4A5A6E;font-size:17px">Two Operations and three Sales employees. Only the Manager can see this page.</p>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap" role="group" aria-label="Period">
+<sc-for list="{{periods}}" as="p" hint-placeholder-count="2">
+<sc-if value="{{p.on}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{p.pick}}" aria-pressed="true" style="font:inherit;background:#0F2236;color:#fff;border:1px solid #0F2236;border-radius:8px;padding:9px 16px;min-height:44px;cursor:pointer;font-weight:600">{{p.label}}</button></sc-if>
+<sc-if value="{{p.off}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{p.pick}}" aria-pressed="false" style="font:inherit;background:#fff;color:#0F2236;border:1px solid #C3CDD8;border-radius:8px;padding:9px 16px;min-height:44px;cursor:pointer">{{p.label}}</button></sc-if>
+</sc-for>
+</div>
+</div>
+
+<section aria-label="Team totals" style="display:flex;flex-wrap:wrap;border-top:1px solid #C3CDD8;border-bottom:1px solid #C3CDD8;font-variant-numeric:tabular-nums">
+<div style="flex:1 1 170px;padding:16px 20px 16px 0"><b style="display:block;font-size:40px;font-weight:500;line-height:1">{{totDone}}</b><span style="font-size:14px;color:#4A5A6E">tasks completed</span></div>
+<div style="flex:1 1 170px;padding:16px 20px;border-left:1px solid #C3CDD8"><b style="display:block;font-size:40px;font-weight:500;line-height:1">{{totPending}}</b><span style="font-size:14px;color:#4A5A6E">tasks still open</span></div>
+<div style="flex:1 1 170px;padding:16px 20px;border-left:1px solid #C3CDD8"><b style="display:block;font-size:40px;font-weight:500;line-height:1;color:#D6453D">{{totLate}}</b><span style="font-size:14px;color:#4A5A6E">overdue tasks</span></div>
+<div style="flex:1 1 170px;padding:16px 20px;border-left:1px solid #C3CDD8"><b style="display:block;font-size:40px;font-weight:500;line-height:1">{{avgScore}}</b><span style="font-size:14px;color:#4A5A6E">average performance score</span></div>
+</section>
+
+<section>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+<h2 style="margin:0;font-size:20px;font-weight:600">Everyone at a glance</h2>
+<div style="display:flex;gap:6px;flex-wrap:wrap" role="group" aria-label="Team">
+<sc-for list="{{teams}}" as="tm" hint-placeholder-count="3">
+<sc-if value="{{tm.on}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{tm.pick}}" aria-pressed="true" style="font:inherit;font-size:15px;background:#0F2236;color:#fff;border:1px solid #0F2236;border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600">{{tm.label}}</button></sc-if>
+<sc-if value="{{tm.off}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{tm.pick}}" aria-pressed="false" style="font:inherit;font-size:15px;background:#fff;color:#0F2236;border:1px solid #C3CDD8;border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer">{{tm.label}}</button></sc-if>
+</sc-for>
+</div>
+</div>
+<div style="background:#fff;border-radius:14px;padding:6px 8px;overflow-x:auto">
+<table class="t" style="min-width:820px">
+<thead><tr><th scope="col" style="width:26%">Employee</th><th scope="col" style="width:11%;text-align:right">Done</th><th scope="col" style="width:11%;text-align:right">Open</th><th scope="col" style="width:11%;text-align:right">Overdue</th><th scope="col" style="width:19%">Key result</th><th scope="col" style="width:22%">Performance</th></tr></thead>
+<tbody>
+<sc-for list="{{people}}" as="m" hint-placeholder-count="5">
+<tr>
+<td><button type="button" onClick="{{m.pick}}" aria-pressed="{{m.sel}}" style="font:inherit;display:flex;gap:10px;align-items:center;background:none;border:0;padding:4px 0;min-height:44px;cursor:pointer;text-align:left;color:#0F2236">
+<span aria-hidden="true" style="width:36px;height:36px;border-radius:50%;background:{{m.avatarBg}};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:none">{{m.initials}}</span>
+<span><b style="text-decoration:{{m.underline}}">{{m.name}}</b><br><span style="font-size:13px;color:#4A5A6E">{{m.role}}</span></span></button></td>
+<td style="text-align:right;font-weight:600">{{m.done}}</td>
+<td style="text-align:right">{{m.pending}}</td>
+<td style="text-align:right;color:{{m.lateColor}};font-weight:600">{{m.late}}</td>
+<td style="font-size:14px">{{m.key}}</td>
+<td><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:8px;background:#EEF2F6;border-radius:4px"><div style="width:{{m.scorePct}};height:8px;background:{{m.scoreColor}};border-radius:4px"></div></div><b style="width:28px;text-align:right">{{m.score}}</b></div></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p style="margin:8px 0 0;font-size:13px;color:#4A5A6E">Click a name to see that person's day. Score out of 100: Operations is on-time rate and speed of submitting options; Sales is quotes sent and win rate.</p>
+</section>
+
+<section aria-label="Selected employee" style="background:#fff;border-radius:14px;overflow:hidden">
+<header style="display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;padding:20px 24px;background:#0F2236;color:#fff">
+<span aria-hidden="true" style="width:56px;height:56px;border-radius:50%;background:#D9B45A;color:#0F2236;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;flex:none">{{sel.initials}}</span>
+<div style="flex:1 1 260px;min-width:0"><h2 style="margin:0;font-size:26px;font-weight:600">{{sel.name}}</h2><span style="color:#DCE4EE">{{sel.role}}, {{periodLabel}}</span></div>
+<div style="text-align:right"><b style="font-size:36px;font-weight:500;line-height:1">{{sel.score}}</b><br><span style="font-size:13px;color:#D9B45A">performance score</span></div>
+</header>
+<div style="display:flex;flex-wrap:wrap;border-bottom:1px solid #D9E0E8;font-variant-numeric:tabular-nums">
+<sc-for list="{{sel.metrics}}" as="k" hint-placeholder-count="4">
+<div style="flex:1 1 160px;padding:16px 24px;border-right:1px solid #D9E0E8"><b style="display:block;font-size:26px;font-weight:600">{{k.v}}</b><span style="font-size:14px;color:#4A5A6E">{{k.l}}</span></div>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:0">
+<div style="flex:1 1 300px;min-width:0;padding:20px 24px;border-right:1px solid #D9E0E8">
+<h3 style="margin:0 0 12px;font-size:17px;font-weight:600">Today's activity</h3>
+<ol style="list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid #C3CDD8;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{sel.activity}}" as="a" hint-placeholder-count="4">
+<li style="font-size:15px;line-height:1.4"><span style="font-size:13px;color:#4A5A6E;font-variant-numeric:tabular-nums">{{a.t}}</span><br>{{a.x}}</li>
+</sc-for>
+</ol>
+</div>
+<div style="flex:1 1 300px;min-width:0;padding:20px 24px;border-right:1px solid #D9E0E8">
+<h3 style="margin:0 0 12px;font-size:17px;font-weight:600">Completed ({{sel.doneCount}})</h3>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{sel.completed}}" as="c" hint-placeholder-count="3">
+<li style="display:flex;gap:10px;font-size:15px;line-height:1.4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F7B55" stroke-width="2.4" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"></path></svg><span>{{c.x}}</span></li>
+</sc-for>
+</ul>
+</div>
+<div style="flex:1 1 300px;min-width:0;padding:20px 24px">
+<h3 style="margin:0 0 12px;font-size:17px;font-weight:600">Pending ({{sel.pendingCount}})</h3>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{sel.pendingList}}" as="q" hint-placeholder-count="2">
+<li style="display:flex;gap:10px;font-size:15px;line-height:1.4"><span style="width:9px;height:9px;border-radius:50%;background:{{q.dot}};flex:none;margin-top:7px"></span><span>{{q.x}}<br><span style="font-size:13px;color:{{q.dueColor}};font-weight:500">{{q.due}}</span></span></li>
+</sc-for>
+</ul>
+</div>
+</div>
+<div style="padding:18px 24px 22px;border-top:1px solid #D9E0E8">
+<h3 style="margin:0 0 10px;font-size:17px;font-weight:600">Tasks completed, last 7 days</h3>
+<div style="display:flex;gap:10px;align-items:flex-end;height:120px" role="img" aria-label="{{sel.trendLabel}}">
+<sc-for list="{{sel.trend}}" as="d" hint-placeholder-count="7">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end"><span style="font-size:13px;font-weight:600">{{d.n}}</span><div style="width:100%;max-width:56px;height:{{d.h}};background:{{d.c}};border-radius:4px 4px 0 0"></div><span style="font-size:13px;color:#4A5A6E">{{d.day}}</span></div>
+</sc-for>
+</div>
+</div>
+</section>
+<p style="margin:0;font-size:13px;color:#4A5A6E">Sample data. Names and figures are made up.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1720}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { period:'today', team:'all', pick:'nour' }; }
+renderVals() {
+const s = this.state, wk = s.period === 'week';
+const P = [
+{ id:'nour', name:'Nour Adel', initials:'NA', team:'ops', role:'Operations', bg:'#2E5C8A',
+ done:[7,31], pending:2, late:0, score:92, key:['3 options submitted today','14 options, 6 bookings this week'],
+ metrics:[['14','options submitted this week'],['6','GTBeds bookings recorded'],['5.2 h','average time to submit options'],['95%','tasks done on time']],
+ activity:[['08:45','Started the day, 2 open tasks'],['09:10','Added 3 GTBeds options for Digital Health Berlin'],['10:30','Recorded GTB-BK-5560218, Creekside Tower Hotel'],['11:15','Rechecked the Bayfront Pavilion rate in GTBeds'],['12:40','Submitted Digital Health Berlin options to Sales']],
+ completed:['Submit hotel options for Digital Health Berlin','Recheck Bayfront Pavilion rate','Record booking GTB-BK-5560218','Send rooming list to Spree Grand Hotel'],
+ pendingList:[['Book World Dental Congress, 2 hotels','Due 16 Dec',0],['Recheck Marina Gate rate','Due 15 Dec',0]], trend:[5,6,4,7,6,3,7] },
+{ id:'karim', name:'Karim Fathy', initials:'KF', team:'ops', role:'Operations', bg:'#4A6B8A',
+ done:[4,19], pending:3, late:1, score:71, key:['1 booking recorded today','8 options, 4 bookings this week'],
+ metrics:[['8','options submitted this week'],['4','GTBeds bookings recorded'],['9.8 h','average time to submit options'],['78%','tasks done on time']],
+ activity:[['09:30','Started the day, 4 open tasks'],['10:05','Recorded GTB-BK-5531911, Westend Messe Inn'],['13:20','Added 1 GTBeds option for Asia Health Leaders Forum'],['15:00','Updated rooming list for MedTech Europe Expo']],
+ completed:['Record booking GTB-BK-5531911','Update MedTech Europe rooming list','Add Marina Gate option','Reply to hotel about late check-in'],
+ pendingList:[['Book Trade Centre Residence in GTBeds','1 day overdue',1],['Confirm guest names with Spree Grand','Due 18 Dec',0],['Recheck Asia Health rates','Due 15 Dec',0]], trend:[3,2,4,3,2,1,4] },
+{ id:'salma', name:'Salma Hassan', initials:'SH', team:'sales', role:'Sales', bg:'#9C6F12',
+ done:[6,27], pending:2, late:0, score:88, key:['Closed World Dental Congress','5 quotes, 2 deals this week'],
+ metrics:[['5','quotes sent this week'],['2','deals confirmed'],['40%','win rate'],['€56,520','value of deals won']],
+ activity:[['09:00','Called Atlas Congress Group about QT-2026-023'],['10:20','Client accepted QT-2026-023'],['10:35','Confirmed the World Dental Congress deal, sent to Manager and Operations'],['14:10','Started quote for Digital Health Berlin']],
+ completed:['Confirm World Dental Congress deal','Follow up Atlas Congress Group','Send QT-2026-024 draft for review','Update Nordlicht Expo contact details'],
+ pendingList:[['Quote Digital Health Berlin','Due 16 Dec',0],['Send client payment reminder, MedTech Expo','Due 18 Dec',0]], trend:[4,5,3,4,5,0,6] },
+{ id:'youssef', name:'Youssef Samir', initials:'YS', team:'sales', role:'Sales', bg:'#6B5A8A',
+ done:[3,12], pending:4, late:2, score:54, key:['0 deals this week','3 quotes, 2 follow-ups late'],
+ metrics:[['3','quotes sent this week'],['0','deals confirmed'],['0%','win rate'],['2','follow-ups overdue']],
+ activity:[['10:15','Started the day, 6 open tasks'],['11:40','Opened Asia Health Leaders Forum options'],['16:05','Called Pacific Medical Conferences, no answer']],
+ completed:['Log call with Pacific Medical Conferences','Update client budget for Asia Health','Check GTBeds option dates'],
+ pendingList:[['Quote Asia Health Leaders Forum','Rates expire 15 Dec',1],['Follow up Gulf Summit Partners','2 days overdue',1],['Follow up Pacific Medical Conferences','Due 15 Dec',0],['Prepare client proposal template','Due 20 Dec',0]], trend:[2,1,3,2,1,0,3] },
+{ id:'mariam', name:'Mariam Ali', initials:'MA', team:'sales', role:'Sales', bg:'#2E7D6B',
+ done:[5,22], pending:1, late:0, score:79, key:['1 deal, 4 quotes this week','€24,120 won this week'],
+ metrics:[['4','quotes sent this week'],['1','deal confirmed'],['33%','win rate'],['€24,120','value of deals won']],
+ activity:[['08:55','Started the day, 3 open tasks'],['09:40','Sent revised quote to Gulf Summit Partners'],['12:15','Logged acceptance from Gulf Summit Partners'],['15:30','Booked follow-up call with Nordlicht Expo']],
+ completed:['Send revised Future Energy quote','Log Gulf Summit acceptance','Schedule Nordlicht Expo call','Update price list for Dubai hotels','Answer client question on breakfast'],
+ pendingList:[['Prepare Smart Cities 2027 renewal quote','Due 19 Dec',0]], trend:[3,4,4,3,4,0,5] }];
+const days = ['Tue','Wed','Thu','Fri','Sat','Sun','Mon'];
+const list = P.filter(p => s.team === 'all' || p.team === s.team);
+const sel = P.find(p => p.id === s.pick) || P[0];
+const sum = (arr, f) => arr.reduce((a, p) => a + f(p), 0);
+const scoreColor = v => v >= 85 ? '#0F7B55' : v >= 70 ? '#9C6F12' : '#D6453D';
+const max = Math.max.apply(null, sel.trend.concat([1]));
+const doneNow = sum(list, p => p.done[wk ? 1 : 0]);
+return {
+headline: (wk ? 'This week: ' : 'Today: ') + doneNow + ' tasks done, ' + sum(list, p => p.late) + ' overdue',
+periodLabel: wk ? 'last 7 days' : 'today',
+periods: [['today','Today'],['week','Last 7 days']].map(([k,l]) => ({ label:l, on:s.period===k, off:s.period!==k, pick:() => this.setState({ period:k }) })),
+teams: [['all','Everyone'],['ops','Operations'],['sales','Sales']].map(([k,l]) => ({ label:l, on:s.team===k, off:s.team!==k, pick:() => this.setState({ team:k }) })),
+totDone: doneNow, totPending: sum(list, p => p.pending), totLate: sum(list, p => p.late),
+avgScore: Math.round(sum(list, p => p.score) / (list.length || 1)),
+people: list.map(p => ({ name:p.name, initials:p.initials, role:p.role, avatarBg:p.bg, done:p.done[wk?1:0], pending:p.pending, late:p.late,
+ lateColor: p.late ? '#B3261E' : '#4A5A6E', key:p.key[wk?1:0], score:p.score, scorePct:p.score+'%', scoreColor:scoreColor(p.score),
+ sel: p.id === sel.id, underline: p.id === sel.id ? 'underline' : 'none', pick:() => this.setState({ pick:p.id }) })),
+sel: { name:sel.name, initials:sel.initials, role:sel.role, score:sel.score,
+ metrics: sel.metrics.map(([v,l]) => ({ v, l })),
+ activity: sel.activity.map(([t,x]) => ({ t, x })),
+ completed: sel.completed.map(x => ({ x })), doneCount: sel.completed.length,
+ pendingList: sel.pendingList.map(([x,due,late]) => ({ x, due, dot: late ? '#D6453D' : '#C99A2E', dueColor: late ? '#B3261E' : '#4A5A6E' })), pendingCount: sel.pendingList.length,
+ trend: sel.trend.map((n,i) => ({ n, day:days[i], h: Math.max(4, Math.round(n / max * 80)) + 'px', c: i === 6 ? '#0F2236' : '#9DB0C6' })),
+ trendLabel: sel.name + ' completed ' + sel.trend.join(', ') + ' tasks over the last 7 days' }
+};
+}
+}
+</script>
+</body>
+</html>

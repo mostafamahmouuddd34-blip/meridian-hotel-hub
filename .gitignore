@@ -1,0 +1,12 @@
+# build output (lives on D:\Builds, but just in case)
+build/
+out/
+CMakeLists.txt.user*
+*.autosave
+
+# local secrets: generated dev database passwords, never commit
+database/dev-credentials.local.ini
+
+# tool logs
+aqtinstall.log
+.claude/settings.local.json

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sidebar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<aside style="width:252px;flex:none;max-width:100%;min-height:1000px;box-sizing:border-box;background:#0F2236;color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:22px;font-family:'Schibsted Grotesk',system-ui,sans-serif">
+<a href="{{home}}" aria-label="Go to your dashboard" style="display:flex;gap:12px;align-items:center;padding:0 8px;color:#fff;text-decoration:none;min-height:44px">
+<svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><rect x="1" y="1" width="38" height="26" rx="4" fill="none" stroke="#D9B45A" stroke-width="2"></rect><rect x="1" y="7" width="38" height="5" fill="#D9B45A"></rect><circle cx="31" cy="20" r="3" fill="#fff"></circle></svg>
+<div><b style="font-size:18px;font-weight:700;display:block;line-height:1.1">Meridian</b><span style="font-size:13px;color:#B9C6D6">Event stays desk</span></div>
+</a>
+<div style="padding:0 4px">
+<span style="font-size:13px;color:#B9C6D6;display:block;margin-bottom:6px">Signed in as</span>
+<details style="background:#1C3350;border-radius:8px">
+<summary style="list-style:none;cursor:pointer;padding:10px 12px;min-height:44px;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b style="font-weight:600">{{person}}</b><br><span style="font-size:13px;color:#D9B45A">{{roleName}}</span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true" style="flex:none"><path d="M6 9l6 6 6-6"></path></svg></summary>
+<div style="display:flex;flex-direction:column;padding:0 6px 6px">
+<span style="font-size:13px;color:#B9C6D6;padding:6px 8px 4px;line-height:1.45">{{email}}</span>
+<sc-if value="{{isMgr}}" hint-placeholder-val="{{ false }}">
+<span style="font-size:12px;color:#B9C6D6;padding:6px 8px 2px">Preview as another role</span>
+<a href="Main.dc.html" style="color:#DCE4EE;text-decoration:none;padding:10px 8px;min-height:44px;box-sizing:border-box;border-radius:6px">Nour Adel, Operations</a>
+<a href="SalesTodo.dc.html" style="color:#DCE4EE;text-decoration:none;padding:10px 8px;min-height:44px;box-sizing:border-box;border-radius:6px">Salma Hassan, Sales</a>
+</sc-if>
+<a href="Login.dc.html" style="color:#DCE4EE;text-decoration:none;padding:10px 8px;min-height:44px;box-sizing:border-box;border-radius:6px;display:flex;gap:8px;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D9B45A" stroke-width="2" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"></path></svg>Sign out</a>
+</div>
+</details>
+</div>
+<nav aria-label="Main" style="display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{items}}" as="item" hint-placeholder-count="4">
+<sc-if value="{{item.head}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:600;color:#D9B45A;padding:14px 12px 4px">{{item.label}}</span></sc-if>
+<sc-if value="{{item.on}}" hint-placeholder-val="{{ false }}"><a href="{{item.href}}" aria-current="page" style="display:flex;align-items:center;justify-content:space-between;min-height:44px;box-sizing:border-box;padding:10px 12px;border-radius:8px;text-decoration:none;background:#fff;color:#0F2236;font-weight:600">{{item.label}}<span style="font-size:12px;font-weight:500;color:#9C6F12">{{item.tag}}</span></a></sc-if>
+<sc-if value="{{item.off}}" hint-placeholder-val="{{ true }}"><a href="{{item.href}}" style="display:flex;align-items:center;justify-content:space-between;min-height:44px;box-sizing:border-box;padding:10px 12px;border-radius:8px;text-decoration:none;color:#DCE4EE">{{item.label}}<span style="font-size:12px;color:#D9B45A">{{item.tag}}</span></a></sc-if>
+</sc-for>
+</nav>
+<p style="margin:auto 0 0;font-size:13px;color:#B9C6D6;padding:0 8px;line-height:1.55;display:flex;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D9B45A" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span>{{access}}</span></p>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["event","main","sales","options","quote","deal","booking","finance","team","access","none"],"default":"main"},"role":{"editor":"enum","options":["ops","sales","mgmt"],"default":"ops"},"$preview":{"width":252,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+const a = this.props.active ?? 'main', r = this.props.role ?? 'ops';
+const OPS = [['main','Main.dc.html','Operations dashboard',''],['options','Options.dc.html','Add hotel options','GTBeds'],['booking','Booking.dc.html','GTBeds bookings','GTBeds']];
+const SALES = [['sales','SalesTodo.dc.html','Sales dashboard',''],['quote','Quote.dc.html','Quotations',''],['deal','DealConfirmed.dc.html','Confirm deals','']];
+const MGR = [['event','NewEvent.dc.html','Send event to Operations',''],['finance','Finance.dc.html','Finance',''],['team','Team.dc.html','Team performance',''],['access','Access.dc.html','Access and roles','']];
+const row = ([k,href,label,tag]) => ({ head:false, href, label, tag, on:k===a, off:k!==a });
+const head = label => ({ head:true, on:false, off:false, label, href:'', tag:'' });
+let items;
+if (r === 'mgmt') items = [head('Manager')].concat(MGR.map(row), [head('Operations')], OPS.map(row), [head('Sales')], SALES.map(row));
+else if (r === 'sales') items = SALES.map(row);
+else items = OPS.map(row);
+const info = { ops:['Nour Adel','Operations','Main.dc.html','You can open Operations pages only.','nour@meridian.example'], sales:['Salma Hassan','Sales','SalesTodo.dc.html','You can open Sales pages only.','salma@meridian.example'], mgmt:['Ahmed Mostafa','Manager, full access','NewEvent.dc.html','Full access to every page and activity.','ahmed@meridian.example'] }[r];
+return { items, person: info[0], roleName: info[1], home: info[2], access: info[3], email: info[4], isMgr: r === 'mgmt' };
+}
+}
+</script>
+</body>
+</html>

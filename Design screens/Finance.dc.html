@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manager finance</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EEF2F6}
+a{color:#0F2236}a:hover{color:#9C6F12}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-variant-numeric:tabular-nums}
+.t th{text-align:left;font-weight:500;color:#4A5A6E;font-size:14px;padding:10px 12px;border-bottom:1px solid #D9E0E8}
+.t td{padding:12px;border-bottom:1px solid #D9E0E8;font-size:15px}
+.t tbody tr:last-child td{border-bottom:0}
+.t tfoot td{border-top:2px solid #0F2236;font-weight:600}
+.chip{display:inline-block;font-size:13px;font-weight:500;padding:2px 10px;border-radius:4px;white-space:nowrap}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:'Schibsted Grotesk',system-ui,sans-serif;color:#0F2236;background:#EEF2F6">
+<dc-import name="Sidebar" active="finance" role="mgmt" hint-size="252px,1000px"></dc-import>
+<main style="flex:999 1 560px;min-width:0;max-width:1188px;box-sizing:border-box;padding:32px 40px 60px;display:flex;flex-direction:column;gap:26px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+<div>
+<h1 style="margin:0;font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-0.5px">€6,528 profit on confirmed bookings</h1>
+<p style="margin:8px 0 0;color:#4A5A6E;font-size:17px">A 13% margin. Only the Manager can see this page.</p>
+</div>
+<button type="button" onClick="{{togglePay}}" aria-expanded="{{payOpen}}" style="font:inherit;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer;background:#0F2236;border:0;color:#fff;font-weight:600">Record payment</button>
+</div>
+
+<sc-if value="{{payOpen}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Record payment" style="background:#fff;border-radius:14px;padding:22px;border:2px solid #0F2236">
+<h2 style="margin:0 0 14px;font-size:20px;font-weight:600">Record a payment</h2>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4A5A6E">Type<select value="{{payType}}" onChange="{{setType}}" style="font:inherit;font-size:16px;color:#0F2236;background:#fff;border:1px solid #C3CDD8;border-radius:8px;padding:9px 12px;min-height:44px;box-sizing:border-box;width:100%"><option value="client">Received from client</option><option value="gtbeds">Paid to GTBeds</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4A5A6E">Against<select style="font:inherit;font-size:16px;color:#0F2236;background:#fff;border:1px solid #C3CDD8;border-radius:8px;padding:9px 12px;min-height:44px;box-sizing:border-box;width:100%"><option>{{refLabel}}</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4A5A6E">Amount (EUR)<input type="number" value="{{amount}}" onChange="{{setAmount}}" style="font:inherit;font-size:16px;color:#0F2236;background:#fff;border:1px solid #C3CDD8;border-radius:8px;padding:9px 12px;min-height:44px;box-sizing:border-box;width:100%"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4A5A6E">Date<input defaultValue="14 Dec 2026" style="font:inherit;font-size:16px;color:#0F2236;background:#fff;border:1px solid #C3CDD8;border-radius:8px;padding:9px 12px;min-height:44px;box-sizing:border-box;width:100%"></label>
+<div style="grid-column:1 / -1;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap">
+<button type="button" onClick="{{togglePay}}" style="font:inherit;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer;background:#fff;border:1px solid #C3CDD8;color:#0F2236">Cancel</button>
+<button type="button" onClick="{{savePay}}" style="font:inherit;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer;background:#0F2236;border:0;color:#fff;font-weight:600">Save payment</button>
+</div>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{paySaved}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:0;padding:12px 16px;background:#E2F2EA;color:#0F7B55;border-radius:10px;font-weight:600">{{payMsg}}</p></sc-if>
+
+<a href="DealConfirmed.dc.html" style="display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center;background:#0F2236;color:#fff;border-radius:14px;padding:18px 22px;text-decoration:none">
+<span style="flex:1 1 400px"><span style="font-size:13px;font-weight:600;color:#D9B45A">New deal confirmed by Sales today</span><br><b style="font-size:19px">World Dental Congress, Atlas Congress Group, €32,400</b><br><span style="font-size:14px;color:#DCE4EE">Invoice the client, payment due 21 Mar. Operations is booking 2 hotels in GTBeds.</span></span>
+<span style="font-weight:600;color:#D9B45A">Open deal</span>
+</a>
+
+<section aria-label="Money position" style="display:flex;flex-wrap:wrap;border-top:1px solid #C3CDD8;border-bottom:1px solid #C3CDD8;font-variant-numeric:tabular-nums">
+<div style="flex:1 1 180px;padding:16px 20px 16px 0"><b style="display:block;font-size:36px;font-weight:500;line-height:1">€49,606</b><span style="font-size:14px;color:#4A5A6E">sold to clients</span></div>
+<div style="flex:1 1 180px;padding:16px 20px;border-left:1px solid #C3CDD8"><b style="display:block;font-size:36px;font-weight:500;line-height:1">€43,078</b><span style="font-size:14px;color:#4A5A6E">cost from GTBeds</span></div>
+<div style="flex:1 1 180px;padding:16px 20px;border-left:1px solid #C3CDD8"><b style="display:block;font-size:36px;font-weight:500;line-height:1">€42,700</b><span style="font-size:14px;color:#4A5A6E">clients still owe</span></div>
+<div style="flex:1 1 180px;padding:16px 20px;border-left:1px solid #C3CDD8"><b style="display:block;font-size:36px;font-weight:500;line-height:1;color:#D6453D">€29,380</b><span style="font-size:14px;color:#4A5A6E">due to GTBeds by 5 Jan</span></div>
+</section>
+
+<section>
+<h2 style="margin:0 0 8px;font-size:20px;font-weight:600">Profit by event</h2>
+<div style="background:#fff;border-radius:14px;padding:6px 8px;overflow-x:auto">
+<table class="t" style="min-width:720px">
+<thead><tr><th scope="col" style="width:30%">Event</th><th scope="col" style="width:15%;text-align:right">Sold</th><th scope="col" style="width:15%;text-align:right">GTBeds cost</th><th scope="col" style="width:13%;text-align:right">Profit</th><th scope="col" style="width:27%">Margin</th></tr></thead>
+<tbody>
+<tr><td><b>MedTech Europe Expo 2027</b><div style="font-size:13px;color:#4A5A6E">Nordlicht Expo GmbH</div></td><td style="text-align:right">€33,580</td><td style="text-align:right">€29,380</td><td style="text-align:right">€4,200</td><td><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:8px;background:#EEF2F6;border-radius:4px"><div style="width:83%;height:8px;background:#9C6F12;border-radius:4px"></div></div><span>12.5%</span></div></td></tr>
+<tr><td><b>Future Energy Summit</b><div style="font-size:13px;color:#4A5A6E">Gulf Summit Partners, 1 of 2 hotels booked</div></td><td style="text-align:right">€11,376</td><td style="text-align:right">€9,648</td><td style="text-align:right">€1,728</td><td><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:8px;background:#EEF2F6;border-radius:4px"><div style="width:100%;height:8px;background:#9C6F12;border-radius:4px"></div></div><span>15.2%</span></div></td></tr>
+<tr><td><b>Smart Cities Exhibition</b><div style="font-size:13px;color:#4A5A6E">Nordlicht Expo GmbH</div></td><td style="text-align:right">€4,650</td><td style="text-align:right">€4,050</td><td style="text-align:right">€600</td><td><div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:8px;background:#EEF2F6;border-radius:4px"><div style="width:85%;height:8px;background:#9C6F12;border-radius:4px"></div></div><span>12.9%</span></div></td></tr>
+</tbody>
+<tfoot><tr><td>Total</td><td style="text-align:right">€49,606</td><td style="text-align:right">€43,078</td><td style="text-align:right">€6,528</td><td>13.2%</td></tr></tfoot>
+</table>
+</div>
+</section>
+
+<div style="display:flex;flex-wrap:wrap;gap:24px">
+<section style="flex:1 1 440px;min-width:0">
+<h2 style="margin:0 0 8px;font-size:20px;font-weight:600">Clients owe us</h2>
+<div style="background:#fff;border-radius:14px;padding:6px 8px;overflow-x:auto">
+<table class="t">
+<thead><tr><th scope="col" style="width:40%">Invoice</th><th scope="col" style="width:20%">Due</th><th scope="col" style="width:22%;text-align:right">Balance</th><th scope="col" style="width:18%">Status</th></tr></thead>
+<tbody>
+<tr><td><b>INV-2026-014</b><div style="font-size:13px;color:#4A5A6E">Nordlicht Expo, €15,000 of €33,580 paid</div></td><td>25 Jan</td><td style="text-align:right">€18,580</td><td><span class="chip" style="background:#F7EDD8;color:#8A5A00">Part paid</span></td></tr>
+<tr><td><b>INV-2026-019</b><div style="font-size:13px;color:#4A5A6E">Gulf Summit Partners</div></td><td>15 Feb</td><td style="text-align:right">€24,120</td><td><span class="chip" style="background:#EEF2F6;color:#4A5A6E">Open</span></td></tr>
+<tr><td><b>INV-2026-008</b><div style="font-size:13px;color:#4A5A6E">Nordlicht Expo</div></td><td>17 Nov</td><td style="text-align:right">€0</td><td><span class="chip" style="background:#E2F2EA;color:#0F7B55">Paid</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section style="flex:1 1 440px;min-width:0">
+<h2 style="margin:0 0 8px;font-size:20px;font-weight:600">We owe GTBeds</h2>
+<div style="background:#fff;border-radius:14px;padding:6px 8px;overflow-x:auto">
+<table class="t">
+<thead><tr><th scope="col" style="width:40%">Booking</th><th scope="col" style="width:20%">Pay by</th><th scope="col" style="width:22%;text-align:right">Balance</th><th scope="col" style="width:18%">Status</th></tr></thead>
+<tbody>
+<tr><td><b>GTB-BK-5531907</b><div style="font-size:13px;color:#4A5A6E">Spree Grand Hotel</div></td><td style="color:#B3261E;font-weight:600">5 Jan</td><td style="text-align:right">€14,880</td><td><span class="chip" style="background:#FBE3E1;color:#B3261E">Due soon</span></td></tr>
+<tr><td><b>GTB-BK-5531911</b><div style="font-size:13px;color:#4A5A6E">Westend Messe Inn</div></td><td style="color:#B3261E;font-weight:600">5 Jan</td><td style="text-align:right">€14,500</td><td><span class="chip" style="background:#FBE3E1;color:#B3261E">Due soon</span></td></tr>
+<tr><td><b>GTB-BK-5560218</b><div style="font-size:13px;color:#4A5A6E">Creekside Tower Hotel</div></td><td>6 Feb</td><td style="text-align:right">€9,648</td><td><span class="chip" style="background:#EEF2F6;color:#4A5A6E">Open</span></td></tr>
+<tr><td><b>GTB-BK-5402288</b><div style="font-size:13px;color:#4A5A6E">Westend Messe Inn</div></td><td>20 Nov</td><td style="text-align:right">€0</td><td><span class="chip" style="background:#E2F2EA;color:#0F7B55">Paid</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+
+<section id="cost-alert" style="background:#fff;border-radius:14px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+<div><b style="font-size:17px">Cost went up after quoting</b><br><span style="font-size:14px;color:#4A5A6E">Westend Messe Inn was booked at €145 a night against €142 quoted. Profit on GTB-BK-5531911 is €300 lower.</span></div>
+<a href="Booking.dc.html" style="border:1px solid #C3CDD8;border-radius:8px;padding:11px 18px;min-height:44px;box-sizing:border-box;text-decoration:none">Open booking</a>
+</section>
+<p style="margin:0;font-size:13px;color:#4A5A6E">Sample data. Sold amounts use the quoted client rate; cost uses the net rate actually booked in GTBeds.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1440}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { payOpen:false, payType:'client', amount:'18580', paySaved:false, payMsg:'' }; }
+renderVals() {
+const s = this.state, isClient = s.payType === 'client';
+return {
+payOpen: s.payOpen, payType: s.payType, amount: s.amount, paySaved: s.paySaved, payMsg: s.payMsg,
+refLabel: isClient ? 'INV-2026-014, Nordlicht Expo, balance €18,580' : 'GTB-BK-5531907, Spree Grand Hotel, balance €14,880',
+togglePay: () => this.setState({ payOpen: !s.payOpen, paySaved:false }),
+setType: e => this.setState({ payType: e.target.value, amount: e.target.value === 'client' ? '18580' : '14880' }),
+setAmount: e => this.setState({ amount: e.target.value }),
+savePay: () => this.setState({ payOpen:false, paySaved:true, payMsg: (isClient ? 'Payment of €' + Number(s.amount||0).toLocaleString('en-GB') + ' received from the client is recorded.' : 'Payment of €' + Number(s.amount||0).toLocaleString('en-GB') + ' to GTBeds is recorded.') })
+};
+}
+}
+</script>
+</body>
+</html>

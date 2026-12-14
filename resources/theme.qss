@@ -1,0 +1,92 @@
+/* Meridian Hotel Operations Hub - matches Design screens/ (night blue, brass for GTBeds data, coral for urgent) */
+* { font-family: "Schibsted Grotesk"; color: #0F2236; }
+QMainWindow, QDialog, #page, #pageScroll, #pageScroll > QWidget > QWidget { background: #EEF2F6; }
+
+/* ---------- sidebar ---------- */
+#sidebar { background: #0F2236; min-width: 252px; max-width: 252px; }
+#sidebar QLabel { color: #FFFFFF; background: transparent; }
+#brandName { font-size: 18px; font-weight: 700; }
+#brandSub, #signedInCaption, #accessNote, #signedInEmail { color: #B9C6D6; font-size: 13px; }
+#signedInBox { background: #1C3350; border-radius: 8px; }
+#signedInName { font-weight: 600; font-size: 15px; }
+#signedInRole { color: #D9B45A; font-size: 13px; }
+#navHeading { color: #D9B45A; font-size: 12px; font-weight: 600; padding: 12px 12px 2px 12px; }
+#navButton { text-align: left; padding: 10px 12px; min-height: 24px; border: 0; border-radius: 8px;
+             background: transparent; color: #DCE4EE; font-size: 15px; }
+#navButton:hover { background: #1C3350; }
+#navButton:checked { background: #FFFFFF; color: #0F2236; font-weight: 600; }
+#signOutButton { text-align: left; padding: 8px 10px; border: 0; border-radius: 6px; background: transparent; color: #DCE4EE; }
+#signOutButton:hover { background: #2A4566; }
+
+/* ---------- page text ---------- */
+#pageTitle { font-size: 34px; font-weight: 600; }
+#pageSubtitle, .muted, #muted { color: #4A5A6E; font-size: 15px; }
+#sectionTitle { font-size: 20px; font-weight: 600; }
+#brassNote { color: #9C6F12; font-weight: 500; }
+#errorText { color: #B3261E; font-weight: 600; }
+#successText { color: #0F7B55; font-weight: 600; }
+#bigNumber { font-size: 28px; font-weight: 600; }
+#bigNumberLabel { color: #4A5A6E; font-size: 13px; }
+
+/* ---------- cards ---------- */
+#card { background: #FFFFFF; border-radius: 14px; }
+#cardDark { background: #0F2236; border-radius: 14px; }
+#cardDark QLabel { color: #FFFFFF; }
+#cardHighlight { background: #FFFFFF; border: 2px solid #0F2236; border-radius: 14px; }
+#alertCard { background: #FDECEA; border: 1px solid #D6453D; border-radius: 12px; }
+#alertCard QLabel { color: #B3261E; }
+#infoCard { background: #E2F2EA; border-radius: 12px; }
+#infoCard QLabel { color: #0F7B55; }
+
+/* ---------- chips ---------- */
+#chip { border-radius: 4px; padding: 2px 10px; font-size: 13px; font-weight: 500; }
+#chip[tone="draft"] { background: #F7EDD8; color: #8A5A00; }
+#chip[tone="ok"] { background: #E2F2EA; color: #0F7B55; }
+#chip[tone="urgent"] { background: #FDECEA; color: #B3261E; }
+#chip[tone="info"] { background: #E3EAF2; color: #1C3350; }
+
+/* ---------- buttons ---------- */
+QPushButton { font-size: 15px; font-weight: 600; border-radius: 8px; padding: 9px 16px; min-height: 22px;
+              background: #FFFFFF; border: 1px solid #0F2236; color: #0F2236; }
+QPushButton:hover { background: #F2F5F9; }
+QPushButton:disabled { color: #9AA7B6; border-color: #C3CDD8; }
+QPushButton[kind="primary"] { background: #0F2236; color: #FFFFFF; border: 0; }
+QPushButton[kind="primary"]:hover { background: #1C3350; }
+QPushButton[kind="primary"]:disabled { background: #9AA7B6; color: #FFFFFF; }
+QPushButton[kind="urgent"] { background: #D6453D; color: #FFFFFF; border: 0; }
+QPushButton[kind="urgent"]:hover { background: #B83A33; }
+QPushButton[kind="link"] { background: transparent; border: 0; color: #9C6F12; padding: 4px 6px; }
+QPushButton[kind="link"]:hover { color: #0F2236; }
+
+/* ---------- inputs ---------- */
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateEdit, QPlainTextEdit, QTextEdit {
+    font-size: 15px; background: #FFFFFF; border: 1px solid #C3CDD8; border-radius: 8px; padding: 7px 9px; min-height: 22px; }
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus, QDateEdit:focus, QPlainTextEdit:focus {
+    border: 2px solid #0F2236; }
+QComboBox QAbstractItemView { background: #FFFFFF; selection-background-color: #E3EAF2; selection-color: #0F2236; }
+QLabel[field="true"] { color: #4A5A6E; font-size: 13px; }
+QCheckBox { font-size: 15px; spacing: 8px; }
+
+/* ---------- tables ---------- */
+QTableView { background: #FFFFFF; border: 0; border-radius: 14px; gridline-color: #D9E0E8; font-size: 15px;
+             selection-background-color: #E3EAF2; selection-color: #0F2236; alternate-background-color: #F7F9FB; }
+QTableView::item { padding: 6px 10px; border-bottom: 1px solid #D9E0E8; }
+QHeaderView::section { background: #FFFFFF; color: #4A5A6E; font-size: 14px; font-weight: 500; border: 0;
+                       border-bottom: 1px solid #D9E0E8; padding: 10px 10px; }
+QTableCornerButton::section { background: #FFFFFF; border: 0; }
+
+/* ---------- lists (to-do) ---------- */
+QListWidget#todoList { background: #FFFFFF; border: 0; border-radius: 14px; padding: 4px 12px; font-size: 15px; }
+QListWidget#todoList::item { border-bottom: 1px solid #D9E0E8; padding: 6px 0; }
+QListWidget#todoList::item:selected { background: #F2F5F9; color: #0F2236; }
+
+QTabWidget::pane { border: 0; }
+QTabBar::tab { background: transparent; padding: 10px 16px; font-size: 15px; color: #4A5A6E; border-bottom: 2px solid transparent; }
+QTabBar::tab:selected { color: #0F2236; font-weight: 600; border-bottom: 2px solid #9C6F12; }
+
+QScrollArea { border: 0; background: transparent; }
+QScrollBar:vertical { background: transparent; width: 10px; }
+QScrollBar::handle:vertical { background: #C3CDD8; border-radius: 5px; min-height: 30px; }
+QScrollBar::add-line, QScrollBar::sub-line { height: 0; }
+QToolTip { background: #0F2236; color: #FFFFFF; border: 0; padding: 6px; }
+QMessageBox QLabel { font-size: 15px; }

@@ -1,0 +1,43 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "mingw-debug",
+      "displayName": "Qt 6.10.3 MinGW (Debug)",
+      "generator": "Ninja",
+      "binaryDir": "D:/Builds/MeridianHub/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_PREFIX_PATH": "D:/Qt/6.10.3/mingw_64",
+        "CMAKE_C_COMPILER": "D:/Qt/Tools/mingw1310_64/bin/gcc.exe",
+        "CMAKE_CXX_COMPILER": "D:/Qt/Tools/mingw1310_64/bin/g++.exe",
+        "CMAKE_MAKE_PROGRAM": "D:/Qt/Tools/Ninja/ninja.exe"
+      },
+      "environment": {
+        "PATH": "D:/Qt/Tools/mingw1310_64/bin;D:/Qt/6.10.3/mingw_64/bin;D:/PostgreSQL/pgsql/bin;$penv{PATH}"
+      }
+    },
+    {
+      "name": "mingw-release",
+      "inherits": "mingw-debug",
+      "displayName": "Qt 6.10.3 MinGW (Release)",
+      "binaryDir": "D:/Builds/MeridianHub/release",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "mingw-debug", "configurePreset": "mingw-debug" },
+    { "name": "mingw-release", "configurePreset": "mingw-release" }
+  ],
+  "testPresets": [
+    {
+      "name": "mingw-debug",
+      "configurePreset": "mingw-debug",
+      "output": { "outputOnFailure": true },
+      "environment": {
+        "PATH": "D:/Qt/Tools/mingw1310_64/bin;D:/Qt/6.10.3/mingw_64/bin;D:/PostgreSQL/pgsql/bin;$penv{PATH}",
+        "QT_QPA_PLATFORM": "offscreen"
+      }
+    }
+  ]
+}

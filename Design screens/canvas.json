@@ -1,0 +1,161 @@
+{
+"v": 3,
+"createdOnFiles": {
+"v": 1,
+"at": "2026-12-14T03:50:00Z"
+},
+"title": "Meridian Event Stays — Hotel Operations Hub",
+"launch": {
+"view": "canvas"
+},
+"pages": [],
+"boards": {
+"Main.dc.html": {
+"x": 0,
+"y": 0,
+"w": 1440,
+"h": 1760,
+"title": "Operations dashboard",
+"expand": "fill",
+"is_interactive": true
+},
+"Options.dc.html": {
+"x": 1520,
+"y": 0,
+"w": 1440,
+"h": 1640,
+"title": "Operations: add hotel options from GTBeds B2B",
+"expand": "fill",
+"is_interactive": true
+},
+"Quote.dc.html": {
+"x": 3040,
+"y": 0,
+"w": 1440,
+"h": 1520,
+"title": "Sales: quotation builder",
+"expand": "fill",
+"is_interactive": true
+},
+"Booking.dc.html": {
+"x": 0,
+"y": 1880,
+"w": 1440,
+"h": 1280,
+"title": "Operations: record GTBeds booking",
+"expand": "fill",
+"is_interactive": true
+},
+"Finance.dc.html": {
+"x": 1520,
+"y": 1880,
+"w": 1440,
+"h": 1440,
+"title": "Manager: finance",
+"expand": "fill",
+"is_interactive": true
+},
+"Sidebar.dc.html": {
+"x": 3040,
+"y": 1880,
+"w": 252,
+"h": 1000,
+"title": "Sidebar component"
+},
+"NewEvent.dc.html": {
+"x": -1520,
+"y": 0,
+"w": 1440,
+"h": 1260,
+"title": "Manager: send event to Operations",
+"expand": "fill",
+"is_interactive": true
+},
+"SalesTodo.dc.html": {
+"x": -1520,
+"y": 1880,
+"w": 1440,
+"h": 1760,
+"title": "Sales dashboard",
+"expand": "fill",
+"is_interactive": true
+},
+"DealConfirmed.dc.html": {
+"x": 4560,
+"y": 0,
+"w": 1440,
+"h": 1100,
+"title": "Sales: confirm deal, send to Manager and Operations",
+"expand": "fill",
+"is_interactive": true
+},
+"Team.dc.html": {
+"x": 4560,
+"y": 1880,
+"w": 1440,
+"h": 1720,
+"title": "Manager: team performance",
+"expand": "fill",
+"is_interactive": true
+},
+"Access.dc.html": {
+"x": 6080,
+"y": 0,
+"w": 1440,
+"h": 1640,
+"title": "Manager: access and roles",
+"expand": "fill",
+"is_interactive": true
+},
+"NoAccess.dc.html": {
+"x": 6080,
+"y": 1880,
+"w": 1440,
+"h": 900,
+"title": "No access: Operations user opens Finance",
+"expand": "fill",
+"is_interactive": true
+},
+"Login.dc.html": {
+"x": 7600,
+"y": 0,
+"w": 1440,
+"h": 900,
+"title": "Sign in",
+"expand": "fill",
+"is_interactive": true
+}
+},
+"order": [
+"Main.dc.html",
+"Options.dc.html",
+"Quote.dc.html",
+"Booking.dc.html",
+"Finance.dc.html",
+"Sidebar.dc.html",
+"NewEvent.dc.html",
+"SalesTodo.dc.html",
+"DealConfirmed.dc.html",
+"Team.dc.html",
+"Access.dc.html",
+"NoAccess.dc.html",
+"Login.dc.html"
+],
+"notes": {
+"t1": {
+"x": -1520,
+"y": -300,
+"text": "Hotel operations hub: the GTBeds workflow",
+"kind": "title1",
+"maxW": 10560
+},
+"n1": {
+"x": 3380,
+"y": 1880,
+"w": 360,
+"text": "Flow: Manager sends the event → Operations adds and submits hotel options from GTBeds B2B → Sales quotes and confirms the deal → deal goes to Manager and Operations → Operations books in GTBeds → Manager tracks receivables, GTBeds payables and profit. Finance is Manager-only. Sample data is fictional.",
+"fill": "blue"
+}
+},
+"designSystems": []
+}

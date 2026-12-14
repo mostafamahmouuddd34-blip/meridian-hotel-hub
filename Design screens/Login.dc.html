@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#0F2236}a{color:#0F2236}a:hover{color:#9C6F12}</style>
+</helmet>
+<main style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:40px 16px;background:#0F2236;font-family:'Schibsted Grotesk',system-ui,sans-serif;color:#0F2236">
+<section style="background:#fff;border-radius:14px;padding:36px;width:100%;max-width:440px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;gap:12px;align-items:center">
+<svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><rect x="1" y="1" width="38" height="26" rx="4" fill="none" stroke="#9C6F12" stroke-width="2"></rect><rect x="1" y="7" width="38" height="5" fill="#9C6F12"></rect><circle cx="31" cy="20" r="3" fill="#0F2236"></circle></svg>
+<div><b style="font-size:18px;display:block;line-height:1.1">Meridian</b><span style="font-size:13px;color:#4A5A6E">Event stays desk</span></div>
+</div>
+<h1 style="margin:6px 0 0;font-size:30px;font-weight:600;line-height:1.1">Sign in</h1>
+<p style="margin:0;color:#4A5A6E;font-size:15px">You'll only see the pages your role allows.</p>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4A5A6E">Work email<input type="email" value="{{email}}" onChange="{{setEmail}}" autocomplete="username" style="font:inherit;font-size:16px;color:#0F2236;border:1px solid #C3CDD8;border-radius:8px;padding:10px 12px;min-height:44px;box-sizing:border-box"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4A5A6E">Password<input type="password" value="{{pw}}" onChange="{{setPw}}" autocomplete="current-password" style="font:inherit;font-size:16px;color:#0F2236;border:1px solid #C3CDD8;border-radius:8px;padding:10px 12px;min-height:44px;box-sizing:border-box"></label>
+<sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0;color:#B3261E;font-weight:600;font-size:14px">{{err}}</p></sc-if>
+<sc-if value="{{notReady}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{signIn}}" style="font:inherit;font-size:16px;background:#0F2236;color:#fff;border:0;border-radius:8px;padding:12px 18px;min-height:48px;font-weight:600;cursor:pointer">Sign in</button></sc-if>
+<sc-if value="{{ready}}" hint-placeholder-val="{{ false }}"><a href="{{dest}}" style="display:flex;justify-content:center;font-size:16px;background:#0F7B55;color:#fff;border-radius:8px;padding:12px 18px;min-height:48px;box-sizing:border-box;font-weight:600;text-decoration:none">Continue as {{who}}</a></sc-if>
+<div style="border-top:1px solid #D9E0E8;padding-top:14px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:13px;color:#4A5A6E">Demo accounts, any password</span>
+<sc-for list="{{demos}}" as="d" hint-placeholder-count="3">
+<button type="button" onClick="{{d.fill}}" style="font:inherit;font-size:15px;text-align:left;background:#F7F9FB;border:1px solid #D9E0E8;border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer;color:#0F2236"><b>{{d.name}}</b>, {{d.role}}</button>
+</sc-for>
+</div>
+</section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { email:'', pw:'', err:'', dest:'' }; }
+renderVals() {
+const s = this.state;
+const U = { 'nour@meridian.example':['Nour Adel','Operations','Main.dc.html'], 'karim@meridian.example':['Karim Fathy','Operations','Main.dc.html'],
+ 'salma@meridian.example':['Salma Hassan','Sales','SalesTodo.dc.html'], 'youssef@meridian.example':['Youssef Samir','Sales','SalesTodo.dc.html'], 'mariam@meridian.example':['Mariam Ali','Sales','SalesTodo.dc.html'],
+ 'ahmed@meridian.example':['Ahmed Mostafa','Manager','NewEvent.dc.html'] };
+const u = U[(s.email || '').trim().toLowerCase()];
+return {
+email: s.email, pw: s.pw, err: s.err, dest: s.dest, ready: !!s.dest, notReady: !s.dest, who: u ? u[0] : '',
+setEmail: e => this.setState({ email: e.target.value, err:'', dest:'' }),
+setPw: e => this.setState({ pw: e.target.value, err:'' }),
+signIn: () => { if (!u) return this.setState({ err:'No account with that email. Check it, or ask your Manager.' }); if (!s.pw) return this.setState({ err:'Enter your password.' }); this.setState({ dest: u[2] }); },
+demos: [['nour@meridian.example','Nour Adel','Operations'],['salma@meridian.example','Salma Hassan','Sales'],['ahmed@meridian.example','Ahmed Mostafa','Manager']].map(([em,name,role]) => ({ name, role, fill: () => this.setState({ email: em, pw:'demo', err:'', dest:'' }) }))
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Access and roles</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EEF2F6}
+a{color:#0F2236}a:hover{color:#9C6F12}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip}
+.t th{text-align:left;font-weight:500;color:#4A5A6E;font-size:14px;padding:10px 12px;border-bottom:1px solid #D9E0E8}
+.t td{padding:10px 12px;border-bottom:1px solid #D9E0E8;font-size:15px}
+.t tbody tr:last-child td{border-bottom:0}
+.t tbody th{font-weight:500;color:#0F2236;font-size:15px}
+.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:'Schibsted Grotesk',system-ui,sans-serif;color:#0F2236;background:#EEF2F6">
+<dc-import name="Sidebar" active="access" role="mgmt" hint-size="252px,1000px"></dc-import>
+<main style="flex:999 1 560px;min-width:0;max-width:1188px;box-sizing:border-box;padding:32px 40px 60px;display:flex;flex-direction:column;gap:26px">
+<div>
+<h1 style="margin:0;font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-0.5px">Each team sees only its own pages</h1>
+<p style="margin:8px 0 0;color:#4A5A6E;font-size:17px;max-width:70ch">The Manager can open every page and do every action. Only the Manager can send new events to Operations.</p>
+</div>
+
+<section style="display:flex;flex-wrap:wrap;gap:18px 24px;align-items:center;background:#0F2236;color:#fff;border-radius:14px;padding:22px 24px">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#D9B45A" stroke-width="1.8" aria-hidden="true" style="flex:none"><path d="M4 12h12M12 6l6 6-6 6"></path><path d="M20 4v16"></path></svg>
+<div style="flex:1 1 380px;min-width:0"><b style="font-size:19px">Sending events to Operations is Manager only</b><br><span style="color:#DCE4EE">Operations and Sales can't create events. Operations receives them in their to-do list.</span></div>
+<a href="NewEvent.dc.html" style="background:#D9B45A;color:#0F2236;border-radius:8px;padding:12px 18px;min-height:44px;box-sizing:border-box;font-weight:700;text-decoration:none">Send event to Operations</a>
+</section>
+
+<section>
+<h2 style="margin:0 0 8px;font-size:20px;font-weight:600">What each role can do</h2>
+<div style="background:#fff;border-radius:14px;padding:6px 8px;overflow-x:auto">
+<table class="t" style="min-width:680px">
+<thead><tr><th scope="col" style="width:46%">Page or action</th><th scope="col" style="width:18%;text-align:center">Operations</th><th scope="col" style="width:18%;text-align:center">Sales</th><th scope="col" style="width:18%;text-align:center">Manager</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align:left;padding:10px 12px;border-bottom:1px solid #D9E0E8;background:#F7EDD8"><b>Send events to Operations</b></th><td style="text-align:center;background:#F7EDD8;color:#B3261E">No</td><td style="text-align:center;background:#F7EDD8;color:#B3261E">No</td><td style="text-align:center;background:#F7EDD8;color:#0F7B55;font-weight:600">Yes</td></tr>
+<tr><th scope="row" style="text-align:left;padding:10px 12px;border-bottom:1px solid #D9E0E8">Operations dashboard and to-do</th><td style="text-align:center;color:#0F7B55;font-weight:600">Yes</td><td style="text-align:center;color:#B3261E">No</td><td style="text-align:center;color:#0F7B55;font-weight:600">Yes</td></tr>
+<tr><th scope="row" style="text-align:left;padding:10px 12px;border-bottom:1px solid #D9E0E8">Add and submit hotel options from GTBeds</th><td style="text-align:center;color:#0F7B55;font-weight:600">Yes</td><td style="text-align:center;color:#B3261E">No</td><td style="text-align:center;color:#0F7B55;font-weight:600">Yes</td></tr>
+<tr><th scope="row" style="text-align:left;padding:10px 12px;border-bottom:1px solid #D9E0E8">Record GTBeds bookings</th><td style="text-align:center;color:#0F7B55;font-weight:600">Yes</td><td style="text-align:center;color:#B3261E">No</td><td style="text-align:center;color:#0F7B55;font-weight:600">Yes</td></tr>
+<tr><th scope="row" style="text-align:left;padding:10px 12px;border-bottom:1px solid #D9E0E8">Sales dashboard and to-do</th><td style="text-align:center;color:#B3261E">No</td><td style="text-align:center;color:#0F7B55;font-weight:600">Yes</td><td style="text-align:center;color:#0F7B55;font-weight:600">Yes</td></tr>
+<tr><th scope="row" style="text-align:left;padding:10px 12px;border-bottom:1px solid #D9E0E8">Build and send quotations</th><td style="text-align:center;color:#B3261E">No</td><td style="text-align:center;color:#0F7B55;font-weight:600">Yes</td><td style="text-align:center;color:#0F7B55;font-weight:600">Yes</td></tr>
+<tr><th scope="row" style="text-align:left;padding:10px 12px;border-bottom:1px solid #D9E0E8">Confirm deals and send to Manager and Operations</th><td style="text-align:center;color:#B3261E">No</td><td style="text-align:center;color:#0F7B55;font-weight:600">Yes</td><td style="text-align:center;color:#0F7B55;font-weight:600">Yes</td></tr>
+<tr><th scope="row" style="text-align:left;padding:10px 12px;border-bottom:1px solid #D9E0E8">Finance, payments and profit</th><td style="text-align:center;color:#B3261E">No</td><td style="text-align:center;color:#B3261E">No</td><td style="text-align:center;color:#0F7B55;font-weight:600">Yes</td></tr>
+<tr><th scope="row" style="text-align:left;padding:10px 12px;border-bottom:1px solid #D9E0E8">Team performance</th><td style="text-align:center;color:#B3261E">No</td><td style="text-align:center;color:#B3261E">No</td><td style="text-align:center;color:#0F7B55;font-weight:600">Yes</td></tr>
+<tr><th scope="row" style="text-align:left;padding:10px 12px">Access and roles</th><td style="text-align:center;color:#B3261E">No</td><td style="text-align:center;color:#B3261E">No</td><td style="text-align:center;color:#0F7B55;font-weight:600">Yes</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin:8px 0 0;font-size:13px;color:#4A5A6E">Anyone who opens a page outside their team sees a <a href="NoAccess.dc.html" style="color:#9C6F12;font-weight:600">no access screen</a> instead.</p>
+</section>
+
+<section>
+<h2 style="margin:0 0 8px;font-size:20px;font-weight:600">Staff and their roles</h2>
+<div style="background:#fff;border-radius:14px;padding:6px 8px;overflow-x:auto">
+<table class="t" style="min-width:680px">
+<thead><tr><th scope="col" style="width:34%">Employee</th><th scope="col" style="width:26%">Role</th><th scope="col" style="width:40%">Can open</th></tr></thead>
+<tbody>
+<sc-for list="{{staff}}" as="p" hint-placeholder-count="6">
+<tr><td><b>{{p.name}}</b><div style="font-size:13px;color:#4A5A6E">{{p.email}}</div></td>
+<td><sc-if value="{{p.locked}}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;gap:6px;align-items:center;font-weight:600">Manager <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9C6F12" stroke-width="2" aria-label="Locked"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span></sc-if>
+<sc-if value="{{p.free}}" hint-placeholder-val="{{ true }}"><select value="{{p.role}}" onChange="{{p.setRole}}" aria-label="Role" style="font:inherit;font-size:16px;color:#0F2236;background:#fff;border:1px solid #C3CDD8;border-radius:8px;padding:8px 10px;min-height:44px"><option value="ops">Operations</option><option value="sales">Sales</option></select></sc-if></td>
+<td style="font-size:14px;color:#4A5A6E">{{p.scope}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<sc-if value="{{changed}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:10px 0 0;padding:12px 16px;background:#E2F2EA;color:#0F7B55;border-radius:10px;font-weight:600">{{changed}}</p></sc-if>
+</section>
+<p style="margin:0;font-size:13px;color:#4A5A6E">Sample staff. Names and emails are made up.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { changed:'', roles:{ nour:'ops', karim:'ops', salma:'sales', youssef:'sales', mariam:'sales' } }; }
+renderVals() {
+const s = this.state;
+const SCOPE = { ops:'Operations dashboard, hotel options, GTBeds bookings', sales:'Sales dashboard, quotations, confirm deals', mgmt:'Every page and action, including sending events' };
+const NAME = { ops:'Operations', sales:'Sales' };
+const P = [['ahmed','Ahmed Mostafa','ahmed@meridian.example','mgmt'],['nour','Nour Adel','nour@meridian.example'],['karim','Karim Fathy','karim@meridian.example'],['salma','Salma Hassan','salma@meridian.example'],['youssef','Youssef Samir','youssef@meridian.example'],['mariam','Mariam Ali','mariam@meridian.example']];
+return {
+changed: s.changed,
+staff: P.map(([id,name,email,fixed]) => {
+const role = fixed || s.roles[id];
+return { name, email, role, locked: !!fixed, free: !fixed, scope: SCOPE[role],
+setRole: e => { const v = e.target.value; this.setState({ roles: Object.assign({}, s.roles, { [id]: v }), changed: name + ' now has ' + NAME[v] + ' access only.' }); } };
+})
+};
+}
+}
+</script>
+</body>
+</html>

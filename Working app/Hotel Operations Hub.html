@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian Event Stays — Hotel Operations Hub</title>
+<meta name="claude:search" content="An internal B2B management system for an event accommodation company. Operations enters hotel options, net rates and booking confirmations sourced from an external bed bank, Sales turns them into client quotations with markup, and only the manager sees finance: client receivables, supplier payables and profit. Deep navy sidebar with role switcher, pipeline steps, dashboards and data tables. Works like a travel agency back-office or group-accommodation CRM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:#0a2540;--sky:#8fd3ff;--pink:#ff5c8a;--bg:light-dark(#f3f6fa,#08182b);--panel:light-dark(#fff,#0f2440);--ink:light-dark(#0a2540,#e9f2fb);--mute:light-dark(#5a6b80,#93a8bf);--line:light-dark(#dfe6ee,#1f3a5c);--soft:light-dark(#eaf4fc,#13304f);--ok:light-dark(#0f7b55,#5fd3a2);--warn:light-dark(#9a5600,#ffbf5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:600}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh}
+.side{background:var(--sea);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px}
+.brand b{font-size:19px;font-weight:600;line-height:1.1}.brand small{display:block;color:var(--sky);font-size:13px}
+.mark{width:36px;height:36px;flex:none}
+.rolebox{padding:0 4px}.rolebox label{font-size:13px;color:#9db6cf;display:block;margin-bottom:4px}
+.rolebox select{width:100%;background:#ffffff14;border:1px solid #ffffff2e;border-radius:10px;color:#fff;padding:9px 10px;min-height:44px}
+.rolebox option{color:#0a2540}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{color:#cfe3f5;text-decoration:none;padding:10px 12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+nav a:hover{background:#ffffff14;color:#fff}
+nav a.on{background:var(--sky);color:var(--sea);font-weight:600}
+nav a i{font-style:normal;font-size:13px;background:var(--pink);color:#fff;border-radius:99px;padding:0 8px}
+.side .foot{margin-top:auto;font-size:13px;color:#9db6cf;padding:0 8px}
+.side .foot button{background:none;border:1px solid #ffffff33;color:#fff;border-radius:8px;padding:8px 10px;margin-top:8px;min-height:40px;width:100%}
+main{padding:26px clamp(16px,3vw,40px) 60px;max-width:1320px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top h1{font-size:clamp(30px,4vw,44px);font-weight:300}
+.top p{margin:6px 0 0;color:var(--mute)}
+.src{display:inline-flex;gap:6px;align-items:center;font-size:13px;background:var(--soft);border-radius:99px;padding:3px 10px;margin-top:8px;color:var(--ink)}
+.src b{color:var(--pink)}
+.btn{background:var(--pink);color:#fff;border:0;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:600}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn.sea{background:var(--sea);color:#fff}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.panel h2{font-size:20px;margin-bottom:12px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{position:sticky;height:auto;padding:10px 12px 0;gap:8px;z-index:5}.brand{display:none}.rolebox{display:flex;gap:8px;align-items:center}.rolebox label{margin:0;white-space:nowrap}nav{flex-direction:row;overflow-x:auto;padding-bottom:10px}nav a{flex:none}.side .foot{display:none}}
+</style>
+<div class="app">
+<aside class="side">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#8fd3ff"/><path d="M9 26V12l9 8 9-8v14" fill="none" stroke="#0a2540" stroke-width="3" stroke-linejoin="round"/><circle cx="27" cy="9" r="3.5" fill="#ff5c8a"/></svg>
+    <div><b>Meridian</b><small>Hotel operations hub</small></div>
+  </div>
+  <div class="rolebox"><label for="role">Working as</label><select id="role"><option value="ops">Operations</option><option value="sales">Sales</option><option value="mgmt">Manager</option></select></div>
+  <nav id="nav"></nav>
+  <div class="foot">Hotel searches, availability and reservations are done in GTBeds. This system records what Operations finds there.<br><br>Data is saved in this browser only.<button id="reset">Reset sample data</button></div>
+</aside>
+<main id="main"></main>
+</div>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.kpi span{color:var(--mute);font-size:14px}.kpi b{display:block;font-size:30px;font-weight:300;line-height:1.1;margin:4px 0}
+.kpi small{font-size:13px;color:var(--mute)}
+.kpi.hero{background:var(--sea);color:#fff;border-color:var(--sea)}.kpi.hero span,.kpi.hero small{color:var(--sky)}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar>div{height:100%;background:var(--sky);border-radius:99px}
+.prow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.prow:last-child{border:0}.prow small{display:block;color:var(--mute);font-size:13px}
+.prow .pct{text-align:end;font-variant-numeric:tabular-nums;font-weight:600;min-width:56px}
+table{width:100%;border-collapse:collapse}
+th{text-align:start;font-weight:500;color:var(--mute);font-size:14px;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--soft)}
+td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--mute);font-size:13px}
+.chip{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--soft);white-space:nowrap;font-weight:500}
+.chip.g{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.chip.w{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.chip.b{background:color-mix(in srgb,var(--pink) 18%,transparent);color:var(--pink)}
+.chip.n{background:var(--soft);color:var(--mute)}
+.task{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}.task:last-child{border:0}
+.task:hover b{text-decoration:underline}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--warn);margin-top:7px;flex:none}.dot.b{background:var(--pink)}.dot.g{background:var(--ok)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tools input,.tools select,.f input,.f select,.f textarea{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;color:var(--ink)}
+.tools input{flex:1 1 220px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:8px 16px;min-height:42px}
+.tabs button.on{background:var(--sea);color:#fff;border-color:var(--sea)}
+.empty{padding:36px;text-align:center;color:var(--mute)}
+.stars{color:var(--warn);letter-spacing:1px;font-size:13px}
+.log{font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}.log:last-child{border:0}.log span{color:var(--mute)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.flow div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;color:var(--mute)}
+.flow b{display:block;color:var(--ink);font-size:16px}
+.flow div.me{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}
+@media(max-width:700px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<style>
+.ov{position:fixed;inset:0;background:#0a254099;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:20;overflow-y:auto}
+.ov.open{display:flex}
+.modal{background:var(--panel);border-radius:18px;width:min(900px,100%);padding:24px;box-shadow:0 30px 80px #0006}
+.modal header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.modal header h2{font-size:24px;font-weight:500}
+.modal h3{font-size:18px;margin:22px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.x{background:none;border:0;font-size:28px;line-height:1;width:44px;height:44px;color:var(--mute)}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.f label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--mute)}
+.f label.full,.full{grid-column:1/-1}
+.f .tbl input{min-height:40px;padding:6px 8px;width:100%}
+.calc{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.err{color:var(--pink);font-weight:600;font-size:14px;min-height:20px}
+.actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px 18px;margin:0}
+.dl dt{font-size:13px;color:var(--mute)}.dl dd{margin:0;font-weight:500}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 18px}
+.steps span{flex:1 1 120px;font-size:13px;padding:8px 10px;border-radius:10px;background:var(--soft);color:var(--mute)}
+.steps span.done{background:var(--sea);color:#fff}.steps span.now{background:var(--pink);color:#fff}
+.doc{border:1px solid var(--line);border-radius:12px;padding:22px}
+.doc .dh{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.doc .dh h3{font-size:26px;font-weight:300;margin:0}
+.tot{display:flex;justify-content:flex-end;gap:24px;margin-top:10px;font-size:18px}
+.internal{background:color-mix(in srgb,var(--warn) 12%,transparent);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--sea);color:#fff;padding:12px 18px;border-radius:12px;display:none;gap:14px;align-items:center;z-index:30;box-shadow:0 10px 30px #0005;max-width:calc(100% - 24px)}
+.toast.open{display:flex}.toast button{background:none;border:0;color:var(--sky);font-weight:700;min-height:36px}
+</style>
+<div class="ov" id="ov"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><header><h2 id="mt"></h2><button class="x" id="mx" aria-label="Close">×</button></header><div id="mb"></div></div></div>
+<div class="toast" id="toast" role="status"><span id="tm"></span><button id="tu">Undo</button></div>
+
+<script>
+{
+const KEY='meridian-ops-v2';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=s=>new Date(s+'T00:00:00');
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addD=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+const nights=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const today=iso(new Date());
+const daysTo=s=>s?nights(today,s):9999;
+const fmtD=s=>s?D(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—';
+const fmtS=s=>s?D(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'—';
+const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n||0);
+const uid=p=>p+Math.random().toString(36).slice(2,8);
+const ROLES={ops:'Operations',sales:'Sales',mgmt:'Manager',fin:'Manager'};
+
+/* ---------- sample data ---------- */
+function seed(){
+  const clients=[
+    {id:'c1',name:'Nordlicht Expo GmbH',country:'Germany',contact:'Katrin Weber',email:'k.weber@nordlicht-expo.example',terms:21},
+    {id:'c2',name:'Gulf Summit Partners',country:'United Arab Emirates',contact:'Omar Haddad',email:'omar@gulfsummit.example',terms:21},
+    {id:'c3',name:'Atlas Congress Group',country:'Spain',contact:'Lucía Ferrer',email:'lferrer@atlascongress.example',terms:30},
+    {id:'c4',name:'Pacific Medical Conferences',country:'Singapore',contact:'Daniel Tan',email:'daniel.tan@pmc.example',terms:30}];
+  const H=(id,name,city,stars,km,code)=>({id,name,city,stars,km,code});
+  const hotels=[H('h1','Spree Grand Hotel','Berlin',5,2.1,'GTB-BER-20114'),H('h2','Westend Messe Inn','Berlin',4,0.6,'GTB-BER-20387'),H('h3','Charlotten Suites','Berlin',4,3.4,'GTB-BER-21902'),
+    H('h4','Creekside Tower Hotel','Dubai',5,4.0,'GTB-DXB-55120'),H('h5','Trade Centre Residence','Dubai',4,0.4,'GTB-DXB-55871'),
+    H('h6','Hotel Montjuïc Plaza','Barcelona',4,2.8,'GTB-BCN-30455'),H('h7','Gran Via Business Hotel','Barcelona',4,0.5,'GTB-BCN-30991'),H('h8','Mar Bella Resort','Barcelona',5,7.2,'GTB-BCN-31206'),
+    H('h9','Bayfront Pavilion Hotel','Singapore',5,0.3,'GTB-SIN-70218'),H('h10','Marina Gate Hotel','Singapore',4,1.5,'GTB-SIN-70544')];
+  const R=(id,clientId,event,city,venue,checkIn,checkOut,rooms,pref,created)=>({id,clientId,event,city,venue,checkIn,checkOut,rooms,pref,created,lost:false});
+  const requests=[R('r1','c1','MedTech Europe Expo 2027','Berlin','Messe Berlin','2027-02-15','2027-02-19',40,'4–5★, walking distance or shuttle','2026-10-02'),
+    R('r2','c2','Future Energy Summit','Dubai','World Trade Centre','2027-03-08','2027-03-11',30,'5★ for VIP delegates, 4★ for staff','2026-10-20'),
+    R('r3','c3','World Dental Congress','Barcelona','Fira Gran Via','2027-04-20','2027-04-24',50,'4★, breakfast included, under €190','2026-11-10'),
+    R('r4','c4','Asia Health Leaders Forum','Singapore','Bayfront Expo Centre','2027-05-12','2027-05-14',20,'Speakers: 5★ near venue','2026-12-01'),
+    R('r5','c1','Digital Health Berlin','Berlin','CityCube Berlin','2027-06-07','2027-06-10',25,'Budget 4★, singles','2026-12-11'),
+    R('r6','c1','Smart Cities Exhibition','Berlin','Messe Berlin','2026-12-08','2026-12-10',15,'Near venue','2026-08-15')];
+  const O=(id,reqId,hotelId,roomType,board,net,avail,cancel,validUntil,gtRef,entered)=>({id,reqId,hotelId,roomType,board,net,avail,cancel,validUntil,gtRef,entered,soldOut:false,notes:''});
+  const c30='Free cancellation until 30 days before arrival',c14='Free cancellation until 14 days before arrival',nr='Non-refundable';
+  const options=[O('o1','r1','h1','Deluxe Double','BB',248,25,c30,'2026-10-20','GTB-Q-884120','2026-10-04'),O('o2','r1','h2','Standard Single','BB',142,30,c14,'2026-10-20','GTB-Q-884133','2026-10-04'),O('o3','r1','h3','Junior Suite','RO',205,12,nr,'2026-10-20','GTB-Q-884141','2026-10-05'),
+    O('o4','r2','h4','Deluxe King','BB',268,25,c30,'2026-11-08','GTB-Q-890552','2026-10-22'),O('o5','r2','h5','Executive Double','BB',205,20,c14,'2026-11-08','GTB-Q-890560','2026-10-22'),
+    O('o6','r3','h6','Standard Double','BB',152,30,c30,'2026-12-20','GTB-Q-912004','2026-11-14'),O('o7','r3','h7','Superior Single','RO',131,35,c14,'2026-12-20','GTB-Q-912017','2026-11-14'),O('o8','r3','h8','Sea View Suite','HB',345,10,nr,'2026-12-18','GTB-Q-912025','2026-11-15'),
+    O('o9','r4','h9','Premier King','BB',305,18,c30,'2026-12-15','GTB-Q-930871','2026-12-03'),O('o10','r4','h10','Deluxe Double','BB',192,20,c14,'2026-12-16','GTB-Q-930889','2026-12-03'),
+    O('o11','r6','h2','Standard Single','BB',135,15,c14,'2026-09-01','GTB-Q-860410','2026-08-18')];
+  const L=(optId,rooms,markup)=>{const o=options.find(x=>x.id===optId);return{optId,rooms,markup,net:o.net,rate:Math.round(o.net*(1+markup/100))}};
+  const quotes=[
+    {id:'q4',no:'QT-2026-008',reqId:'r6',lines:[L('o11',15,15)],status:'accepted',created:'2026-08-20',validUntil:'2026-09-01',payDue:'2026-11-17',notes:''},
+    {id:'q1',no:'QT-2026-014',reqId:'r1',lines:[L('o1',15,16),L('o2',25,15)],status:'accepted',created:'2026-10-08',validUntil:'2026-10-20',payDue:'2027-01-25',notes:''},
+    {id:'q2',no:'QT-2026-019',reqId:'r2',lines:[L('o4',12,18),L('o5',18,15)],status:'accepted',created:'2026-10-28',validUntil:'2026-11-08',payDue:'2027-02-15',notes:''},
+    {id:'q3',no:'QT-2026-023',reqId:'r3',lines:[L('o6',25,15),L('o7',25,14)],status:'sent',created:'2026-12-08',validUntil:'2026-12-20',payDue:'',notes:'Alternative with Mar Bella suites for board members available on request.'}];
+  const K=(id,quoteId,li,gtRef,conf,net,status,cancelBy,supplierDue)=>{const q=quotes.find(x=>x.id===quoteId),l=q.lines[li],r=requests.find(x=>x.id===q.reqId);
+    return{id,quoteId,line:li,reqId:q.reqId,optId:l.optId,rooms:l.rooms,in:r.checkIn,out:r.checkOut,plannedNet:l.net,net,rate:l.rate,status,gtRef,conf,cancelBy,supplierDue,guests:'',notes:''}};
+  const bookings=[K('k5','q4',0,'GTB-BK-5402288','WMI-38110',135,'confirmed','2026-11-24','2026-11-20'),
+    K('k1','q1',0,'GTB-BK-5531907','SPG-77812',248,'confirmed','2027-01-16','2027-01-05'),
+    K('k2','q1',1,'GTB-BK-5531911','WMI-40295',145,'confirmed','2027-02-01','2027-01-05'),
+    K('k3','q2',0,'GTB-BK-5560218','CTH-2209',268,'confirmed','2027-02-06','2027-02-06'),
+    K('k4','q2',1,'','',205,'to book','','')];
+  bookings[2].notes='GTBeds rate rose from €142 to €145 at time of booking.';
+  const payments=[{id:'p1',type:'client',ref:'q4',amount:4650,date:'2026-11-15',method:'Bank transfer',note:''},
+    {id:'p2',type:'supplier',ref:'k5',amount:4050,date:'2026-11-19',method:'GTBeds wallet',note:''},
+    {id:'p3',type:'client',ref:'q1',amount:15000,date:'2026-11-02',method:'Bank transfer',note:'Deposit'}];
+  const log=[{d:'2026-12-11',role:'sales',txt:'New request: Digital Health Berlin (25 rooms)'},{d:'2026-12-08',role:'sales',txt:'QT-2026-023 sent to Atlas Congress Group'},
+    {d:'2026-12-03',role:'ops',txt:'2 GTBeds options added for Asia Health Leaders Forum'},{d:'2026-11-02',role:'mgmt',txt:'€15,000 deposit received for QT-2026-014'}];
+  return {clients,hotels,requests,options,quotes,bookings,payments,log,seq:24};
+}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.requests)S=seed();
+let role='ops';try{role=localStorage.getItem(KEY+'-role')||'ops'}catch(e){}
+if(!['ops','sales','mgmt'].includes(role))role='ops';
+const M=()=>role==='mgmt';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const log=txt=>{S.log.unshift({d:today,role,txt});S.log=S.log.slice(0,60)};
+const can=(...r)=>role==='mgmt'||r.includes(role);
+
+/* ---------- derived values ---------- */
+const by=(arr,id)=>S[arr].find(x=>x.id===id)||{};
+const reqN=r=>nights(r.checkIn,r.checkOut);
+const kN=k=>nights(k.in,k.out)*k.rooms;
+const kSell=k=>kN(k)*k.rate;
+const kCost=k=>kN(k)*(k.net??k.plannedNet);
+const liveK=k=>k.status==='to book'||k.status==='confirmed';
+const qTotals=q=>{const n=reqN(by('requests',q.reqId));let net=0,sell=0;q.lines.forEach(l=>{net+=l.net*l.rooms*n;sell+=l.rate*l.rooms*n});return{net,sell,profit:sell-net,margin:sell?(sell-net)/sell:0,rooms:q.lines.reduce((a,l)=>a+l.rooms,0)}};
+const qStatus=q=>q.status==='sent'&&daysTo(q.validUntil)<0?'expired':q.status;
+const optStatus=o=>o.soldOut?'sold out':S.bookings.some(k=>k.optId===o.id&&k.status==='confirmed')?'booked':daysTo(o.validUntil)<0?(['booked','completed','lost'].includes(reqStatus(by('requests',o.reqId)))?'closed':'expired'):daysTo(o.validUntil)<=3?'expiring':'available';
+function reqStatus(r){if(r.lost)return'lost';const ks=S.bookings.filter(k=>k.reqId===r.id&&k.status!=='cancelled');
+  if(ks.length){if(ks.every(k=>k.status==='confirmed'))return daysTo(r.checkOut)<0?'completed':'booked';return'booking'}
+  const qs=S.quotes.filter(q=>q.reqId===r.id).map(qStatus);
+  if(qs.includes('sent'))return'quoted';if(qs.includes('draft'))return'quoting';
+  if(S.options.some(o=>o.reqId===r.id))return'options ready';return'new'}
+const recv=q=>{const ks=S.bookings.filter(k=>k.quoteId===q.id&&liveK(k));const amount=ks.length?ks.reduce((a,k)=>a+kSell(k),0):qTotals(q).sell;
+  const got=S.payments.filter(p=>p.type==='client'&&p.ref===q.id).reduce((a,p)=>a+p.amount,0);
+  const st=got>=amount-0.5?'paid':daysTo(q.payDue)<0?'overdue':got>0?'partial':'open';return{amount,got,bal:amount-got,st}};
+const pay=k=>{const amount=kCost(k);const paid=S.payments.filter(p=>p.type==='supplier'&&p.ref===k.id).reduce((a,p)=>a+p.amount,0);
+  const st=paid>=amount-0.5?'paid':daysTo(k.supplierDue)<0?'overdue':paid>0?'partial':'open';return{amount,paid,bal:amount-paid,st}};
+const TONE={g:['booked','confirmed','paid','accepted','available','completed'],w:['new','to book','sent','quoted','partial','quoting','booking','expiring','open'],b:['lost','failed','cancelled','rejected','overdue','expired','sold out']};
+const chip=s=>{const t=Object.keys(TONE).find(k=>TONE[k].includes(s))||'n';return`<span class="chip ${t}">${esc(s[0].toUpperCase()+s.slice(1))}</span>`};
+const opts=(arr,sel,label=x=>x.name)=>arr.map(x=>`<option value="${esc(x.id)}" ${x.id===sel?'selected':''}>${esc(label(x))}</option>`).join('');
+const hotelCell=h=>`<b>${esc(h.name)}</b><small><span class="stars">${'★'.repeat(h.stars||0)}</span> · ${h.km} km to venue</small>`;
+const reqLabel=r=>`${r.event} — ${by('clients',r.clientId).name}`;
+
+/* ---------- modal & toast ---------- */
+const ov=$('#ov');
+function modal(title,html){$('#mt').textContent=title;$('#mb').innerHTML=html;ov.classList.add('open');ov.scrollTop=0;setTimeout(()=>($('#mb input,#mb select')||$('#mx')).focus(),30)}
+const close=()=>ov.classList.remove('open');
+$('#mx').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+let undoFn=null,tT;
+function toast(msg,undo){$('#tm').textContent=msg;undoFn=undo;$('#tu').style.display=undo?'':'none';$('#toast').classList.add('open');clearTimeout(tT);tT=setTimeout(()=>$('#toast').classList.remove('open'),6000)}
+$('#tu').onclick=()=>{if(undoFn){undoFn();undoFn=null;save();render()}$('#toast').classList.remove('open')};
+async function copy(text,what){try{await navigator.clipboard.writeText(text);toast(what+' copied to clipboard')}catch(e){modal('Copy '+what,`<p class="note">Select all and copy:</p><textarea style="width:100%;height:260px">${esc(text)}</textarea>`)}}
+const done=(msg,undo)=>{save();close();render();toast(msg,undo)};
+
+/* ---------- tasks per role ---------- */
+function tasks(){const t=[];
+  if(can('ops')){
+    S.requests.filter(r=>reqStatus(r)==='new').forEach(r=>t.push({who:'ops',tone:'b',a:`req:${r.id}`,h:`Source hotel options in GTBeds`,s:`${r.event} · ${r.rooms} rooms · ${r.city}`}));
+    S.bookings.filter(k=>k.status==='to book').forEach(k=>t.push({who:'ops',tone:'b',a:`book:${k.id}`,h:`Book in GTBeds and record confirmation`,s:`${by('hotels',by('options',k.optId).hotelId).name} · ${k.rooms} rooms · ${by('requests',k.reqId).event}`}));
+    S.options.filter(o=>optStatus(o)==='expiring'&&!['booked','booking','completed','lost'].includes(reqStatus(by('requests',o.reqId)))).forEach(o=>t.push({who:'ops',tone:'w',a:`opt:${o.id}`,h:`Rate expires ${daysTo(o.validUntil)===0?'today':'in '+daysTo(o.validUntil)+' days'} — recheck in GTBeds`,s:`${by('hotels',o.hotelId).name} · ${by('requests',o.reqId).event}`}));
+    S.bookings.filter(k=>k.status==='confirmed'&&daysTo(k.cancelBy)>=0&&daysTo(k.cancelBy)<=35).forEach(k=>t.push({who:'ops',tone:'w',a:`bk:${k.id}`,h:`Free cancellation ends ${fmtS(k.cancelBy)}`,s:`${k.gtRef} · ${by('hotels',by('options',k.optId).hotelId).name}`}))}
+  if(can('sales')){
+    S.requests.filter(r=>reqStatus(r)==='options ready').forEach(r=>t.push({who:'sales',tone:'b',a:`newq:${r.id}`,h:`Prepare quotation — options ready`,s:`${r.event} · ${by('clients',r.clientId).name}`}));
+    S.quotes.filter(q=>qStatus(q)==='sent').forEach(q=>t.push({who:'sales',tone:'w',a:`q:${q.id}`,h:`Follow up ${q.no} — valid ${daysTo(q.validUntil)} more days`,s:`${by('clients',by('requests',q.reqId).clientId).name} · ${money(qTotals(q).sell)}`}));
+    S.quotes.filter(q=>qStatus(q)==='expired').forEach(q=>t.push({who:'sales',tone:'b',a:`q:${q.id}`,h:`${q.no} expired without answer`,s:by('requests',q.reqId).event}));
+    S.bookings.filter(k=>k.status==='failed').forEach(k=>t.push({who:'sales',tone:'b',a:`req:${k.reqId}`,h:`GTBeds booking failed — offer client an alternative`,s:`${by('hotels',by('options',k.optId).hotelId).name} · ${by('requests',k.reqId).event}`}))}
+  if(can('fin')){
+    S.bookings.filter(k=>k.status==='confirmed').forEach(k=>{const p=pay(k);if(p.st!=='paid'&&daysTo(k.supplierDue)<=30)t.push({who:'fin',tone:p.st==='overdue'?'b':'w',a:`bk:${k.id}`,h:`Pay GTBeds ${money(p.bal)} by ${fmtS(k.supplierDue)}`,s:`${k.gtRef} · ${by('hotels',by('options',k.optId).hotelId).name}`})});
+    S.quotes.filter(q=>q.status==='accepted').forEach(q=>{const r=recv(q);if(r.st==='overdue'||(r.st!=='paid'&&daysTo(q.payDue)<=30))t.push({who:'fin',tone:r.st==='overdue'?'b':'w',a:`inv:${q.id}`,h:`Collect ${money(r.bal)} from client — due ${fmtS(q.payDue)}`,s:`${by('clients',by('requests',q.reqId).clientId).name} · INV-${q.no.slice(3)}`})});
+    S.bookings.filter(k=>k.status==='confirmed'&&k.net>k.plannedNet).forEach(k=>t.push({who:'fin',tone:'w',a:`bk:${k.id}`,h:`Cost above quote: +${money((k.net-k.plannedNet)*kN(k)/k.rooms*k.rooms)}`,s:`${k.gtRef} · net €${k.plannedNet} quoted, €${k.net} booked`}))}
+  return t}
+const taskList=list=>list.length?list.map(x=>`<div class="task" data-go="${x.a}"><span class="dot ${x.tone}"></span><div><b>${esc(x.h)}</b><br><span class="note">${esc(x.s)}${role==='mgmt'&&x.who!=='fin'?' · '+ROLES[x.who]:''}</span></div></div>`).join(''):'<p class="note">Nothing waiting. 🎉</p>'.replace(' 🎉','');
+
+/* ---------- views ---------- */
+const NAV={ops:['dashboard','requests','options','bookings','hotels'],sales:['dashboard','requests','quotes','options','clients'],mgmt:['dashboard','requests','options','quotes','bookings','finance','hotels','clients']};
+const V={
+dashboard:{t:()=>`${ROLES[role]} dashboard`,sub:()=>`${fmtD(today)} · ${tasks().length} items need attention`,r:()=>{
+  const t=tasks();const conf=S.bookings.filter(k=>k.status==='confirmed');
+  const sell=conf.reduce((a,k)=>a+kSell(k),0),cost=conf.reduce((a,k)=>a+kCost(k),0);
+  const acc=S.quotes.filter(q=>q.status==='accepted');const ar=acc.reduce((a,q)=>a+recv(q).bal,0);const ap=conf.reduce((a,k)=>a+pay(k).bal,0);
+  const sent=S.quotes.filter(q=>qStatus(q)==='sent');const decided=S.quotes.filter(q=>['accepted','rejected'].includes(q.status));
+  const K=(l,v,s,hero)=>`<div class="kpi ${hero?'hero':''}"><span>${l}</span><b>${v}</b><small>${s}</small></div>`;
+  let kp='';
+  if(role==='ops')kp=K('Requests waiting for options',S.requests.filter(r=>reqStatus(r)==='new').length,'Search GTBeds and enter options',1)+K('To book in GTBeds',S.bookings.filter(k=>k.status==='to book').length,'Accepted by client')+K('Options on file',S.options.filter(o=>optStatus(o)!=='expired').length,`${S.options.filter(o=>optStatus(o)==='expiring').length} rates expiring within 3 days`)+K('Confirmed bookings',conf.length,`${conf.reduce((a,k)=>a+kN(k),0)} room nights`);
+  else if(role==='sales')kp=K('Open pipeline',money(sent.reduce((a,q)=>a+qTotals(q).sell,0)),`${sent.length} quotations awaiting answer`,1)+K('Won this year',money(acc.reduce((a,q)=>a+qTotals(q).sell,0)),`${acc.length} accepted quotations`)+K('Win rate',decided.length?Math.round(acc.length/decided.length*100)+'%':'—',`${decided.length} decided quotations`)+K('Ready to quote',S.requests.filter(r=>reqStatus(r)==='options ready').length,'Options entered by Operations');
+  else kp=K('Gross profit',money(sell-cost),`${sell?Math.round((sell-cost)/sell*100):0}% margin on confirmed bookings`,1)+K('Revenue (confirmed)',money(sell),`Cost to GTBeds ${money(cost)}`)+K('Owed by clients',money(ar),`${acc.filter(q=>recv(q).st==='overdue').length} overdue`)+K('Owed to GTBeds',money(ap),`${conf.filter(k=>pay(k).st!=='paid'&&daysTo(k.supplierDue)<=30).length} due within 30 days`);
+  const stages=['new','options ready','quoting','quoted','booking','booked','completed','lost'];const cnt=stages.map(s=>[s,S.requests.filter(r=>reqStatus(r)===s).length]);const mx=Math.max(1,...cnt.map(c=>c[1]));
+  const flow=[['ops','1. Operations','Searches GTBeds, enters hotel options and net rates'],['sales','2. Sales','Builds quotations with markup and sends them to clients'],['ops','3. Operations','Books accepted options in GTBeds, records confirmation numbers'],['mgmt','4. Manager','Finance: collects from clients, pays GTBeds, tracks profit']];
+  return `<div class="flow">${flow.map(f=>`<div class="${f[0]===role?'me':''}"><b>${f[1]}</b>${f[2]}</div>`).join('')}</div><div class="kpis">${kp}</div>
+  <div class="grid g2"><section class="panel"><h2>Your to-do list</h2>${taskList(t)}</section>
+  <section class="panel"><h2>Requests by stage</h2>${cnt.map(([s,n])=>`<div class="prow"><div>${chip(s)}</div><div class="bar"><div style="width:${n/mx*100}%"></div></div><div class="pct">${n}</div></div>`).join('')}</section>
+  <section class="panel"><h2>Recent activity</h2>${S.log.slice(0,8).map(l=>`<div class="log">${esc(l.txt)}<br><span>${fmtS(l.d)} · ${ROLES[l.role]||''}</span></div>`).join('')}</section></div>
+  <p class="note" style="margin-top:16px">Sample data for demonstration — companies, hotels, guests and GTBeds references are fictional.</p>`}},
+
+requests:{t:()=>'Accommodation requests',sub:()=>'Each client event that needs hotel rooms, from first request to final payment',act:()=>can('sales')?'<button class="btn" data-act="newReq">New request</button>':'',r:()=>{
+  const v=V.requests;const list=S.requests.filter(r=>!v.s||reqStatus(r)===v.s).sort((a,b)=>a.checkIn.localeCompare(b.checkIn));
+  return `<div class="tools"><select id="fRs" aria-label="Stage"><option value="">All stages</option>${['new','options ready','quoting','quoted','booking','booked','completed','lost'].map(s=>`<option ${v.s===s?'selected':''}>${s}</option>`).join('')}</select></div>
+  <div class="panel scroll" style="padding:6px 10px"><table class="stack"><thead><tr><th>Event</th><th>Client</th><th>Dates</th><th class="num">Rooms</th><th class="num">Options</th><th>Stage</th></tr></thead><tbody>
+  ${list.map(r=>`<tr class="click" data-go="req:${r.id}"><td><b>${esc(r.event)}</b><small>${esc(r.venue)}, ${esc(r.city)}</small></td><td>${esc(by('clients',r.clientId).name)}</td><td>${fmtS(r.checkIn)} – ${fmtD(r.checkOut)}<small>${reqN(r)} nights</small></td><td class="num">${r.rooms}</td><td class="num">${S.options.filter(o=>o.reqId===r.id).length}</td><td>${chip(reqStatus(r))}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No requests.</td></tr>'}</tbody></table></div>`}},
+
+options:{t:()=>'Hotel options',sub:()=>'Rates, rooms and availability entered by Operations from GTBeds',src:1,act:()=>can('ops')?'<button class="btn" data-act="newOpt">Add option from GTBeds</button>':'',r:()=>{
+  const v=V.options;const list=S.options.filter(o=>(!v.r||o.reqId===v.r)&&(!v.s||optStatus(o)===v.s));
+  return `<div class="tools"><select id="fOr" aria-label="Request"><option value="">All requests</option>${opts(S.requests,v.r,x=>x.event)}</select><select id="fOs" aria-label="Status"><option value="">All statuses</option>${['available','expiring','expired','sold out'].map(s=>`<option ${v.s===s?'selected':''}>${s}</option>`).join('')}</select></div>
+  <div class="panel scroll" style="padding:6px 10px"><table class="stack"><thead><tr><th>Hotel</th><th>Request</th><th>Room</th><th class="num">Net / night</th><th class="num">Available</th><th>Rate valid until</th><th>GTBeds ref</th><th>Status</th></tr></thead><tbody>
+  ${list.map(o=>{const h=by('hotels',o.hotelId);return`<tr class="click" data-go="opt:${o.id}"><td>${hotelCell(h)}</td><td>${esc(by('requests',o.reqId).event)}</td><td>${esc(o.roomType)}<small>${esc(o.board)} · ${esc(o.cancel)}</small></td><td class="num">${money(o.net)}</td><td class="num">${o.avail}</td><td>${fmtS(o.validUntil)}</td><td>${esc(o.gtRef)}</td><td>${chip(optStatus(o))}</td></tr>`}).join('')||'<tr><td colspan="8" class="empty">No options entered yet.</td></tr>'}</tbody></table></div>`}},
+
+quotes:{t:()=>'Quotations',sub:()=>'Client proposals built by Sales from Operations’ hotel options',act:()=>can('sales')?'<button class="btn" data-act="newQuote">New quotation</button>':'',r:()=>{
+  return `<div class="panel scroll" style="padding:6px 10px"><table class="stack"><thead><tr><th>Quotation</th><th>Client / event</th><th class="num">Rooms</th><th>Valid until</th><th class="num">Selling total</th>${M()?'<th class="num">Profit</th>':''}<th>Status</th></tr></thead><tbody>
+  ${[...S.quotes].sort((a,b)=>b.no.localeCompare(a.no)).map(q=>{const r=by('requests',q.reqId),t=qTotals(q);return`<tr class="click" data-go="q:${q.id}"><td><b>${esc(q.no)}</b><small>${fmtS(q.created)}</small></td><td>${esc(by('clients',r.clientId).name)}<small>${esc(r.event)}</small></td><td class="num">${t.rooms}</td><td>${fmtS(q.validUntil)}</td><td class="num">${money(t.sell)}</td>${M()?`<td class="num">${money(t.profit)}<small>${Math.round(t.margin*100)}%</small></td>`:''}<td>${chip(qStatus(q))}</td></tr>`}).join('')||'<tr><td colspan="7" class="empty">No quotations yet.</td></tr>'}</tbody></table></div>`}},
+
+bookings:{t:()=>'GTBeds bookings',sub:()=>'Reservations made in GTBeds and recorded here by Operations',src:1,r:()=>{
+  const v=V.bookings;const list=S.bookings.filter(k=>!v.s||k.status===v.s);
+  return `<div class="tools"><select id="fBs" aria-label="Status"><option value="">All statuses</option>${['to book','confirmed','failed','cancelled'].map(s=>`<option ${v.s===s?'selected':''}>${s}</option>`).join('')}</select></div>
+  <div class="panel scroll" style="padding:6px 10px"><table class="stack"><thead><tr><th>GTBeds ref</th><th>Hotel</th><th>Event</th><th>Stay</th><th class="num">Cost</th><th class="num">Selling</th><th>Status</th></tr></thead><tbody>
+  ${list.map(k=>{const o=by('options',k.optId),h=by('hotels',o.hotelId);return`<tr class="click" data-go="${k.status==='to book'&&can('ops')?'book':'bk'}:${k.id}"><td><b>${esc(k.gtRef||'Not booked yet')}</b><small>${k.conf?'Hotel conf. '+esc(k.conf):''}</small></td><td>${esc(h.name)}<small>${esc(o.roomType)} × ${k.rooms}</small></td><td>${esc(by('requests',k.reqId).event)}</td><td>${fmtS(k.in)} – ${fmtS(k.out)}<small>${kN(k)} room nights</small></td><td class="num">${money(kCost(k))}${k.net>k.plannedNet?'<small style="color:var(--pink)">above quote</small>':''}</td><td class="num">${money(kSell(k))}</td><td>${chip(k.status)}</td></tr>`}).join('')||'<tr><td colspan="7" class="empty">No bookings.</td></tr>'}</tbody></table></div>`}},
+
+finance:{t:()=>'Finance',sub:()=>'Client receivables, GTBeds payables and profit',act:()=>can('fin')?'<button class="btn" data-act="newPay">Record payment</button>':'',r:()=>{
+  const v=V.finance;v.tab=v.tab||'receivables';const tabs=[['receivables','Client receivables'],['payables','GTBeds payables'],['profit','Profit by event'],['payments','Payments log']];
+  let body='';
+  if(v.tab==='receivables'){const rows=S.quotes.filter(q=>q.status==='accepted');
+    body=`<table class="stack"><thead><tr><th>Invoice</th><th>Client</th><th>Event</th><th>Due</th><th class="num">Amount</th><th class="num">Received</th><th class="num">Balance</th><th>Status</th></tr></thead><tbody>${rows.map(q=>{const r=by('requests',q.reqId),x=recv(q);return`<tr class="click" data-go="inv:${q.id}"><td><b>INV-${esc(q.no.slice(3))}</b></td><td>${esc(by('clients',r.clientId).name)}</td><td>${esc(r.event)}</td><td>${fmtS(q.payDue)}</td><td class="num">${money(x.amount)}</td><td class="num">${money(x.got)}</td><td class="num">${money(x.bal)}</td><td>${chip(x.st)}</td></tr>`}).join('')}</tbody></table>`}
+  if(v.tab==='payables'){const rows=S.bookings.filter(k=>k.status==='confirmed');
+    body=`<table class="stack"><thead><tr><th>GTBeds ref</th><th>Hotel</th><th>Event</th><th>Due to GTBeds</th><th class="num">Cost</th><th class="num">Paid</th><th class="num">Balance</th><th>Status</th></tr></thead><tbody>${rows.map(k=>{const x=pay(k);return`<tr class="click" data-go="bk:${k.id}"><td><b>${esc(k.gtRef)}</b></td><td>${esc(by('hotels',by('options',k.optId).hotelId).name)}</td><td>${esc(by('requests',k.reqId).event)}</td><td>${fmtS(k.supplierDue)}</td><td class="num">${money(x.amount)}</td><td class="num">${money(x.paid)}</td><td class="num">${money(x.bal)}</td><td>${chip(x.st)}</td></tr>`}).join('')}</tbody></table>`}
+  if(v.tab==='profit'){const rows=S.requests.map(r=>{const ks=S.bookings.filter(k=>k.reqId===r.id&&k.status==='confirmed');const s=ks.reduce((a,k)=>a+kSell(k),0),c=ks.reduce((a,k)=>a+kCost(k),0);return{r,s,c,p:s-c}}).filter(x=>x.s);
+    const mx=Math.max(1,...rows.map(x=>x.p));const T=rows.reduce((a,x)=>({s:a.s+x.s,c:a.c+x.c}),{s:0,c:0});
+    body=`<table class="stack"><thead><tr><th>Event</th><th class="num">Revenue</th><th class="num">GTBeds cost</th><th class="num">Gross profit</th><th class="num">Margin</th><th style="min-width:120px">Profit</th></tr></thead><tbody>${rows.map(x=>`<tr class="click" data-go="req:${x.r.id}"><td><b>${esc(x.r.event)}</b><small>${esc(by('clients',x.r.clientId).name)}</small></td><td class="num">${money(x.s)}</td><td class="num">${money(x.c)}</td><td class="num">${money(x.p)}</td><td class="num">${Math.round(x.p/x.s*100)}%</td><td><div class="bar"><div style="width:${x.p/mx*100}%"></div></div></td></tr>`).join('')}
+    <tr><td><b>Total</b></td><td class="num"><b>${money(T.s)}</b></td><td class="num"><b>${money(T.c)}</b></td><td class="num"><b>${money(T.s-T.c)}</b></td><td class="num"><b>${T.s?Math.round((T.s-T.c)/T.s*100):0}%</b></td><td></td></tr></tbody></table><p class="note">Confirmed GTBeds bookings only. Revenue uses the quoted selling rate; cost uses the net rate actually booked.</p>`}
+  if(v.tab==='payments'){body=`<table class="stack"><thead><tr><th>Date</th><th>Type</th><th>Reference</th><th>Method</th><th>Note</th><th class="num">Amount</th></tr></thead><tbody>${[...S.payments].sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<tr><td>${fmtS(p.date)}</td><td>${p.type==='client'?chip('received'):'<span class="chip w">Paid to GTBeds</span>'}</td><td>${esc(p.type==='client'?by('quotes',p.ref).no+' · '+by('clients',by('requests',by('quotes',p.ref).reqId).clientId).name:by('bookings',p.ref).gtRef)}</td><td>${esc(p.method)}</td><td>${esc(p.note)}</td><td class="num">${p.type==='client'?'+':'−'}${money(p.amount)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No payments recorded.</td></tr>'}</tbody></table>`}
+  return `<div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${v.tab===t[0]}" class="${v.tab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div><div class="panel scroll" style="padding:6px 10px">${body}</div>`}},
+
+hotels:{t:()=>'Hotel directory',sub:()=>'Hotels Operations has sourced, with their GTBeds hotel codes',act:()=>can('ops')?'<button class="btn" data-act="newHotel">Add hotel</button>':'',r:()=>`<div class="panel scroll" style="padding:6px 10px"><table class="stack"><thead><tr><th>Hotel</th><th>City</th><th>GTBeds code</th><th class="num">Options entered</th><th class="num">Bookings</th></tr></thead><tbody>
+  ${[...S.hotels].sort((a,b)=>a.city.localeCompare(b.city)||a.name.localeCompare(b.name)).map(h=>`<tr><td>${hotelCell(h)}</td><td>${esc(h.city)}</td><td>${esc(h.code)}</td><td class="num">${S.options.filter(o=>o.hotelId===h.id).length}</td><td class="num">${S.bookings.filter(k=>by('options',k.optId).hotelId===h.id&&k.status==='confirmed').length}</td></tr>`).join('')}</tbody></table></div>`},
+
+clients:{t:()=>'Clients',sub:()=>'Event organisers, exhibition, conference and summit companies',act:()=>can('sales')?'<button class="btn" data-act="newClient">New client</button>':'',r:()=>`<div class="panel scroll" style="padding:6px 10px"><table class="stack"><thead><tr><th>Company</th><th>Contact</th><th>Country</th><th class="num">Payment terms</th><th class="num">Requests</th><th class="num">Won</th></tr></thead><tbody>
+  ${S.clients.map(c=>{const rs=S.requests.filter(r=>r.clientId===c.id);const won=S.quotes.filter(q=>q.status==='accepted'&&rs.some(r=>r.id===q.reqId)).reduce((a,q)=>a+qTotals(q).sell,0);
+   return`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.contact)}<small>${esc(c.email)}</small></td><td>${esc(c.country)}</td><td class="num">${c.terms} days before arrival</td><td class="num">${rs.length}</td><td class="num">${money(won)}</td></tr>`}).join('')}</tbody></table></div>`}
+};
+
+/* ---------- detail screens ---------- */
+function reqDetail(id){const r=by('requests',id),st=reqStatus(r),os=S.options.filter(o=>o.reqId===id),qs=S.quotes.filter(q=>q.reqId===id),ks=S.bookings.filter(k=>k.reqId===id);
+  const acc=qs.find(q=>q.status==='accepted');const paid=acc&&recv(acc).st==='paid';
+  const steps=[['Request received',1],['Options from GTBeds',os.length],['Quotation sent',qs.some(q=>q.status!=='draft')],['Client accepted',!!acc],['Booked in GTBeds',ks.length&&ks.filter(k=>k.status!=='cancelled').every(k=>k.status==='confirmed')],['Client paid',paid]];
+  const now=steps.findIndex(s=>!s[1]);
+  modal(r.event,`<div class="steps">${steps.map((s,i)=>`<span class="${s[1]?'done':i===now?'now':''}">${s[0]}</span>`).join('')}</div>
+  <dl class="dl"><div><dt>Client</dt><dd>${esc(by('clients',r.clientId).name)}</dd></div><div><dt>Venue</dt><dd>${esc(r.venue)}, ${esc(r.city)}</dd></div><div><dt>Stay</dt><dd>${fmtS(r.checkIn)} – ${fmtD(r.checkOut)} · ${reqN(r)} nights</dd></div><div><dt>Rooms needed</dt><dd>${r.rooms}</dd></div><div><dt>Stage</dt><dd>${chip(st)}</dd></div><div style="grid-column:span 2"><dt>Client preferences</dt><dd>${esc(r.pref)||'—'}</dd></div></dl>
+  <h3>Hotel options from GTBeds ${can('ops')?`<button class="btn sm" data-act="newOpt" data-id="${id}">Add option</button>`:''}</h3>
+  ${os.length?`<div class="scroll"><table class="stack"><thead><tr><th>Hotel</th><th>Room</th><th class="num">Net</th><th class="num">Avail.</th><th>Valid until</th><th>Status</th></tr></thead><tbody>${os.map(o=>`<tr class="click" data-go="opt:${o.id}"><td>${hotelCell(by('hotels',o.hotelId))}</td><td>${esc(o.roomType)}<small>${esc(o.board)}</small></td><td class="num">${money(o.net)}</td><td class="num">${o.avail}</td><td>${fmtS(o.validUntil)}</td><td>${chip(optStatus(o))}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Operations has not entered any options yet.</p>'}
+  <h3>Quotations ${can('sales')&&os.length?`<button class="btn sm" data-act="newQuote" data-id="${id}">New quotation</button>`:''}</h3>
+  ${qs.length?`<div class="scroll"><table><tbody>${qs.map(q=>{const t=qTotals(q);return`<tr class="click" data-go="q:${q.id}"><td><b>${esc(q.no)}</b><small>${t.rooms} rooms</small></td><td class="num">${money(t.sell)}${M()?`<small>profit ${money(t.profit)}</small>`:''}</td><td>${chip(qStatus(q))}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="note">No quotations yet.</p>'}
+  <h3>GTBeds bookings</h3>
+  ${ks.length?`<div class="scroll"><table><tbody>${ks.map(k=>`<tr class="click" data-go="${k.status==='to book'&&can('ops')?'book':'bk'}:${k.id}"><td><b>${esc(k.gtRef||'Not booked yet')}</b><small>${esc(by('hotels',by('options',k.optId).hotelId).name)} · ${k.rooms} rooms</small></td><td class="num">${money(kCost(k))}<small>cost</small></td><td>${chip(k.status)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Bookings appear here once the client accepts a quotation.</p>'}
+  <div class="actions">${can('sales')&&!['booked','completed'].includes(st)?`<button class="btn ghost" data-act="toggleLost" data-id="${id}">${r.lost?'Reopen request':'Mark as lost'}</button>`:''}${can('sales')?`<button class="btn ghost" data-act="editReq" data-id="${id}">Edit request</button>`:''}</div>`)}
+
+function reqForm(r={}){modal(r.id?'Edit request':'New accommodation request',`<form class="f" id="frm">
+  <label class="full">Event name<input name="event" required value="${esc(r.event)}"></label>
+  <label>Client<select name="clientId">${opts(S.clients,r.clientId)}</select></label><label>Rooms needed<input type="number" name="rooms" min="1" required value="${r.rooms||20}"></label>
+  <label>City<input name="city" required value="${esc(r.city)}"></label><label>Venue<input name="venue" required value="${esc(r.venue)}"></label>
+  <label>Check-in<input type="date" name="checkIn" required value="${esc(r.checkIn)}"></label><label>Check-out<input type="date" name="checkOut" required value="${esc(r.checkOut)}"></label>
+  <label class="full">Client preferences (stars, budget, distance, board)<input name="pref" value="${esc(r.pref)}"></label>
+  <div class="err full" id="er"></div><div class="actions full"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn">${r.id?'Save':'Send to Operations'}</button></div></form>`);
+  $('#frm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.rooms=+d.rooms;if(d.checkOut<=d.checkIn)return $('#er').textContent='Check-out must be after check-in.';
+    if(r.id){Object.assign(r,d);done('Request updated')}else{S.requests.push({id:uid('r'),...d,created:today,lost:false});log(`New request: ${d.event} (${d.rooms} rooms)`);done('Request sent to Operations')}}}
+
+function optForm(o={},reqId){const r0=o.reqId||reqId||S.requests.find(r=>reqStatus(r)==='new')?.id||S.requests[0]?.id;
+  modal(o.id?'Edit hotel option':'Add hotel option from GTBeds',`<p class="note" style="margin-top:0">Copy these details from the GTBeds search result.</p><form class="f" id="frm">
+  <label class="full">For request<select name="reqId" id="oR">${opts(S.requests,r0,reqLabel)}</select></label>
+  <label class="full">Hotel<select name="hotelId" id="oH"></select></label>
+  <label>Room type<input name="roomType" required value="${esc(o.roomType||'Standard Double')}"></label>
+  <label>Board<select name="board">${[['RO','Room only'],['BB','Bed & breakfast'],['HB','Half board'],['FB','Full board']].map(b=>`<option value="${b[0]}" ${o.board===b[0]?'selected':''}>${b[1]}</option>`).join('')}</select></label>
+  <label>Net rate per room / night (EUR)<input type="number" name="net" min="0" step="0.01" required value="${o.net??''}"></label>
+  <label>Rooms available in GTBeds<input type="number" name="avail" min="0" required value="${o.avail??''}"></label>
+  <label>Rate valid until<input type="date" name="validUntil" required value="${esc(o.validUntil||addD(today,7))}"></label>
+  <label>GTBeds reference<input name="gtRef" required placeholder="e.g. GTB-Q-123456" value="${esc(o.gtRef)}"></label>
+  <label class="full">Cancellation policy<input name="cancel" list="cpl" value="${esc(o.cancel||'Free cancellation until 14 days before arrival')}"><datalist id="cpl"><option>Free cancellation until 30 days before arrival</option><option>Free cancellation until 14 days before arrival</option><option>Non-refundable</option></datalist></label>
+  <label class="full">Internal notes<input name="notes" value="${esc(o.notes)}"></label>
+  ${o.id?`<label class="full" style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" name="soldOut" ${o.soldOut?'checked':''} style="min-height:auto;width:20px;height:20px"> No longer available in GTBeds (sold out)</label>`:''}
+  <div class="err full" id="er"></div><div class="actions full"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn">Save option</button></div></form>`);
+  const fill=()=>{const city=by('requests',$('#oR').value).city;const hs=S.hotels.filter(h=>h.city.toLowerCase()===String(city).toLowerCase());
+    $('#oH').innerHTML=(hs.length?opts(hs,o.hotelId,h=>`${h.name} · ${h.stars}★ · ${h.code}`):'')+'<option value="__new">+ New hotel…</option>'};
+  fill();$('#oR').onchange=fill;
+  $('#frm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+    if(d.hotelId==='__new'){hotelForm(by('requests',d.reqId).city);return}
+    d.net=+d.net;d.avail=+d.avail;d.soldOut=!!d.soldOut;
+    if(o.id){Object.assign(o,d);done('Option updated')}else{S.options.push({id:uid('o'),...d,entered:today});log(`GTBeds option added: ${by('hotels',d.hotelId).name} for ${by('requests',d.reqId).event}`);done('Option saved — Sales can now quote it')}}}
+
+function optDetail(id){const o=by('options',id),h=by('hotels',o.hotelId),r=by('requests',o.reqId);
+  modal(h.name,`<dl class="dl"><div><dt>Request</dt><dd>${esc(r.event)}</dd></div><div><dt>Hotel</dt><dd>${'★'.repeat(h.stars)} · ${h.km} km to venue</dd></div><div><dt>GTBeds hotel code</dt><dd>${esc(h.code)}</dd></div>
+  <div><dt>Room</dt><dd>${esc(o.roomType)} · ${esc(o.board)}</dd></div><div><dt>Net rate</dt><dd>${money(o.net)} / night</dd></div><div><dt>Rooms available</dt><dd>${o.avail}</dd></div>
+  <div><dt>Rate valid until</dt><dd>${fmtD(o.validUntil)}</dd></div><div><dt>GTBeds reference</dt><dd>${esc(o.gtRef)}</dd></div><div><dt>Status</dt><dd>${chip(optStatus(o))}</dd></div>
+  <div style="grid-column:1/-1"><dt>Cancellation</dt><dd>${esc(o.cancel)}</dd></div>${o.notes?`<div style="grid-column:1/-1"><dt>Notes</dt><dd>${esc(o.notes)}</dd></div>`:''}<div><dt>Entered</dt><dd>${fmtD(o.entered)}</dd></div></dl>
+  <div class="actions"><button class="btn ghost" data-go="req:${r.id}">Open request</button>${can('ops')?`<button class="btn ghost" data-act="refreshOpt" data-id="${id}">Rechecked in GTBeds (+7 days)</button><button class="btn" data-act="editOpt" data-id="${id}">Edit</button>`:''}</div>`)}
+
+function hotelForm(city=''){modal('Add hotel',`<form class="f" id="frm"><label class="full">Hotel name<input name="name" required></label><label>City<input name="city" required value="${esc(city)}"></label><label>Stars<select name="stars">${[5,4,3,2].map(n=>`<option>${n}</option>`).join('')}</select></label><label>Distance to venue (km)<input name="km" type="number" step="0.1" min="0" value="1"></label><label>GTBeds hotel code<input name="code" placeholder="GTB-..."></label>
+  <div class="actions full"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn">Add hotel</button></div></form>`);
+  $('#frm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));S.hotels.push({id:uid('h'),...d,stars:+d.stars,km:+d.km});done('Hotel added — you can now pick it in an option')}}
+
+function quoteForm(q={},reqId){const r0=q.reqId||reqId||S.requests.find(r=>reqStatus(r)==='options ready')?.id||S.options[0]?.reqId;
+  const quotable=S.requests.filter(r=>S.options.some(o=>o.reqId===r.id));
+  if(!quotable.length){modal('New quotation','<p>Operations hasn’t entered any hotel options yet. Quotations are built from options sourced in GTBeds.</p>');return}
+  modal(q.id?'Edit '+q.no:'New quotation',`<form class="f" id="frm">
+  <label class="full">Request<select name="reqId" id="qR">${opts(quotable,r0,reqLabel)}</select></label>
+  <div class="full scroll"><table class="tbl"><thead><tr><th>Include</th><th>Hotel option</th><th class="num">Net</th><th style="width:90px">Rooms</th><th style="width:90px">Markup %</th><th class="num">Sell / night</th></tr></thead><tbody id="qL"></tbody></table></div>
+  <label>Quotation valid until<input type="date" name="validUntil" required value="${esc(q.validUntil||addD(today,7))}"></label>
+  <label class="full">Note to client<input name="notes" value="${esc(q.notes)}"></label>
+  <div class="calc full" id="qC"></div>
+  <div class="err full" id="er"></div><div class="actions full"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn">Save as draft</button></div></form>`);
+  const fill=()=>{const r=by('requests',$('#qR').value);const os=S.options.filter(o=>o.reqId===r.id);
+    $('#qL').innerHTML=os.map(o=>{const l=(q.lines||[]).find(x=>x.optId===o.id);const st=optStatus(o);const off=st==='sold out';
+      return`<tr data-o="${o.id}"><td><input type="checkbox" ${l?'checked':''} ${off?'disabled':''} aria-label="Include" style="width:22px;height:22px;min-height:auto"></td><td>${esc(by('hotels',o.hotelId).name)}<small>${esc(o.roomType)} · ${esc(o.board)} · ${o.avail} avail. ${st!=='available'?'· '+st:''}</small></td><td class="num">${money(o.net)}</td><td><input type="number" min="1" max="${o.avail}" value="${l?l.rooms:Math.min(o.avail,r.rooms)}" aria-label="Rooms"></td><td><input type="number" min="0" step="0.5" value="${l?l.markup:15}" aria-label="Markup"></td><td class="num" data-s></td></tr>`}).join('');calc()};
+  const read=()=>[...$('#qL').querySelectorAll('tr')].map(tr=>{const[c,ro,mk]=tr.querySelectorAll('input');const o=by('options',tr.dataset.o);return{on:c.checked,o,rooms:+ro.value||0,markup:+mk.value||0,tr}});
+  const calc=()=>{const r=by('requests',$('#qR').value),n=reqN(r);let net=0,sell=0,rooms=0,warn='';
+    read().forEach(x=>{const rate=Math.round(x.o.net*(1+x.markup/100));x.tr.querySelector('[data-s]').textContent=money(rate);if(!x.on)return;net+=x.o.net*x.rooms*n;sell+=rate*x.rooms*n;rooms+=x.rooms;if(x.rooms>x.o.avail)warn+=`${by('hotels',x.o.hotelId).name}: only ${x.o.avail} rooms available. `;if(optStatus(x.o)==='expired')warn+=`${by('hotels',x.o.hotelId).name}: GTBeds rate expired — ask Operations to recheck. `});
+    $('#qC').innerHTML=`<b>${rooms} of ${r.rooms} rooms · ${n} nights</b><br>Client total <b>${money(sell)}</b>${M()?` · GTBeds cost ${money(net)} · profit <b>${money(sell-net)}</b> (${sell?Math.round((sell-net)/sell*100):0}%)`:''}${warn?`<br><span style="color:var(--pink)">${esc(warn)}</span>`:''}`};
+  fill();$('#qR').onchange=()=>{q.lines=[];fill()};$('#qL').oninput=calc;$('#qL').onchange=calc;
+  $('#frm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const lines=read().filter(x=>x.on).map(x=>({optId:x.o.id,rooms:x.rooms,markup:x.markup,net:x.o.net,rate:Math.round(x.o.net*(1+x.markup/100))}));
+    if(!lines.length)return $('#er').textContent='Select at least one hotel option.';
+    if(read().some(x=>x.on&&x.rooms>x.o.avail))return $('#er').textContent='Rooms exceed what GTBeds shows as available.';
+    if(q.id){Object.assign(q,d,{lines});done(q.no+' updated')}
+    else{const no='QT-'+today.slice(0,4)+'-'+String(++S.seq).padStart(3,'0');const nq={id:uid('q'),no,...d,lines,status:'draft',created:today,payDue:''};S.quotes.push(nq);log(`${no} drafted for ${by('requests',d.reqId).event}`);save();render();quoteDetail(nq.id);toast(no+' saved as draft')}}}
+
+function quoteDetail(id){const q=by('quotes',id),r=by('requests',q.reqId),c=by('clients',r.clientId),t=qTotals(q),n=reqN(r),st=qStatus(q);
+  modal('Quotation '+q.no,`<div class="doc"><div class="dh"><div><h3>Hotel accommodation proposal</h3><span class="note">${esc(q.no)} · issued ${fmtD(q.created)} · valid until ${fmtD(q.validUntil)}</span></div><div style="text-align:end"><b>Meridian Event Stays</b><br>${chip(st)}</div></div>
+  <p><span class="note">Prepared for</span><br><b>${esc(c.name)}</b> · ${esc(c.contact)}<br><span class="note">${esc(r.event)}, ${esc(r.venue)}, ${esc(r.city)} · ${fmtS(r.checkIn)} – ${fmtD(r.checkOut)} (${n} nights)</span></p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Hotel</th><th>Room &amp; board</th><th class="num">Rooms</th><th class="num">Rate / night</th><th class="num">Total</th></tr></thead><tbody>${q.lines.map(l=>{const o=by('options',l.optId),h=by('hotels',o.hotelId);return`<tr><td>${hotelCell(h)}</td><td>${esc(o.roomType)} · ${esc(o.board)}<small>${esc(o.cancel)}</small></td><td class="num">${l.rooms}</td><td class="num">${money(l.rate)}</td><td class="num">${money(l.rate*l.rooms*n)}</td></tr>`}).join('')}</tbody></table></div>
+  <div class="tot"><span>Total for ${t.rooms} rooms</span><b>${money(t.sell)}</b></div>
+  <p class="note">${q.notes?esc(q.notes)+'<br>':''}Rates are per room per night, taxes included unless stated. Subject to availability at the time of confirmation. Payment due ${c.terms} days before arrival.</p></div>
+  ${can('sales')?`<div class="internal"><b>Internal — not shown to client:</b> ${M()?`GTBeds net cost ${money(t.net)} · profit ${money(t.profit)} · margin ${Math.round(t.margin*100)}%<br>`:''}${q.lines.map(l=>`${esc(by('hotels',by('options',l.optId).hotelId).name)}: net ${money(l.net)} + ${l.markup}% = ${money(l.rate)}`).join(' · ')}</div>`:''}
+  <div class="actions"><button class="btn ghost" data-act="copyQuote" data-id="${id}">Copy client version</button>
+  ${can('sales')&&q.status==='draft'?`<button class="btn ghost" data-act="editQuote" data-id="${id}">Edit</button><button class="btn sea" data-act="qSent" data-id="${id}">Mark as sent to client</button>`:''}
+  ${can('sales')&&['sent','expired'].includes(st)?`<button class="btn ghost" data-act="qReject" data-id="${id}">Client declined</button><button class="btn" data-act="qAccept" data-id="${id}">Client accepted</button>`:''}</div>`)}
+
+function bookForm(id){const k=by('bookings',id),o=by('options',k.optId),h=by('hotels',o.hotelId),r=by('requests',k.reqId);
+  modal('Record GTBeds booking',`<div class="calc" style="margin-bottom:14px"><b>Book in GTBeds:</b> ${esc(h.name)} (${esc(h.code)}) · ${esc(o.roomType)} · ${esc(o.board)} · ${k.rooms} rooms · ${fmtS(k.in)} – ${fmtS(k.out)}<br><span class="note">Quoted at net ${money(k.plannedNet)} · GTBeds option ref ${esc(o.gtRef)} · client: ${esc(by('clients',r.clientId).name)}</span></div>
+  <form class="f" id="frm"><label>GTBeds booking reference<input name="gtRef" required placeholder="GTB-BK-…" value="${esc(k.gtRef)}"></label><label>Hotel confirmation number<input name="conf" value="${esc(k.conf)}"></label>
+  <label>Net rate booked (EUR / night)<input type="number" name="net" min="0" step="0.01" required value="${k.net??k.plannedNet}"></label><label>Rooms booked<input type="number" name="rooms" min="1" required value="${k.rooms}"></label>
+  <label>Free cancellation until<input type="date" name="cancelBy" value="${esc(k.cancelBy||addD(k.in,-14))}"></label><label>Pay GTBeds by<input type="date" name="supplierDue" required value="${esc(k.supplierDue||addD(k.in,-30))}"></label>
+  <label class="full">Guest names / rooming list (one per line, optional)<textarea name="guests" rows="3">${esc(k.guests)}</textarea></label>
+  <label class="full">Notes<input name="notes" value="${esc(k.notes)}"></label>
+  <div class="calc full" id="bC"></div><div class="err full" id="er"></div>
+  <div class="actions full"><button type="button" class="btn ghost" data-act="bkFail" data-id="${id}">Not available in GTBeds</button><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn">Save confirmation</button></div></form>`);
+  const calc=()=>{const net=+$('#frm').net.value,ro=+$('#frm').rooms.value,n=nights(k.in,k.out);const diff=(net-k.plannedNet)*ro*n;
+    $('#bC').innerHTML=`GTBeds cost ${money(net*ro*n)}${M()?` · selling ${money(k.rate*ro*n)} · profit <b>${money((k.rate-net)*ro*n)}</b>`:''}${diff>0?`<br><span style="color:var(--pink)">Rate is ${money(net-k.plannedNet)} above the quoted net. The manager will be alerted.</span>`:''}`};
+  calc();$('#frm').oninput=calc;
+  $('#frm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.net=+d.net;d.rooms=+d.rooms;Object.assign(k,d,{status:'confirmed'});log(`Booked in GTBeds: ${d.gtRef} (${h.name})`);done('Confirmation recorded — the manager can now track payment')}}
+
+function bkDetail(id){const k=by('bookings',id),o=by('options',k.optId),h=by('hotels',o.hotelId),r=by('requests',k.reqId),p=pay(k);
+  modal(k.gtRef||'Booking pending',`<dl class="dl"><div><dt>Hotel</dt><dd>${esc(h.name)}</dd></div><div><dt>Room</dt><dd>${esc(o.roomType)} · ${esc(o.board)} × ${k.rooms}</dd></div><div><dt>Event</dt><dd>${esc(r.event)}</dd></div>
+  <div><dt>Stay</dt><dd>${fmtS(k.in)} – ${fmtD(k.out)}</dd></div><div><dt>GTBeds reference</dt><dd>${esc(k.gtRef)||'—'}</dd></div><div><dt>Hotel confirmation</dt><dd>${esc(k.conf)||'—'}</dd></div>
+  <div><dt>Net booked</dt><dd>${money(k.net)} <span class="note">(quoted ${money(k.plannedNet)})</span></dd></div><div><dt>Selling rate</dt><dd>${money(k.rate)}</dd></div>${M()?`<div><dt>Profit</dt><dd>${money(kSell(k)-kCost(k))}</dd></div>`:''}
+  <div><dt>Free cancellation until</dt><dd>${fmtD(k.cancelBy)}</dd></div><div><dt>Pay GTBeds by</dt><dd>${fmtD(k.supplierDue)}</dd></div><div><dt>Status</dt><dd>${chip(k.status)}</dd></div>
+  ${k.status==='confirmed'?`<div><dt>Paid to GTBeds</dt><dd>${money(p.paid)} of ${money(p.amount)} ${chip(p.st)}</dd></div>`:''}
+  ${k.guests?`<div style="grid-column:1/-1"><dt>Rooming list</dt><dd style="white-space:pre-line">${esc(k.guests)}</dd></div>`:''}${k.notes?`<div style="grid-column:1/-1"><dt>Notes</dt><dd>${esc(k.notes)}</dd></div>`:''}</dl>
+  <div class="actions"><button class="btn ghost" data-go="req:${r.id}">Open request</button>
+  ${can('ops')&&k.status==='confirmed'?`<button class="btn ghost" data-act="bkCancel" data-id="${id}">Cancelled in GTBeds</button><button class="btn ghost" data-act="bkEdit" data-id="${id}">Edit details</button>`:''}
+  ${can('ops')&&k.status==='failed'?`<button class="btn" data-act="bkRetry" data-id="${id}">Try again</button>`:''}
+  ${can('fin')&&k.status==='confirmed'&&p.bal>0?`<button class="btn" data-act="newPay" data-id="supplier:${id}">Record payment to GTBeds</button>`:''}</div>`)}
+
+function invDetail(id){const q=by('quotes',id),r=by('requests',q.reqId),c=by('clients',r.clientId),x=recv(q);const ks=S.bookings.filter(k=>k.quoteId===id&&liveK(k));
+  const ps=S.payments.filter(p=>p.type==='client'&&p.ref===id);
+  modal('Invoice INV-'+q.no.slice(3),`<div class="doc"><div class="dh"><div><h3>Invoice</h3><span class="note">INV-${esc(q.no.slice(3))} · based on ${esc(q.no)} · due ${fmtD(q.payDue)}</span></div><div style="text-align:end"><b>Meridian Event Stays</b><br>${chip(x.st)}</div></div>
+  <p><span class="note">Bill to</span><br><b>${esc(c.name)}</b><br>${esc(c.contact)} · ${esc(c.country)}<br><span class="note">Re: ${esc(r.event)}, ${esc(r.city)}</span></p>
+  <div class="scroll"><table><thead><tr><th>Hotel / room</th><th class="num">Room nights</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead><tbody>${ks.map(k=>{const o=by('options',k.optId);return`<tr><td>${esc(by('hotels',o.hotelId).name)}<small>${esc(o.roomType)} · ${esc(o.board)}</small></td><td class="num">${kN(k)}</td><td class="num">${money(k.rate)}</td><td class="num">${money(kSell(k))}</td></tr>`}).join('')}</tbody></table></div>
+  <div class="tot"><span>Total</span><b>${money(x.amount)}</b></div><div class="tot note" style="font-size:15px"><span>Received</span><span>${money(x.got)}</span></div><div class="tot"><span>Balance due</span><b style="color:var(--pink)">${money(x.bal)}</b></div></div>
+  ${ps.length?`<h3>Payments received</h3>${ps.map(p=>`<div class="log">${money(p.amount)} · ${esc(p.method)} ${p.note?'· '+esc(p.note):''}<br><span>${fmtD(p.date)}</span></div>`).join('')}`:''}
+  <div class="actions">${can('fin')&&x.bal>0?`<button class="btn" data-act="newPay" data-id="client:${id}">Record client payment</button>`:''}</div>`)}
+
+function payForm(pre=''){const[t0,r0]=pre.split(':');
+  const cl=S.quotes.filter(q=>q.status==='accepted'),sp=S.bookings.filter(k=>k.status==='confirmed');
+  modal('Record payment',`<form class="f" id="frm"><label>Type<select name="type" id="pT"><option value="client" ${t0!=='supplier'?'selected':''}>Received from client</option><option value="supplier" ${t0==='supplier'?'selected':''}>Paid to GTBeds</option></select></label>
+  <label>Against<select name="ref" id="pR"></select></label><label>Amount (EUR)<input type="number" name="amount" id="pA" min="0.01" step="0.01" required></label><label>Date<input type="date" name="date" required value="${today}"></label>
+  <label>Method<select name="method">${['Bank transfer','Credit card','GTBeds wallet','Cash'].map(m=>`<option>${m}</option>`).join('')}</select></label><label>Note<input name="note"></label>
+  <div class="err full" id="er"></div><div class="actions full"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn">Save payment</button></div></form>`);
+  const fill=()=>{const t=$('#pT').value;const sel=r0||(t==='client'?cl.find(q=>recv(q).bal>0.5):sp.find(k=>pay(k).bal>0.5))?.id;$('#pR').innerHTML=t==='client'?opts(cl,sel,q=>`${q.no} · ${by('clients',by('requests',q.reqId).clientId).name} · balance ${money(recv(q).bal)}`):opts(sp,sel,k=>`${k.gtRef} · ${by('hotels',by('options',k.optId).hotelId).name} · balance ${money(pay(k).bal)}`);bal()};
+  const bal=()=>{const t=$('#pT').value,id=$('#pR').value;$('#pA').value=Math.max(0,Math.round(t==='client'?recv(by('quotes',id)).bal:pay(by('bookings',id)).bal))||''};
+  fill();$('#pT').onchange=fill;$('#pR').onchange=bal;
+  $('#frm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.amount=+d.amount;if(!d.ref)return $('#er').textContent='Nothing to pay against yet.';
+    const p={id:uid('p'),...d};S.payments.push(p);log(d.type==='client'?`${money(d.amount)} received for ${by('quotes',d.ref).no}`:`${money(d.amount)} paid to GTBeds for ${by('bookings',d.ref).gtRef}`);done('Payment recorded',()=>S.payments=S.payments.filter(x=>x.id!==p.id))}}
+
+function clientForm(){modal('New client',`<form class="f" id="frm"><label class="full">Company name<input name="name" required></label><label>Contact person<input name="contact" required></label><label>Email<input type="email" name="email"></label><label>Country<input name="country" required></label><label>Pay before arrival (days)<input type="number" name="terms" min="0" value="21"></label>
+  <div class="actions full"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn">Add client</button></div></form>`);
+  $('#frm').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));S.clients.push({id:uid('c'),...d,terms:+d.terms});done('Client added')}}
+
+/* ---------- actions ---------- */
+const A={close,newReq:()=>reqForm(),editReq:id=>reqForm(by('requests',id)),newOpt:id=>optForm({},id),editOpt:id=>optForm(by('options',id)),newHotel:()=>hotelForm(),newClient:clientForm,
+  newQuote:id=>quoteForm({},id),editQuote:id=>quoteForm(by('quotes',id)),newPay:id=>payForm(id||''),bkEdit:id=>bookForm(id),
+  toggleLost:id=>{const r=by('requests',id);r.lost=!r.lost;log(`${r.event} ${r.lost?'marked as lost':'reopened'}`);save();render();reqDetail(id)},
+  refreshOpt:id=>{const o=by('options',id),prev=o.validUntil;o.validUntil=addD(today,7);log(`GTBeds rate rechecked: ${by('hotels',o.hotelId).name}`);save();render();optDetail(id);toast('Rate validity extended to '+fmtS(o.validUntil),()=>o.validUntil=prev)},
+  qSent:id=>{const q=by('quotes',id);q.status='sent';log(`${q.no} sent to ${by('clients',by('requests',q.reqId).clientId).name}`);save();render();quoteDetail(id)},
+  qReject:id=>{const q=by('quotes',id);q.status='rejected';log(`${q.no} declined by client`);save();render();quoteDetail(id)},
+  qAccept:id=>{const q=by('quotes',id),r=by('requests',q.reqId),c=by('clients',r.clientId);q.status='accepted';q.payDue=addD(r.checkIn,-(c.terms||21));
+    S.quotes.filter(x=>x.reqId===q.reqId&&x.id!==id&&['draft','sent'].includes(x.status)).forEach(x=>x.status='rejected');
+    q.lines.forEach((l,i)=>S.bookings.push({id:uid('k'),quoteId:id,line:i,reqId:q.reqId,optId:l.optId,rooms:l.rooms,in:r.checkIn,out:r.checkOut,plannedNet:l.net,net:null,rate:l.rate,status:'to book',gtRef:'',conf:'',cancelBy:'',supplierDue:'',guests:'',notes:''}));
+    log(`${q.no} accepted — ${q.lines.length} booking${q.lines.length>1?'s':''} sent to Operations`);save();render();quoteDetail(id);toast('Accepted — Operations has been asked to book in GTBeds')},
+  copyQuote:id=>{const q=by('quotes',id),r=by('requests',q.reqId),c=by('clients',r.clientId),n=reqN(r);
+    copy(`HOTEL ACCOMMODATION PROPOSAL ${q.no}\nFor: ${c.name} (${c.contact})\nEvent: ${r.event}, ${r.venue}, ${r.city}\nStay: ${fmtD(r.checkIn)} – ${fmtD(r.checkOut)} (${n} nights)\n\n`+q.lines.map(l=>{const o=by('options',l.optId),h=by('hotels',o.hotelId);return`${h.name} ${'★'.repeat(h.stars)} (${h.km} km from venue)\n  ${o.roomType}, ${o.board} — ${l.rooms} rooms × ${money(l.rate)}/night = ${money(l.rate*l.rooms*n)}\n  ${o.cancel}`}).join('\n\n')+`\n\nTotal: ${money(qTotals(q).sell)}\nValid until ${fmtD(q.validUntil)}. Subject to availability at time of confirmation.${q.notes?'\n'+q.notes:''}`,'Quotation')},
+  bkFail:id=>{const k=by('bookings',id);k.status='failed';by('options',k.optId).soldOut=true;log(`GTBeds booking failed — ${by('hotels',by('options',k.optId).hotelId).name} no longer available`);done('Marked as failed — Sales has been alerted')},
+  bkRetry:id=>{by('bookings',id).status='to book';save();render();bookForm(id)},
+  bkCancel:id=>{const k=by('bookings',id),prev=k.status;k.status='cancelled';log(`Cancelled in GTBeds: ${k.gtRef}`);done(k.gtRef+' marked as cancelled',()=>k.status=prev)}};
+const GO={req:reqDetail,opt:optDetail,q:quoteDetail,book:bookForm,bk:bkDetail,inv:invDetail,newq:id=>quoteForm({},id)};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act],[data-go],[data-tab]');if(!t)return;
+  if(t.dataset.act){e.preventDefault();A[t.dataset.act]?.(t.dataset.id,t)}
+  else if(t.dataset.tab){V.finance.tab=t.dataset.tab;render()}
+  else{const[k,id]=t.dataset.go.split(':');GO[k]?.(id)}});
+$('#reset').onclick=()=>{const old=S;S=seed();save();render();toast('Sample data restored',()=>{S=old})};
+$('#role').value=role;$('#role').onchange=e=>{role=e.target.value;try{localStorage.setItem(KEY+'-role',role)}catch(x){}if(!NAV[role].includes(location.hash.slice(1)))location.hash='dashboard';render()};
+
+/* ---------- render ---------- */
+function render(){let r=location.hash.slice(1);if(!V[r]||!NAV[role].includes(r))r='dashboard';const v=V[r];
+  const cnt={requests:S.requests.filter(x=>reqStatus(x)===(role==='sales'?'options ready':'new')).length,bookings:S.bookings.filter(k=>k.status==='to book').length,quotes:S.quotes.filter(q=>qStatus(q)==='sent').length,options:S.options.filter(o=>optStatus(o)==='expiring').length};
+  $('#nav').innerHTML=NAV[role].map(k=>`<a href="#${k}" class="${k===r?'on':''}" ${k===r?'aria-current="page"':''}>${k==='dashboard'?'Dashboard':V[k].t()}${cnt[k]&&k!=='dashboard'&&true?`<i>${cnt[k]}</i>`:''}</a>`).join('');
+  const fid=document.activeElement?.id;
+  $('#main').innerHTML=`<div class="top"><div><h1>${v.t()}</h1><p>${esc(v.sub())}</p>${v.src?'<span class="src">Source: <b>GTBeds</b> · entered by Operations</span>':''}</div><div class="row">${v.act?v.act():''}</div></div>${v.r()}`;
+  const bind=(id,fn)=>{const el=$(id);if(el)el.onchange=fn};
+  bind('#fRs',e=>{V.requests.s=e.target.value;render()});bind('#fOr',e=>{V.options.r=e.target.value;render()});bind('#fOs',e=>{V.options.s=e.target.value;render()});bind('#fBs',e=>{V.bookings.s=e.target.value;render()});
+  if(fid&&fid.startsWith('f')&&$('#'+fid))$('#'+fid).focus()}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>

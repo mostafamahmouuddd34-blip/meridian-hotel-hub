@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sales dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EEF2F6}
+a{color:#0F2236}a:hover{color:#9C6F12}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-variant-numeric:tabular-nums}
+.t th{text-align:left;font-weight:500;color:#4A5A6E;font-size:14px;padding:10px 12px;border-bottom:1px solid #D9E0E8}
+.t td{padding:12px;border-bottom:1px solid #D9E0E8;font-size:15px}
+.t tbody tr:last-child td{border-bottom:0}
+.chip{display:inline-block;font-size:13px;font-weight:500;padding:2px 10px;border-radius:4px;white-space:nowrap}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:'Schibsted Grotesk',system-ui,sans-serif;color:#0F2236;background:#EEF2F6">
+<dc-import name="Sidebar" active="sales" role="sales" hint-size="252px,1000px"></dc-import>
+<main style="flex:999 1 560px;min-width:0;max-width:1188px;box-sizing:border-box;padding:32px 40px 60px;display:flex;flex-direction:column;gap:26px">
+<div>
+<h1 style="margin:0;font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-0.5px">Sales dashboard</h1>
+<p style="margin:8px 0 0;color:#4A5A6E;font-size:17px">A client accepted a quote, and two events have hotel options ready to quote.</p>
+</div>
+
+<section>
+<h2 style="margin:0 0 8px;font-size:20px;font-weight:600">Sales to-do</h2>
+<div style="background:#fff;border-radius:14px;padding:4px 20px">
+<a href="DealConfirmed.dc.html" style="display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid #D9E0E8;text-decoration:none"><span style="width:9px;height:9px;border-radius:50%;background:#D6453D;flex:none;transform:translateY(-2px)"></span><span style="flex:1"><b style="font-weight:600">Atlas Congress Group accepted QT-2026-023</b><br><span style="font-size:14px;color:#4A5A6E">World Dental Congress, €32,400. Confirm the deal so Operations can book</span></span><span style="font-size:14px;font-weight:600;color:#9C6F12">Confirm deal</span></a>
+<a href="Quote.dc.html" style="display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid #D9E0E8;text-decoration:none"><span style="width:9px;height:9px;border-radius:50%;background:#D6453D;flex:none;transform:translateY(-2px)"></span><span style="flex:1"><b style="font-weight:600">Quote Digital Health Berlin</b><br><span style="font-size:14px;color:#4A5A6E">Operations submitted 3 hotel options today</span></span><span style="font-size:14px;font-weight:600;color:#9C6F12">Build quotation</span></a>
+<a href="Quote.dc.html" style="display:flex;gap:14px;align-items:baseline;padding:14px 0;text-decoration:none"><span style="width:9px;height:9px;border-radius:50%;background:#C99A2E;flex:none;transform:translateY(-2px)"></span><span style="flex:1"><b style="font-weight:600">Quote Asia Health Leaders Forum before 15 Dec</b><br><span style="font-size:14px;color:#4A5A6E">GTBeds rates expire tomorrow</span></span><span style="font-size:14px;font-weight:600;color:#9C6F12">Build quotation</span></a>
+</div>
+</section>
+
+<div>
+<h2 style="margin:0;font-size:24px;font-weight:600">Events with hotel options from Operations</h2>
+<p style="margin:4px 0 0;font-size:15px;color:#9C6F12;font-weight:500">Every option Operations submitted from GTBeds B2B</p>
+</div>
+
+<article style="background:#fff;border-radius:14px;overflow:hidden;border:2px solid #0F2236">
+<header style="display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:flex-start;padding:22px 24px;background:#0F2236;color:#fff">
+<div style="flex:1 1 420px;min-width:0">
+<span style="font-size:13px;font-weight:600;color:#D9B45A">New, 3 options added by Operations today</span>
+<h2 style="margin:4px 0 6px;font-size:26px;font-weight:600">Digital Health Berlin</h2>
+<p style="margin:0;color:#DCE4EE;line-height:1.5">Nordlicht Expo GmbH. CityCube Berlin, 7 to 10 June 2027, 3 nights. 25 rooms, 4★ singles, budget up to €150 a night.</p>
+</div>
+<a href="Quote.dc.html" style="background:#fff;color:#0F2236;border-radius:8px;padding:12px 20px;min-height:44px;box-sizing:border-box;font-weight:600;text-decoration:none">Build quotation</a>
+</header>
+<div style="padding:6px 12px 10px;overflow-x:auto">
+<table class="t" style="min-width:820px">
+<thead><tr><th scope="col" style="width:28%">Hotel</th><th scope="col" style="width:24%">Room and board</th><th scope="col" style="width:12%;text-align:right">Net / night</th><th scope="col" style="width:10%;text-align:right">Rooms</th><th scope="col" style="width:12%">Valid until</th><th scope="col" style="width:14%">GTBeds ref</th></tr></thead>
+<tbody>
+<tr><td><b>Westend Messe Inn</b><div style="font-size:13px;color:#9C6F12">★★★★ <span style="color:#4A5A6E;margin-left:6px">2.4 km to venue</span></div></td><td>Standard Single, breakfast<div style="font-size:13px;color:#4A5A6E">Free cancel 14 days before</div></td><td style="text-align:right">€138</td><td style="text-align:right">25</td><td>21 Dec</td><td>GTB-Q-951230</td></tr>
+<tr><td><b>Charlotten Suites</b><div style="font-size:13px;color:#9C6F12">★★★★ <span style="color:#4A5A6E;margin-left:6px">1.1 km to venue</span></div></td><td>Single Studio, room only<div style="font-size:13px;color:#4A5A6E">Free cancel 30 days before</div></td><td style="text-align:right">€146</td><td style="text-align:right">18</td><td>21 Dec</td><td>GTB-Q-951244</td></tr>
+<tr><td><b>Spree Grand Hotel</b><div style="font-size:13px;color:#9C6F12">★★★★★ <span style="color:#4A5A6E;margin-left:6px">3.0 km to venue</span></div></td><td>Classic Single, breakfast<div style="font-size:13px;color:#B3261E">Above the client's budget</div></td><td style="text-align:right">€172</td><td style="text-align:right">30</td><td>19 Dec</td><td>GTB-Q-951251</td></tr>
+</tbody>
+</table>
+<p style="margin:8px 12px 6px;font-size:14px;color:#4A5A6E">Manager's note: client prefers breakfast included. Two VIP rooms at a 5★ if available.</p>
+</div>
+</article>
+
+<article style="background:#fff;border-radius:14px;overflow:hidden">
+<header style="display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:flex-start;padding:22px 24px;border-bottom:1px solid #D9E0E8">
+<div style="flex:1 1 420px;min-width:0">
+<span style="font-size:13px;font-weight:600;color:#B3261E">2 options added 3 Dec, rates expire 15 and 16 Dec</span>
+<h2 style="margin:4px 0 6px;font-size:24px;font-weight:600">Asia Health Leaders Forum</h2>
+<p style="margin:0;color:#4A5A6E;line-height:1.5">Pacific Medical Conferences. Bayfront Expo Centre, Singapore, 12 to 14 May 2027, 2 nights. 20 rooms, speakers at a 5★ near the venue.</p>
+</div>
+<a href="Quote.dc.html" style="background:#0F2236;color:#fff;border-radius:8px;padding:12px 20px;min-height:44px;box-sizing:border-box;font-weight:600;text-decoration:none">Build quotation</a>
+</header>
+<div style="padding:6px 12px 10px;overflow-x:auto">
+<table class="t" style="min-width:820px">
+<thead><tr><th scope="col" style="width:28%">Hotel</th><th scope="col" style="width:24%">Room and board</th><th scope="col" style="width:12%;text-align:right">Net / night</th><th scope="col" style="width:10%;text-align:right">Rooms</th><th scope="col" style="width:12%">Valid until</th><th scope="col" style="width:14%">GTBeds ref</th></tr></thead>
+<tbody>
+<tr><td><b>Bayfront Pavilion Hotel</b><div style="font-size:13px;color:#9C6F12">★★★★★ <span style="color:#4A5A6E;margin-left:6px">0.3 km to venue</span></div></td><td>Premier King, breakfast<div style="font-size:13px;color:#4A5A6E">Free cancel 30 days before</div></td><td style="text-align:right">€305</td><td style="text-align:right">18</td><td style="color:#B3261E;font-weight:600">15 Dec</td><td>GTB-Q-930871</td></tr>
+<tr><td><b>Marina Gate Hotel</b><div style="font-size:13px;color:#9C6F12">★★★★ <span style="color:#4A5A6E;margin-left:6px">1.5 km to venue</span></div></td><td>Deluxe Double, breakfast<div style="font-size:13px;color:#4A5A6E">Free cancel 14 days before</div></td><td style="text-align:right">€192</td><td style="text-align:right">20</td><td style="color:#B3261E;font-weight:600">16 Dec</td><td>GTB-Q-930889</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+
+<section>
+<h2 style="margin:0 0 8px;font-size:20px;font-weight:600">Deals sent to Manager and Operations</h2>
+<div style="background:#fff;border-radius:14px;padding:4px 20px">
+<div style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:14px 0;border-bottom:1px solid #D9E0E8"><span style="flex:1 1 300px"><b style="font-weight:600">Future Energy Summit, QT-2026-019</b><br><span style="font-size:14px;color:#4A5A6E">Confirmed 2 Nov, €24,120. 1 of 2 hotels booked in GTBeds</span></span><span class="chip" style="background:#F7EDD8;color:#8A5A00">Booking</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:14px 0"><span style="flex:1 1 300px"><b style="font-weight:600">MedTech Europe Expo 2027, QT-2026-014</b><br><span style="font-size:14px;color:#4A5A6E">Confirmed 15 Oct, €33,580. All hotels booked</span></span><span class="chip" style="background:#E2F2EA;color:#0F7B55">Booked</span></div>
+</div>
+</section>
+<p style="margin:0;font-size:13px;color:#4A5A6E">Sample data. Hotel options come from Operations, copied from GTBeds B2B.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1760}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

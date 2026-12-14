@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hotel options from GTBeds</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EEF2F6}
+a{color:#0F2236}a:hover{color:#9C6F12}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip}
+.t th{text-align:left;font-weight:500;color:#4A5A6E;font-size:14px;padding:10px;border-bottom:1px solid #D9E0E8}
+.t td{padding:11px 10px;border-bottom:1px solid #D9E0E8;font-size:15px}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.chip{display:inline-block;font-size:13px;font-weight:500;padding:2px 10px;border-radius:4px;white-space:nowrap}
+.f label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:#4A5A6E}
+.f input,.f select{font:inherit;font-size:16px;color:#0F2236;background:#fff;border:1px solid #D9E0E8;border-radius:10px;padding:9px 12px;min-height:44px;box-sizing:border-box}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:'Schibsted Grotesk',system-ui,sans-serif;color:#0F2236;background:#EEF2F6">
+<dc-import name="Sidebar" active="options" role="ops" hint-size="252px,1000px"></dc-import>
+<main style="flex:999 1 560px;min-width:0;max-width:1188px;box-sizing:border-box;padding:28px 40px 60px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+<div>
+<h1 style="margin:0;font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-0.5px">Hotel options</h1>
+<p style="margin:6px 0 8px;color:#4A5A6E">Hotel options and net prices Operations found in GTBeds</p>
+<span style="display:inline-block;font-size:14px;color:#9C6F12;font-weight:600;border:1px solid #D9B45A;border-radius:4px;padding:3px 10px">Copied from GTBeds by Operations</span>
+</div>
+<a href="#add" style="background:#0F2236;color:#fff;border-radius:10px;padding:11px 18px;min-height:44px;box-sizing:border-box;font-weight:600;text-decoration:none">Add hotel options</a>
+</div>
+<section style="background:#fff;border-radius:14px;padding:6px 10px;overflow-x:auto">
+<table class="t" style="min-width:900px">
+<thead><tr><th scope="col" style="width:22%">Hotel</th><th scope="col" style="width:17%">Request</th><th scope="col" style="width:18%">Room</th><th scope="col" style="width:9%;text-align:right">Net / night</th><th scope="col" style="width:8%;text-align:right">Avail.</th><th scope="col" style="width:9%">Valid until</th><th scope="col" style="width:10%">GTBeds ref</th><th scope="col" style="width:7%">Status</th></tr></thead>
+<tbody>
+<tr><td><b>Bayfront Pavilion Hotel</b><div style="font-size:13px;color:#9C6F12">★★★★★ <span style="color:#4A5A6E;margin-left:6px">0.3 km</span></div></td><td>Asia Health Leaders Forum</td><td>Premier King<div style="font-size:13px;color:#4A5A6E">BB, free cancel 30 days</div></td><td style="text-align:right">€305</td><td style="text-align:right">18</td><td>15 Dec</td><td>GTB-Q-930871</td><td><span class="chip" style="background:#F7EDD8;color:#8A5A00">Expiring</span></td></tr>
+<tr><td><b>Marina Gate Hotel</b><div style="font-size:13px;color:#9C6F12">★★★★ <span style="color:#4A5A6E;margin-left:6px">1.5 km</span></div></td><td>Asia Health Leaders Forum</td><td>Deluxe Double<div style="font-size:13px;color:#4A5A6E">BB, free cancel 14 days</div></td><td style="text-align:right">€192</td><td style="text-align:right">20</td><td>16 Dec</td><td>GTB-Q-930889</td><td><span class="chip" style="background:#F7EDD8;color:#8A5A00">Expiring</span></td></tr>
+<tr><td><b>Hotel Montjuïc Plaza</b><div style="font-size:13px;color:#9C6F12">★★★★ <span style="color:#4A5A6E;margin-left:6px">2.8 km</span></div></td><td>World Dental Congress</td><td>Standard Double<div style="font-size:13px;color:#4A5A6E">BB, free cancel 30 days</div></td><td style="text-align:right">€152</td><td style="text-align:right">30</td><td>20 Dec</td><td>GTB-Q-912004</td><td><span class="chip" style="background:#E2F2EA;color:#0F7B55">Available</span></td></tr>
+<tr><td><b>Gran Via Business Hotel</b><div style="font-size:13px;color:#9C6F12">★★★★ <span style="color:#4A5A6E;margin-left:6px">0.5 km</span></div></td><td>World Dental Congress</td><td>Superior Single<div style="font-size:13px;color:#4A5A6E">RO, free cancel 14 days</div></td><td style="text-align:right">€131</td><td style="text-align:right">35</td><td>20 Dec</td><td>GTB-Q-912017</td><td><span class="chip" style="background:#E2F2EA;color:#0F7B55">Available</span></td></tr>
+<tr><td><b>Mar Bella Resort</b><div style="font-size:13px;color:#9C6F12">★★★★★ <span style="color:#4A5A6E;margin-left:6px">7.2 km</span></div></td><td>World Dental Congress</td><td>Sea View Suite<div style="font-size:13px;color:#4A5A6E">HB, non-refundable</div></td><td style="text-align:right">€345</td><td style="text-align:right">10</td><td>18 Dec</td><td>GTB-Q-912025</td><td><span class="chip" style="background:#E2F2EA;color:#0F7B55">Available</span></td></tr>
+<tr><td><b>Spree Grand Hotel</b><div style="font-size:13px;color:#9C6F12">★★★★★ <span style="color:#4A5A6E;margin-left:6px">2.1 km</span></div></td><td>MedTech Europe Expo 2027</td><td>Deluxe Double<div style="font-size:13px;color:#4A5A6E">BB, free cancel 30 days</div></td><td style="text-align:right">€248</td><td style="text-align:right">25</td><td>20 Oct</td><td>GTB-Q-884120</td><td><span class="chip" style="background:#E2F2EA;color:#0F7B55">Booked</span></td></tr>
+<tr><td><b>Creekside Tower Hotel</b><div style="font-size:13px;color:#9C6F12">★★★★★ <span style="color:#4A5A6E;margin-left:6px">4.0 km</span></div></td><td>Future Energy Summit</td><td>Deluxe King<div style="font-size:13px;color:#4A5A6E">BB, free cancel 30 days</div></td><td style="text-align:right">€268</td><td style="text-align:right">25</td><td>8 Nov</td><td>GTB-Q-890552</td><td><span class="chip" style="background:#E2F2EA;color:#0F7B55">Booked</span></td></tr>
+</tbody>
+</table>
+</section>
+<section id="add" style="background:#fff;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start">
+<div>
+<h2 style="margin:0 0 4px;font-size:24px;font-weight:600">Add hotel options from GTBeds B2B: Digital Health Berlin</h2>
+<p style="margin:0;font-size:15px;color:#4A5A6E;max-width:70ch;line-height:1.5">Sent by the Manager on 11 Dec. 25 rooms near CityCube Berlin, 7 to 10 June 2027, 4★ singles up to €150 a night. Needed by 18 Dec.</p>
+</div>
+<span style="font-size:13px;font-weight:600;color:#9C6F12;border:1px solid #D9B45A;border-radius:4px;padding:3px 10px">Step 2 of 5</span>
+</div>
+<label style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;border:2px dashed #C3CDD8;border-radius:12px;background:#F7F9FB;text-align:center;padding:20px;cursor:pointer;position:relative">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#9C6F12" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"></path><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
+<b style="font-size:17px">Drop the GTBeds B2B search results here</b>
+<span style="font-size:14px;color:#4A5A6E">PDF, Excel or screenshots of the results page. Or click to choose files.</span>
+<input type="file" multiple onChange="{{pickFiles}}" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer" aria-label="Choose GTBeds result files">
+</label>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<div style="display:flex;gap:10px;align-items:center;border:1px solid #D9E0E8;border-radius:8px;padding:8px 12px;font-size:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5A6E" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5"></path></svg><span><b>GTBeds_Berlin_7-10Jun.pdf</b><br><span style="color:#4A5A6E">Uploaded 14 Dec, 3 hotels found</span></span></div>
+<div style="display:flex;gap:10px;align-items:center;border:1px solid #D9E0E8;border-radius:8px;padding:8px 12px;font-size:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5A6E" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"></rect><path d="M3 15l5-5 4 4 3-3 6 6"></path></svg><span><b>results-screenshot.png</b><br><span style="color:#4A5A6E">Uploaded 14 Dec</span></span></div>
+<sc-for list="{{files}}" as="f" hint-placeholder-count="0">
+<div style="display:flex;gap:10px;align-items:center;border:1px solid #0F7B55;border-radius:8px;padding:8px 12px;font-size:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F7B55" stroke-width="1.8" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span><b>{{f.name}}</b><br><span style="color:#4A5A6E">Just uploaded</span></span></div>
+</sc-for>
+</div>
+<div>
+<h3 style="margin:0 0 4px;font-size:18px;font-weight:600">Check the options before you send them to Sales</h3>
+<p style="margin:0 0 10px;font-size:14px;color:#4A5A6E">Read from the uploaded files. Correct anything that doesn't match GTBeds.</p>
+<div style="overflow-x:auto">
+<table class="t f" style="min-width:860px">
+<thead><tr><th scope="col" style="width:26%">Hotel</th><th scope="col" style="width:20%">Room and board</th><th scope="col" style="width:12%">Net / night</th><th scope="col" style="width:10%">Rooms</th><th scope="col" style="width:14%">Valid until</th><th scope="col" style="width:18%">GTBeds ref</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+<tr><td><input value="{{r.hotel}}" onChange="{{r.setHotel}}" aria-label="Hotel" placeholder="Hotel name" style="width:100%"><div style="font-size:13px;color:#9C6F12;margin-top:4px">{{r.stars}}</div></td><td><input value="{{r.room}}" onChange="{{r.setRoom}}" aria-label="Room and board" placeholder="Single, BB" style="width:100%"><div style="font-size:13px;color:#B3261E;margin-top:4px">{{r.warn}}</div></td><td><input value="{{r.net}}" onChange="{{r.setNet}}" aria-label="Net rate" style="width:100px"></td><td><input value="{{r.rooms}}" onChange="{{r.setRooms}}" aria-label="Rooms" style="width:70px"></td><td><input value="{{r.valid}}" onChange="{{r.setValid}}" aria-label="Valid until" style="width:110px"></td><td style="white-space:nowrap"><input value="{{r.ref}}" onChange="{{r.setRef}}" aria-label="GTBeds reference" style="width:140px"> <button type="button" onClick="{{r.remove}}" aria-label="Remove this hotel" style="font:inherit;background:none;border:0;cursor:pointer;width:44px;height:44px;vertical-align:middle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B3261E" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid #D9E0E8;padding-top:16px">
+<sc-if value="{{sentSales}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:0;flex-basis:100%;text-align:right;color:#0F7B55;font-weight:600">Sent. Digital Health Berlin is now on the Sales to-do list with all {{count}} options. <a href="Main.dc.html" style="color:#0F7B55">Back to Operations dashboard</a></p></sc-if>
+<sc-if value="{{draft}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:0;flex-basis:100%;text-align:right;color:#0F7B55;font-weight:600">Draft saved. Sales won't see these options until you send them.</p></sc-if>
+<button type="button" onClick="{{addRow}}" style="font:inherit;font-weight:600;color:#9C6F12;background:none;border:0;cursor:pointer;min-height:44px;padding:0">+ Add a hotel by hand</button>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button type="button" onClick="{{saveDraft}}" style="font:inherit;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer;background:#fff;border:1px solid #C3CDD8;color:#0F2236">Save draft</button>
+<button type="button" onClick="{{sendSales}}" style="font:inherit;background:#0F2236;color:#fff;border:0;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer;font-weight:600">Send {{count}} options to Sales</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { sentSales:false, draft:false, files:[], rows:[
+{hotel:'Westend Messe Inn', stars:'★★★★, 2.4 km', room:'Standard Single, BB', warn:'', net:'€138', rooms:'25', valid:'21 Dec', ref:'GTB-Q-951230'},
+{hotel:'Charlotten Suites', stars:'★★★★, 1.1 km', room:'Single Studio, RO', warn:'', net:'€146', rooms:'18', valid:'21 Dec', ref:'GTB-Q-951244'},
+{hotel:'Spree Grand Hotel', stars:'★★★★★, 3.0 km', room:'Classic Single, BB', warn:'Over budget', net:'€172', rooms:'30', valid:'19 Dec', ref:'GTB-Q-951251'}] }; }
+renderVals() {
+const s = this.state;
+const upd = (i, k) => e => { const rows = s.rows.slice(); rows[i] = Object.assign({}, rows[i], { [k]: e.target.value }); this.setState({ rows, draft:false }); };
+return {
+draft: s.draft, sentSales: s.sentSales, count: s.rows.length,
+sendSales: () => this.setState({ sentSales:true, draft:false }),
+files: s.files.map(n => ({ name: n })),
+pickFiles: e => this.setState({ files: Array.from(e.target.files || []).map(f => f.name) }),
+rows: s.rows.map((r, i) => Object.assign({}, r, {
+setHotel: upd(i,'hotel'), setRoom: upd(i,'room'), setNet: upd(i,'net'), setRooms: upd(i,'rooms'), setValid: upd(i,'valid'), setRef: upd(i,'ref'),
+remove: () => this.setState({ rows: s.rows.filter((_, j) => j !== i) }) })),
+addRow: () => this.setState({ rows: s.rows.concat([{ hotel:'', stars:'Added by hand', room:'', warn:'', net:'', rooms:'', valid:'', ref:'' }]), draft:false }),
+saveDraft: () => this.setState({ draft:true })
+};
+}
+}
+</script>
+</body>
+</html>

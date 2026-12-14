@@ -1,0 +1,9 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/">
+        <file>theme.qss</file>
+        <file>fonts/SchibstedGrotesk.ttf</file>
+        <file>fonts/OFL.txt</file>
+        <file>app.ico</file>
+    </qresource>
+</RCC>

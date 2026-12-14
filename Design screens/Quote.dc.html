@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quotation builder</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EEF2F6}
+a{color:#0F2236}a:hover{color:#9C6F12}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-variant-numeric:tabular-nums}
+.t th{text-align:left;font-weight:500;color:#4A5A6E;font-size:14px;padding:10px 12px;border-bottom:1px solid #D9E0E8}
+.t td{padding:10px 12px;border-bottom:1px solid #D9E0E8;font-size:15px}
+.t tbody tr:last-child td{border-bottom:0}
+.t input[type=number]{font:inherit;font-size:16px;width:84px;min-height:40px;box-sizing:border-box;border:1px solid #C3CDD8;border-radius:6px;padding:6px 8px;color:#0F2236}
+.t input[type=checkbox]{width:22px;height:22px;accent-color:#0F2236}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:'Schibsted Grotesk',system-ui,sans-serif;color:#0F2236;background:#EEF2F6">
+<dc-import name="Sidebar" active="quote" role="sales" hint-size="252px,1000px"></dc-import>
+<main style="flex:999 1 560px;min-width:0;max-width:1188px;box-sizing:border-box;padding:32px 40px 60px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+<div style="flex:1 1 420px;min-width:0">
+<a href="SalesTodo.dc.html" style="font-size:15px;font-weight:500;text-decoration:none;color:#9C6F12">Back to Sales dashboard</a>
+<h1 style="margin:10px 0 0;font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-0.5px">New quotation</h1>
+<label style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;font-size:15px;color:#4A5A6E">Event
+<select value="{{ev}}" onChange="{{pickEvent}}" style="font:inherit;font-size:16px;color:#0F2236;background:#fff;border:1px solid #C3CDD8;border-radius:8px;padding:9px 12px;min-height:44px"><option value="dhb">Digital Health Berlin</option><option value="ahl">Asia Health Leaders Forum</option><option value="wdc">World Dental Congress</option></select></label>
+<p style="margin:8px 0 0;color:#4A5A6E;font-size:17px">{{brief}}</p>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button type="button" onClick="{{saveDraft}}" style="font:inherit;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer;background:#fff;border:1px solid #C3CDD8;color:#0F2236">Save as draft</button>
+<button type="button" onClick="{{markSent}}" style="font:inherit;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer;background:#0F2236;border:0;color:#fff;font-weight:600">Mark as sent to client</button>
+</div>
+<sc-if value="{{draftMsg}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:0;flex-basis:100%;color:#0F7B55;font-weight:600">Draft saved. You'll find it on the Sales dashboard.</p></sc-if>
+<sc-if value="{{sentMsg}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:0;flex-basis:100%;padding:12px 16px;background:#E2F2EA;color:#0F7B55;border-radius:10px;font-weight:600">Marked as sent to the client. When they accept, <a href="DealConfirmed.dc.html" style="color:#0F7B55">confirm the deal</a> to send it to the Manager and Operations.</p></sc-if>
+</div>
+
+<section>
+<h2 style="margin:0 0 4px;font-size:20px;font-weight:600">Pick hotels and set your markup</h2>
+<p style="margin:0 0 10px;font-size:14px;color:#9C6F12;font-weight:500">Net rates and availability copied from GTBeds by Operations</p>
+<div style="background:#fff;border-radius:14px;padding:6px 8px;overflow-x:auto">
+<table class="t" style="min-width:760px">
+<thead><tr><th scope="col" style="width:8%">Include</th><th scope="col" style="width:36%">Hotel option</th><th scope="col" style="width:12%;text-align:right">Net / night</th><th scope="col" style="width:14%">Rooms</th><th scope="col" style="width:14%">Markup %</th><th scope="col" style="width:16%;text-align:right">Client rate</th></tr></thead>
+<tbody>
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+<tr><td><input type="checkbox" checked="{{o.on}}" onChange="{{o.tog}}" aria-label="Include this hotel"></td><td><b>{{o.hotel}}</b><div style="font-size:13px;color:#4A5A6E">{{o.detail}}</div></td><td style="text-align:right">{{o.netTxt}}</td><td><input type="number" min="1" value="{{o.rooms}}" onChange="{{o.setRooms}}" aria-label="Rooms"></td><td><input type="number" min="0" step="0.5" value="{{o.markup}}" onChange="{{o.setMarkup}}" aria-label="Markup"></td><td style="text-align:right;font-weight:600">{{o.rate}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:0;margin-top:14px;border-top:1px solid #C3CDD8;border-bottom:1px solid #C3CDD8;font-variant-numeric:tabular-nums">
+<div style="flex:1 1 200px;padding:14px 20px 14px 0"><b style="display:block;font-size:36px;font-weight:500;line-height:1">{{rooms}}</b><span style="font-size:14px;color:#4A5A6E">of {{need}} rooms covered</span></div>
+<div style="flex:1 1 200px;padding:14px 20px;border-left:1px solid #C3CDD8"><b style="display:block;font-size:36px;font-weight:500;line-height:1">{{total}}</b><span style="font-size:14px;color:#4A5A6E">client total for {{nights}} nights</span></div>
+<div style="flex:1 1 200px;padding:14px 20px;border-left:1px solid #C3CDD8"><b style="display:block;font-size:36px;font-weight:500;line-height:1">{{valid}}</b><span style="font-size:14px;color:#4A5A6E">quote valid until, matches GTBeds rates</span></div>
+</div>
+</section>
+
+<section>
+<h2 style="margin:0 0 10px;font-size:20px;font-weight:600">What the client sees</h2>
+<article style="background:#fff;border-radius:14px;padding:32px 36px;max-width:860px">
+<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:3px solid #0F2236;padding-bottom:16px;margin-bottom:18px">
+<div><h3 style="margin:0;font-size:28px;font-weight:600">Hotel accommodation proposal</h3><p style="margin:6px 0 0;font-size:14px;color:#4A5A6E">{{qno}}, valid until {{valid}} 2026</p></div>
+<div style="text-align:right"><b>Meridian Event Stays</b><br><span style="font-size:14px;color:#4A5A6E">For {{client}}</span></div>
+</div>
+<p style="margin:0 0 14px;max-width:62ch;line-height:1.55">{{intro}}</p>
+<table class="t">
+<thead><tr><th scope="col" style="width:42%">Hotel and room</th><th scope="col" style="width:14%;text-align:right">Rooms</th><th scope="col" style="width:20%;text-align:right">Per night</th><th scope="col" style="width:24%;text-align:right">Total</th></tr></thead>
+<tbody>
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="2">
+<tr><td><b>{{l.hotel}}</b><div style="font-size:13px;color:#4A5A6E">{{l.room}}</div></td><td style="text-align:right">{{l.rooms}}</td><td style="text-align:right">{{l.rate}}</td><td style="text-align:right">{{l.total}}</td></tr>
+</sc-for>
+</tbody>
+<tfoot><tr><td style="padding:14px 12px;font-weight:600">Total</td><td style="padding:14px 12px;text-align:right;font-weight:600">{{rooms}}</td><td><br></td><td style="padding:14px 12px;text-align:right;font-size:20px;font-weight:700">{{total}}</td></tr></tfoot>
+</table>
+<p style="margin:16px 0 0;font-size:14px;color:#4A5A6E;max-width:68ch;line-height:1.55">Rates are per room per night, taxes included. Subject to availability when you confirm. Payment due 30 days before arrival.</p>
+</article>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1520}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { ev:'dhb', sel:{}, draftMsg:false, sentMsg:false }; }
+renderVals() {
+const EV = {
+dhb: { need:25, nights:3, valid:'19 Dec', qno:'QT-2026-025', client:'Katrin Weber, Nordlicht Expo GmbH',
+brief:'Nordlicht Expo GmbH. 25 rooms near CityCube Berlin, 7 to 10 June 2027, 3 nights.',
+intro:'Rooms for Digital Health Berlin at CityCube Berlin. Check-in 7 June, check-out 10 June 2027.',
+opts:[{hotel:'Westend Messe Inn ★★★★',detail:'Standard Single, breakfast, 25 available, 2.4 km',net:138,rooms:25,markup:15,on:true},
+{hotel:'Charlotten Suites ★★★★',detail:'Single Studio, room only, 18 available, 1.1 km',net:146,rooms:10,markup:15,on:false},
+{hotel:'Spree Grand Hotel ★★★★★',detail:'Classic Single, breakfast, 30 available, over budget',net:172,rooms:2,markup:12,on:false}]},
+ahl: { need:20, nights:2, valid:'15 Dec', qno:'QT-2026-026', client:'Daniel Tan, Pacific Medical Conferences',
+brief:'Pacific Medical Conferences. 20 rooms near Bayfront Expo Centre, Singapore, 12 to 14 May 2027, 2 nights.',
+intro:'Rooms for the Asia Health Leaders Forum at Bayfront Expo Centre, Singapore. Check-in 12 May, check-out 14 May 2027.',
+opts:[{hotel:'Bayfront Pavilion Hotel ★★★★★',detail:'Premier King, breakfast, 18 available, 0.3 km',net:305,rooms:8,markup:14,on:true},
+{hotel:'Marina Gate Hotel ★★★★',detail:'Deluxe Double, breakfast, 20 available, 1.5 km',net:192,rooms:12,markup:15,on:true}]},
+wdc: { need:50, nights:4, valid:'20 Dec', qno:'QT-2026-024', client:'Lucía Ferrer, Atlas Congress Group',
+brief:'Atlas Congress Group. 50 rooms near Fira Gran Via, Barcelona, 20 to 24 April 2027, 4 nights.',
+intro:'Rooms for the World Dental Congress at Fira Gran Via, Barcelona. Check-in 20 April, check-out 24 April 2027.',
+opts:[{hotel:'Hotel Montjuïc Plaza ★★★★',detail:'Standard Double, breakfast, 30 available, 2.8 km',net:152,rooms:25,markup:15,on:true},
+{hotel:'Gran Via Business Hotel ★★★★',detail:'Superior Single, room only, 35 available, 0.5 km',net:131,rooms:25,markup:14,on:true},
+{hotel:'Mar Bella Resort ★★★★★',detail:'Sea View Suite, half board, 10 available, 7.2 km',net:345,rooms:10,markup:12,on:false}]}};
+const s = this.state, e = EV[s.ev], sel = s.sel[s.ev] || {};
+const eur = v => '€' + Math.round(v).toLocaleString('en-GB');
+const patch = (i, obj) => { const cur = Object.assign({}, s.sel); cur[s.ev] = Object.assign({}, sel, { [i]: Object.assign({}, sel[i] || {}, obj) }); this.setState({ sel: cur, draftMsg:false }); };
+let rooms = 0, total = 0; const lines = [];
+const opts = e.opts.map((o, i) => {
+const c = Object.assign({}, o, sel[i] || {});
+const rate = Math.round(o.net * (1 + (Number(c.markup) || 0) / 100)), r = Number(c.rooms) || 0;
+if (c.on) { rooms += r; total += rate * r * e.nights; lines.push({ hotel:o.hotel, room:o.detail, rooms:r, rate:eur(rate), total:eur(rate*r*e.nights) }); }
+return { hotel:o.hotel, detail:o.detail, netTxt:eur(o.net), on:!!c.on, rooms:c.rooms, markup:c.markup, rate:eur(rate),
+tog: () => patch(i, { on: !c.on }), setRooms: ev => patch(i, { rooms: ev.target.value }), setMarkup: ev => patch(i, { markup: ev.target.value }) };
+});
+return { ev:s.ev, brief:e.brief, intro:e.intro, client:e.client, qno:e.qno, valid:e.valid, need:e.need, nights:e.nights,
+opts, lines, rooms, total: eur(total), draftMsg:s.draftMsg, sentMsg:s.sentMsg,
+pickEvent: ev => this.setState({ ev: ev.target.value, draftMsg:false, sentMsg:false }),
+saveDraft: () => this.setState({ draftMsg:true, sentMsg:false }),
+markSent: () => this.setState({ sentMsg:true, draftMsg:false }) };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Confirm deal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EEF2F6}
+a{color:#0F2236}a:hover{color:#9C6F12}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-variant-numeric:tabular-nums}
+.t th{text-align:left;font-weight:500;color:#4A5A6E;font-size:14px;padding:10px 12px;border-bottom:1px solid #D9E0E8}
+.t td{padding:12px;border-bottom:1px solid #D9E0E8;font-size:15px}
+.t tbody tr:last-child td{border-bottom:0}
+.t tfoot td{border-top:2px solid #0F2236;font-weight:600}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:'Schibsted Grotesk',system-ui,sans-serif;color:#0F2236;background:#EEF2F6">
+<dc-import name="Sidebar" active="deal" role="sales" hint-size="252px,1000px"></dc-import>
+<main style="flex:999 1 560px;min-width:0;max-width:1188px;box-sizing:border-box;padding:32px 40px 60px;display:flex;flex-direction:column;gap:24px">
+<div>
+<a href="SalesTodo.dc.html" style="font-size:15px;font-weight:500;text-decoration:none;color:#9C6F12">Back to Sales dashboard</a>
+<h1 style="margin:10px 0 0;font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-0.5px">Confirm the deal</h1>
+<p style="margin:8px 0 0;color:#4A5A6E;font-size:17px">Atlas Congress Group accepted QT-2026-023. Send it on so the hotels get booked.</p>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<section style="flex:3 1 520px;min-width:0;background:#fff;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:18px">
+<div>
+<h2 style="margin:0 0 4px;font-size:24px;font-weight:600">World Dental Congress</h2>
+<p style="margin:0;color:#4A5A6E;line-height:1.5">Atlas Congress Group, Lucía Ferrer. Fira Gran Via, Barcelona. 20 to 24 April 2027, 4 nights.</p>
+</div>
+<table class="t">
+<thead><tr><th scope="col" style="width:46%">Hotel the client chose</th><th scope="col" style="width:16%;text-align:right">Rooms</th><th scope="col" style="width:16%;text-align:right">Per night</th><th scope="col" style="width:22%;text-align:right">Client total</th></tr></thead>
+<tbody>
+<tr><td><b>Hotel Montjuïc Plaza</b><div style="font-size:13px;color:#4A5A6E">Standard Double, breakfast. GTBeds GTB-Q-912004</div></td><td style="text-align:right">25</td><td style="text-align:right">€175</td><td style="text-align:right">€17,500</td></tr>
+<tr><td><b>Gran Via Business Hotel</b><div style="font-size:13px;color:#4A5A6E">Superior Single, room only. GTBeds GTB-Q-912017</div></td><td style="text-align:right">25</td><td style="text-align:right">€149</td><td style="text-align:right">€14,900</td></tr>
+</tbody>
+<tfoot><tr><td>Total agreed with client</td><td style="text-align:right">50</td><td><br></td><td style="text-align:right;font-size:19px">€32,400</td></tr></tfoot>
+</table>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4A5A6E">Client payment due<input defaultValue="21 Mar 2027" style="font:inherit;font-size:16px;color:#0F2236;border:1px solid #C3CDD8;border-radius:8px;padding:9px 12px;min-height:44px;box-sizing:border-box"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4A5A6E">Client's acceptance<input defaultValue="Email from Lucía Ferrer, 14 Dec" style="font:inherit;font-size:16px;color:#0F2236;border:1px solid #C3CDD8;border-radius:8px;padding:9px 12px;min-height:44px;box-sizing:border-box"></label>
+<label style="grid-column:1 / -1;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4A5A6E">Note for Manager and Operations<textarea rows="3" style="font:inherit;font-size:16px;color:#0F2236;border:1px solid #C3CDD8;border-radius:8px;padding:9px 12px;box-sizing:border-box">Client asked to book quickly, GTBeds rates are valid until 20 Dec. Rooming list will follow in February.</textarea></label>
+</div>
+</section>
+
+<aside style="flex:2 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<div style="background:#0F2236;color:#fff;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:20px;font-weight:600">Send to</h2>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:10px;background:#1C3350">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D9B45A" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+<div><b>Operations</b><br><span style="font-size:14px;color:#DCE4EE">Gets a to-do to book both hotels in GTBeds and record the confirmation numbers.</span></div>
+</div>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:10px;background:#1C3350">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D9B45A" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+<div><b>Manager</b><br><span style="font-size:14px;color:#DCE4EE">Sees the deal in Finance, invoices the client and tracks the GTBeds payment.</span></div>
+</div>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{send}}" style="font:inherit;font-size:17px;background:#D9B45A;color:#0F2236;border:0;border-radius:8px;padding:13px 18px;min-height:48px;font-weight:700;cursor:pointer">Send deal to Manager and Operations</button>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="background:#E2F2EA;color:#0F7B55;border-radius:8px;padding:12px 14px;font-weight:600">Deal sent. Operations and the Manager have it in their to-do lists.</div>
+<a href="SalesTodo.dc.html" style="color:#fff;font-weight:600">Back to Sales dashboard</a>
+</sc-if>
+</div>
+<p style="margin:0;font-size:14px;color:#4A5A6E;line-height:1.5">Once sent, the quote is locked. If the client changes rooms or hotels, Sales makes a new quote.</p>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { sent:false }; }
+renderVals() {
+return { sent: this.state.sent, notSent: !this.state.sent, send: () => this.setState({ sent: true }) };
+}
+}
+</script>
+</body>
+</html>

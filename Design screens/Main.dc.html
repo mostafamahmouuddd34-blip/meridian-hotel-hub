@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Operations dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EEF2F6}
+a{color:#0F2236}a:hover{color:#9C6F12}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-variant-numeric:tabular-nums}
+.t th{text-align:left;font-weight:500;color:#4A5A6E;font-size:14px;padding:10px 12px;border-bottom:1px solid #D9E0E8}
+.t td{padding:11px 12px;border-bottom:1px solid #D9E0E8;font-size:15px}
+.t tbody tr:last-child td{border-bottom:0}
+.chip{display:inline-block;font-size:13px;font-weight:500;padding:2px 10px;border-radius:4px;white-space:nowrap}
+.f label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#4A5A6E}
+.f input,.f select{font:inherit;font-size:16px;color:#0F2236;background:#fff;border:1px solid #C3CDD8;border-radius:8px;padding:8px 10px;min-height:44px;box-sizing:border-box;width:100%}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:'Schibsted Grotesk',system-ui,sans-serif;color:#0F2236;background:#EEF2F6">
+<dc-import name="Sidebar" active="main" role="ops" hint-size="252px,1000px"></dc-import>
+<main style="flex:999 1 560px;min-width:0;max-width:1188px;box-sizing:border-box;padding:32px 40px 60px;display:flex;flex-direction:column;gap:28px">
+<div>
+<h1 style="margin:0;font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-0.5px">Operations dashboard</h1>
+<p style="margin:8px 0 0;color:#4A5A6E;font-size:17px">Monday 14 December. One new event to source and one confirmed deal to book.</p>
+</div>
+
+<section aria-label="Who does what" style="display:flex;flex-wrap:wrap;background:#fff;border-radius:14px;overflow:hidden">
+<div style="flex:1 1 170px;padding:18px 20px"><span style="font-size:13px;color:#4A5A6E;font-weight:600">Manager</span><b style="display:block;font-size:18px;margin:6px 0 4px">Send the event</b><span style="font-size:14px;color:#4A5A6E;line-height:1.45">Client, dates, rooms and budget</span></div>
+<div style="flex:1 1 170px;padding:18px 20px;background:#0F2236;color:#fff;border-left:2px dashed #3A5272"><span style="font-size:13px;color:#D9B45A;font-weight:600">You, Operations</span><b style="display:block;font-size:18px;margin:6px 0 4px">Submit hotel options</b><span style="font-size:14px;color:#DCE4EE;line-height:1.45">From GTBeds B2B, with net prices</span></div>
+<div style="flex:1 1 170px;padding:18px 20px;border-left:2px dashed #C3CDD8"><span style="font-size:13px;color:#4A5A6E;font-weight:600">Sales</span><b style="display:block;font-size:18px;margin:6px 0 4px">Close the deal</b><span style="font-size:14px;color:#4A5A6E;line-height:1.45">Quote the client, then confirm the deal</span></div>
+<div style="flex:1 1 170px;padding:18px 20px;background:#0F2236;color:#fff;border-left:2px dashed #3A5272"><span style="font-size:13px;color:#D9B45A;font-weight:600">You, Operations</span><b style="display:block;font-size:18px;margin:6px 0 4px">Book in GTBeds</b><span style="font-size:14px;color:#DCE4EE;line-height:1.45">Record booking and hotel confirmations</span></div>
+<div style="flex:1 1 170px;padding:18px 20px;border-left:2px dashed #C3CDD8"><span style="font-size:13px;color:#4A5A6E;font-weight:600">Manager</span><b style="display:block;font-size:18px;margin:6px 0 4px">Settle the money</b><span style="font-size:14px;color:#4A5A6E;line-height:1.45">Collect, pay GTBeds, watch profit</span></div>
+</section>
+
+<div style="display:flex;flex-wrap:wrap;gap:28px">
+<section style="flex:3 1 420px;min-width:0">
+<h2 style="margin:0 0 8px;font-size:20px;font-weight:600">Operations to-do</h2>
+<div style="background:#fff;border-radius:14px;padding:4px 20px">
+<a href="Booking.dc.html" style="display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid #D9E0E8;text-decoration:none"><span style="width:9px;height:9px;border-radius:50%;background:#D6453D;flex:none;transform:translateY(-2px)"></span><span style="flex:1"><b style="font-weight:600">Deal confirmed: book World Dental Congress</b><br><span style="font-size:14px;color:#4A5A6E">From Sales today. 2 hotels, 50 rooms in Barcelona</span></span><span style="font-size:14px;font-weight:600;color:#9C6F12">Book in GTBeds</span></a>
+<a href="#options" style="display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid #D9E0E8;text-decoration:none"><span style="width:9px;height:9px;border-radius:50%;background:#D6453D;flex:none;transform:translateY(-2px)"></span><span style="flex:1"><b style="font-weight:600">New event: Digital Health Berlin</b><br><span style="font-size:14px;color:#4A5A6E">From the Manager. Submit hotel options by 18 Dec</span></span><span style="font-size:14px;font-weight:600;color:#9C6F12">Add options</span></a>
+<a href="Booking.dc.html" style="display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid #D9E0E8;text-decoration:none"><span style="width:9px;height:9px;border-radius:50%;background:#D6453D;flex:none;transform:translateY(-2px)"></span><span style="flex:1"><b style="font-weight:600">Book Trade Centre Residence</b><br><span style="font-size:14px;color:#4A5A6E">Future Energy Summit, 18 rooms, confirmed by Sales</span></span><span style="font-size:14px;font-weight:600;color:#9C6F12">Book in GTBeds</span></a>
+<a href="Options.dc.html" style="display:flex;gap:14px;align-items:baseline;padding:14px 0;text-decoration:none"><span style="width:9px;height:9px;border-radius:50%;background:#C99A2E;flex:none;transform:translateY(-2px)"></span><span style="flex:1"><b style="font-weight:600">Recheck Bayfront Pavilion and Marina Gate rates</b><br><span style="font-size:14px;color:#4A5A6E">GTBeds rates expire 15 and 16 Dec</span></span><span style="font-size:14px;font-weight:600;color:#9C6F12">Recheck</span></a>
+</div>
+</section>
+<section style="flex:2 1 280px;min-width:0">
+<h2 style="margin:0 0 8px;font-size:20px;font-weight:600">Latest activity</h2>
+<ol style="list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid #C3CDD8;display:flex;flex-direction:column;gap:16px">
+<li><span style="font-size:13px;color:#4A5A6E">14 Dec, Sales</span><br>Deal confirmed for World Dental Congress, sent to Manager and Operations</li>
+<li><span style="font-size:13px;color:#4A5A6E">11 Dec, Manager</span><br>Sent Digital Health Berlin to Operations, 25 rooms</li>
+<li><span style="font-size:13px;color:#4A5A6E">3 Dec, Operations</span><br>Submitted 2 hotel options for Asia Health Leaders Forum</li>
+</ol>
+</section>
+</div>
+
+<section id="options" style="display:flex;flex-direction:column;gap:16px">
+<div>
+<h2 style="margin:0;font-size:24px;font-weight:600">Hotel options by event</h2>
+<p style="margin:4px 0 0;font-size:15px;color:#9C6F12;font-weight:500">Add what you find in GTBeds B2B, then submit the event to Sales</p>
+</div>
+
+<article style="background:#fff;border-radius:14px;overflow:hidden;border:2px solid #0F2236">
+<header style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 20px;align-items:flex-start;padding:18px 22px;border-bottom:1px solid #D9E0E8">
+<div style="flex:1 1 380px;min-width:0">
+<h3 style="margin:0 0 4px;font-size:21px;font-weight:600">Digital Health Berlin</h3>
+<p style="margin:0;font-size:14px;color:#4A5A6E;line-height:1.5">Nordlicht Expo GmbH. CityCube Berlin, 7 to 10 June 2027. 25 rooms, 4★ singles, up to €150 a night. Due 18 Dec.</p>
+</div>
+<sc-if value="{{draft}}" hint-placeholder-val="{{ true }}"><span class="chip" style="background:#F7EDD8;color:#8A5A00">Draft, not sent to Sales</span></sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><span class="chip" style="background:#E2F2EA;color:#0F7B55">Submitted to Sales</span></sc-if>
+</header>
+<div style="padding:4px 12px;overflow-x:auto">
+<table class="t" style="min-width:720px">
+<thead><tr><th scope="col" style="width:30%">Hotel</th><th scope="col" style="width:26%">Room and board</th><th scope="col" style="width:14%;text-align:right">Net / night</th><th scope="col" style="width:12%;text-align:right">Rooms</th><th scope="col" style="width:18%">GTBeds ref</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="2">
+<tr><td><b>{{r.hotel}}</b><div style="font-size:13px;color:#9C6F12">{{r.stars}}</div></td><td>{{r.room}}</td><td style="text-align:right">{{r.net}}</td><td style="text-align:right">{{r.rooms}}</td><td>{{r.ref}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<sc-if value="{{draft}}" hint-placeholder-val="{{ true }}">
+<form class="f" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:end;padding:16px 22px;background:#F7F9FB;border-top:1px solid #D9E0E8">
+<label style="grid-column:span 2">Hotel<input value="{{h}}" onChange="{{setH}}" placeholder="Hotel name"></label>
+<label>Stars<select value="{{st}}" onChange="{{setSt}}"><option>5</option><option>4</option><option>3</option></select></label>
+<label>Room and board<input value="{{rm}}" onChange="{{setRm}}" placeholder="Single, BB"></label>
+<label>Net / night €<input type="number" value="{{n}}" onChange="{{setN}}"></label>
+<label>Rooms<input type="number" value="{{q}}" onChange="{{setQ}}"></label>
+<label style="grid-column:span 2">GTBeds reference<input value="{{ref}}" onChange="{{setRef}}" placeholder="GTB-Q-"></label>
+<div style="grid-column:span 4;display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap">
+<sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><span role="alert" style="color:#B3261E;font-weight:600;font-size:14px">Type the hotel name first.</span></sc-if>
+<button type="button" onClick="{{add}}" style="font:inherit;background:#fff;border:1px solid #0F2236;color:#0F2236;border-radius:8px;padding:10px 16px;min-height:44px;font-weight:600;cursor:pointer">Add hotel option</button>
+<button type="button" onClick="{{submit}}" style="font:inherit;background:#0F2236;border:0;color:#fff;border-radius:8px;padding:10px 16px;min-height:44px;font-weight:600;cursor:pointer">Submit {{count}} options to Sales</button>
+</div>
+</form>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<p style="margin:0;padding:14px 22px;background:#E2F2EA;color:#0F7B55;font-weight:500">Sent to Sales. It now shows on the Sales dashboard with all {{count}} options.</p>
+</sc-if>
+</article>
+
+<article style="background:#fff;border-radius:14px;padding:18px 22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:center">
+<div style="flex:1 1 380px;min-width:0"><h3 style="margin:0 0 4px;font-size:19px;font-weight:600">Asia Health Leaders Forum</h3><p style="margin:0;font-size:14px;color:#4A5A6E">2 options submitted 3 Dec: Bayfront Pavilion €305, Marina Gate €192. Rates expire 15 Dec.</p></div>
+<span class="chip" style="background:#E2F2EA;color:#0F7B55">Submitted to Sales</span>
+</article>
+<article style="background:#fff;border-radius:14px;padding:18px 22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:center">
+<div style="flex:1 1 380px;min-width:0"><h3 style="margin:0 0 4px;font-size:19px;font-weight:600">World Dental Congress</h3><p style="margin:0;font-size:14px;color:#4A5A6E">Sales closed the deal on Hotel Montjuïc Plaza and Gran Via Business Hotel. Book them in GTBeds.</p></div>
+<a href="Booking.dc.html" style="background:#D6453D;color:#fff;border-radius:8px;padding:10px 16px;min-height:44px;box-sizing:border-box;font-weight:600;text-decoration:none">Deal confirmed, book now</a>
+</article>
+</section>
+<p style="margin:0;font-size:13px;color:#4A5A6E">Sample data. Companies, hotels and GTBeds references are fictional.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1760}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { err:false, sent:false, h:'', st:'4', rm:'', n:'', q:'', ref:'', rows:[
+{hotel:'Westend Messe Inn', stars:'★★★★, 2.4 km', room:'Standard Single, breakfast', net:'€138', rooms:25, ref:'GTB-Q-951230'},
+{hotel:'Charlotten Suites', stars:'★★★★, 1.1 km', room:'Single Studio, room only', net:'€146', rooms:18, ref:'GTB-Q-951244'}] }; }
+renderVals() {
+const s = this.state, set = k => e => this.setState({ [k]: e.target.value });
+return {
+err: s.err, rows: s.rows, count: s.rows.length, draft: !s.sent, sent: s.sent,
+h:s.h, st:s.st, rm:s.rm, n:s.n, q:s.q, ref:s.ref,
+setH: e => this.setState({ h: e.target.value, err:false }), setSt:set('st'), setRm:set('rm'), setN:set('n'), setQ:set('q'), setRef:set('ref'),
+add: () => { if (!s.h.trim()) return this.setState({ err:true }); this.setState({ rows: s.rows.concat([{ hotel:s.h, stars:'★'.repeat(Number(s.st)||4), room:s.rm||'Room type not set', net: s.n ? '€'+s.n : '—', rooms: s.q||'—', ref: s.ref||'—' }]), err:false, h:'', rm:'', n:'', q:'', ref:'' }); },
+submit: () => this.setState({ sent: true })
+};
+}
+}
+</script>
+</body>
+</html>
