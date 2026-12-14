@@ -1,5 +1,6 @@
 #include "ui/LoginDialog.h"
 #include "domain/Entities.h"
+#include "ui/CreateAccountDialog.h"
 #include "ui/Widgets.h"
 #include <QApplication>
 #include <QFormLayout>
@@ -56,7 +57,22 @@ LoginDialog::LoginDialog(QWidget *parent) : QDialog(parent)
     m_serverBox->setVisible(false);
     auto *toggle = Ui::button(QStringLiteral("Server settings"), QStringLiteral("link"));
     connect(toggle, &QPushButton::clicked, this, [this] { m_serverBox->setVisible(!m_serverBox->isVisible()); adjustSize(); });
-    root->addWidget(toggle, 0, Qt::AlignLeft);
+    auto *newAccount = Ui::button(QStringLiteral("Create a new account"), QStringLiteral("link"));
+    newAccount->setToolTip(QStringLiteral("Needs a Manager's approval"));
+    connect(newAccount, &QPushButton::clicked, this, [this] {
+        CreateAccountDialog dlg(settings(), this);
+        if (dlg.exec() == QDialog::Accepted) {
+            m_user->setText(dlg.createdLogin());
+            m_password->clear();
+            m_error->setVisible(false);
+            m_password->setFocus();
+        }
+    });
+    auto *links = new QHBoxLayout;
+    links->addWidget(toggle);
+    links->addStretch(1);
+    links->addWidget(newAccount);
+    root->addLayout(links);
     root->addWidget(m_serverBox);
 
     m_error = Ui::label(QString(), QStringLiteral("errorText"));

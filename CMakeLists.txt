@@ -68,6 +68,8 @@ add_library(meridian_ui STATIC
     src/ui/pages/TeamPage.cpp
     src/ui/pages/AccessPage.h
     src/ui/pages/AccessPage.cpp
+    src/ui/CreateAccountDialog.h
+    src/ui/CreateAccountDialog.cpp
 )
 target_link_libraries(meridian_ui PUBLIC meridian_core Qt6::Widgets Qt6::PrintSupport)
 

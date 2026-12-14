@@ -99,6 +99,8 @@ void Ui::showError(QWidget *parent, const QString &message)
 
 void Ui::showInfo(QWidget *parent, const QString &title, const QString &message)
 {
+    if (errorSink())   // under test: no modal boxes
+        return;
     QMessageBox box(QMessageBox::Information, title, message, QMessageBox::Ok, parent);
     box.exec();
 }

@@ -1,7 +1,12 @@
 // UI smoke test: signs in to "meridian_test" as each role, opens every page the role may see,
 // checks no error was raised, checks forbidden pages are refused, and saves a screenshot of each page.
 #include "data/Database.h"
+#include "data/PgRepositories.h"
+#include "ui/CreateAccountDialog.h"
 #include "ui/MainWindow.h"
+#include <QLabel>
+#include <QLineEdit>
+#include <QPushButton>
 #include "ui/Theme.h"
 #include "ui/Widgets.h"
 #include <QApplication>
@@ -84,6 +89,59 @@ private slots:
     void operations() { openAllPages(QStringLiteral("nour"), Team::Operations); }
     void sales() { openAllPages(QStringLiteral("salma"), Team::Sales); }
     void manager() { openAllPages(QStringLiteral("ahmed"), Team::Manager); }
+
+    void createAccountNeedsManagerApproval()
+    {
+        QSettings creds(QStringLiteral(MERIDIAN_DEV_CREDENTIALS), QSettings::IniFormat);
+        ConnectionSettings server;
+        server.database = QStringLiteral("meridian_test");
+        server.port = creds.value(QStringLiteral("database/port"), 5432).toInt();
+        const QString login = QStringLiteral("t%1").arg(QDateTime::currentMSecsSinceEpoch() % 100000000);
+
+        auto fill = [&](CreateAccountDialog &d, const QString &approver, const QString &approverPw) {
+            auto edits = d.findChildren<QLineEdit *>();
+            // order of creation: full name, sign-in name, email, password, confirm, manager name, manager password
+            QCOMPARE(edits.size(), 7);
+            edits[0]->setText(QStringLiteral("Test Person"));
+            edits[1]->setText(login);
+            edits[3]->setText(QStringLiteral("long-enough-pw"));
+            edits[4]->setText(QStringLiteral("long-enough-pw"));
+            edits[5]->setText(approver);
+            edits[6]->setText(approverPw);
+            for (auto *b : d.findChildren<QPushButton *>())
+                if (b->text() == QLatin1String("Create account"))
+                    b->click();
+        };
+        auto errorShown = [](CreateAccountDialog &d) {
+            for (auto *l : d.findChildren<QLabel *>())
+                if (l->objectName() == QLatin1String("errorText") && !l->isHidden() && !l->text().isEmpty())
+                    return true;
+            return false;
+        };
+
+        {   // a Sales person cannot approve
+            CreateAccountDialog d(server);
+            fill(d, QStringLiteral("salma"), creds.value(QStringLiteral("staff/salma")).toString());
+            QVERIFY(errorShown(d));
+            QVERIFY(d.createdLogin().isEmpty());
+        }
+        {   // wrong Manager password
+            CreateAccountDialog d(server);
+            fill(d, QStringLiteral("ahmed"), QStringLiteral("wrong-password"));
+            QVERIFY(errorShown(d));
+        }
+        {   // Manager approves: the new person can sign in
+            CreateAccountDialog d(server);
+            fill(d, QStringLiteral("ahmed"), creds.value(QStringLiteral("staff/ahmed")).toString());
+            QCOMPARE(d.createdLogin(), login);
+            ConnectionSettings c = server;
+            c.user = login;
+            c.password = QStringLiteral("long-enough-pw");
+            Database::open(c, QStringLiteral("newcomer"));
+            QCOMPARE(PgRepositories(QStringLiteral("newcomer")).currentStaff().team, Team::Operations);
+            Database::close(QStringLiteral("newcomer"));
+        }
+    }
 };
 
 int main(int argc, char **argv)
