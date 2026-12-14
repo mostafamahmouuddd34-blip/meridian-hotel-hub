@@ -17,12 +17,13 @@ public:
 private:
     void loadEvent();
     void confirm();
+    void editQuote();
     AppContext &m_ctx;
     QComboBox *m_event;
     QLabel *m_summary, *m_message;
     RowTableModel *m_lines;
     QLabel *m_total;
-    QPushButton *m_confirmBtn;
+    QPushButton *m_confirmBtn, *m_editBtn;
     QVBoxLayout *m_failed;
     RowTableModel *m_progress;
     Quotation m_quote;

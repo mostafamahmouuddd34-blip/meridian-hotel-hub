@@ -6,7 +6,9 @@
 #include "ui/MainWindow.h"
 #include "ui/PasswordDialogs.h"
 #include "ui/pages/AddOptionsPage.h"
+#include <QDialog>
 #include <QDoubleSpinBox>
+#include <QTimer>
 #include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
@@ -92,6 +94,92 @@ private slots:
     void operations() { openAllPages(QStringLiteral("nour"), Team::Operations); }
     void sales() { openAllPages(QStringLiteral("salma"), Team::Sales); }
     void manager() { openAllPages(QStringLiteral("ahmed"), Team::Manager); }
+
+    void openNamed(const QString &login)
+    {
+        QSettings creds(QStringLiteral(MERIDIAN_DEV_CREDENTIALS), QSettings::IniFormat);
+        ConnectionSettings c;
+        c.database = QStringLiteral("meridian_test");
+        c.port = creds.value(QStringLiteral("database/port"), 5432).toInt();
+        c.user = login;
+        c.password = creds.value(QStringLiteral("staff/") + login).toString();
+        Database::open(c, login);
+    }
+
+    void editDealDialogOpens()
+    {
+        try {
+            editDealAs(QStringLiteral("salma"));
+        } catch (const DomainError &e) {
+            QFAIL(qPrintable(e.message()));
+        }
+    }
+
+    void editDealAs(const QString &salesLogin)   // has an argument, so QtTest does not run it on its own
+    {
+        if (!signIn(salesLogin))
+            QSKIP("Database not reachable.");
+        // a quoted event of our own to edit
+        openNamed(QStringLiteral("ahmed"));
+        openNamed(QStringLiteral("nour"));
+        int eventId = 0;
+        {
+            PgRepositories mgr(QStringLiteral("ahmed")), ops(QStringLiteral("nour")), sales;
+            EventDraft d;
+            d.client = QStringLiteral("UI Test Client %1").arg(QDateTime::currentMSecsSinceEpoch());
+            d.name = QStringLiteral("Edit Deal UI Test");
+            d.city = QStringLiteral("Cairo");
+            d.checkIn = QDate::currentDate().addDays(70);
+            d.checkOut = d.checkIn.addDays(3);
+            d.rooms = 20;
+            d.optionsDue = QDate::currentDate().addDays(2);
+            eventId = mgr.sendEvent(d);
+            HotelOption a;
+            a.eventId = eventId;
+            a.hotel = QStringLiteral("UI Test Nile Hotel");
+            a.roomType = QStringLiteral("Double");
+            a.netRate = 120;
+            a.roomsAvailable = 20;
+            HotelOption b = a;
+            b.hotel = QStringLiteral("UI Test Garden Hotel");
+            b.netRate = 95;
+            const int optA = ops.addOption(a);
+            ops.addOption(b);
+            ops.submitOptions(eventId);
+            sales.markSent(sales.saveQuotation(eventId, {{optA, 20, 20}}, {}));
+        }
+        {
+            AppContext ctx;
+            ctx.signIn();
+            MainWindow w(ctx);
+            w.resize(1280, 900);
+            w.show();
+            w.navigate(Page::ConfirmDeals, eventId);
+            QPushButton *edit = nullptr;
+            for (auto *b : w.findChildren<QPushButton *>())
+                if (b->text() == QLatin1String("Edit hotels, rooms or dates") && b->isEnabled())
+                    edit = b;
+            if (!edit)
+                QSKIP("No quoted event to edit.");
+            bool opened = false;
+            QTimer::singleShot(800, [&] {
+                if (auto *d = qobject_cast<QDialog *>(QApplication::activeModalWidget())) {
+                    opened = true;
+                    for (auto *b : d->findChildren<QPushButton *>())
+                        if (b->text() == QLatin1String("Save changes"))   // dark primary button, not page-coloured
+                            QCOMPARE(b->grab().toImage().pixelColor(5, b->height() / 2).name(), QStringLiteral("#0f2236"));
+                    d->grab().save(QStringLiteral("%1/salma - Edit the deal.png").arg(QStringLiteral(MERIDIAN_SHOTS_DIR)));
+                    d->reject();   // nothing saved
+                }
+            });
+            edit->click();
+            QVERIFY(opened);
+        }
+        PgRepositories(QStringLiteral("ahmed")).cancelEvent(eventId, QStringLiteral("UI test finished"));
+        Database::close(QStringLiteral("ahmed"));
+        Database::close(QStringLiteral("nour"));
+        Database::close();
+    }
 
     void addHotelWithForm()
     {

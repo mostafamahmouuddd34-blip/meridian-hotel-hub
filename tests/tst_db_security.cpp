@@ -259,6 +259,67 @@ private slots:
 
         mgr.cancelEvent(eventId, QStringLiteral("test finished"));
     }
+
+    // The client takes only one of the hotels, for part of the event.
+    void dealWithSomeHotelsAndNights()
+    {
+        PgRepositories mgr(QStringLiteral("ahmed")), ops(QStringLiteral("nour")), sales(QStringLiteral("salma"));
+        EventDraft d;
+        d.client = QStringLiteral("Test Client %1").arg(QDateTime::currentMSecsSinceEpoch());
+        d.name = QStringLiteral("Partial Dates Test Expo");
+        d.city = QStringLiteral("Porto");
+        d.checkIn = QDate::currentDate().addDays(60);
+        d.checkOut = d.checkIn.addDays(4);
+        d.rooms = 20;
+        d.optionsDue = QDate::currentDate().addDays(3);
+        const int eventId = mgr.sendEvent(d);
+        HotelOption a;
+        a.eventId = eventId;
+        a.hotel = QStringLiteral("Test River Hotel");
+        a.netRate = 100;
+        a.roomsAvailable = 20;
+        HotelOption b = a;
+        b.hotel = QStringLiteral("Test Square Hotel");
+        b.netRate = 80;
+        ops.addOption(a);
+        const int optB = ops.addOption(b);
+        ops.submitOptions(eventId);
+
+        // dates outside the event are refused
+        QVERIFY_THROWS_EXCEPTION(DomainError, sales.saveQuotation(eventId, {{optB, 10, 25, d.checkIn.addDays(-1), d.checkOut}}, {}));
+        QVERIFY_THROWS_EXCEPTION(DomainError, sales.saveQuotation(eventId, {{optB, 10, 25, d.checkIn.addDays(2), d.checkIn.addDays(2)}}, {}));
+
+        // only the second hotel, arriving one day late: 2 nights instead of 4
+        const QDate in = d.checkIn.addDays(1), out = d.checkIn.addDays(3);
+        const int q = sales.saveQuotation(eventId, {{optB, 10, 25, in, out}}, QStringLiteral("partial"));
+        const auto lines = sales.quotations(eventId).last().lines;
+        QCOMPARE(lines.size(), 1);
+        QCOMPARE(lines.first().checkIn, in);
+        QCOMPARE(lines.first().checkOut, out);
+        QCOMPARE(lines.first().nights(), 2);
+        sales.confirmDeal(q);
+
+        // invoice 10 rooms x 100 x 2 nights, cost 10 x 80 x 2
+        bool found = false;
+        for (const auto &f : mgr.eventFinance()) {
+            if (f.eventId != eventId)
+                continue;
+            found = true;
+            QCOMPARE(f.revenue, 2000.0);
+            QCOMPARE(f.cost, 1600.0);
+        }
+        QVERIFY(found);
+        int bookings = 0;
+        for (const auto &bk : ops.bookings()) {
+            if (bk.eventId != eventId)
+                continue;
+            ++bookings;
+            QCOMPARE(bk.checkIn, in);
+            QCOMPARE(bk.nights(), 2);
+        }
+        QCOMPARE(bookings, 1);
+        mgr.cancelEvent(eventId, QStringLiteral("test finished"));
+    }
 };
 
 QTEST_GUILESS_MAIN(DbSecurityTests)

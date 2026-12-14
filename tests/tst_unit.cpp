@@ -96,6 +96,14 @@ private slots:
         QCOMPARE(t.sell, 34550.4);   // (30*179.36 + 20*162.84) * 4
         QCOMPARE(t.cost, 29280.0);   // (30*152 + 20*138) * 4
         QVERIFY(qAbs(t.marginPct() - 15.2542) < 0.001);
+
+        // a hotel taken for only 2 of the 4 nights
+        auto partial = lines;
+        partial[1].checkIn = QDate(2027, 1, 14);
+        partial[1].checkOut = QDate(2027, 1, 16);
+        const auto p = Pricing::totals(partial, 4);
+        QCOMPARE(p.sell, 28036.8);   // 30*179.36*4 + 20*162.84*2
+        QCOMPARE(p.cost, 23760.0);   // 30*152*4 + 20*138*2
     }
 
     void costAlertOnlyForLiveEvents()

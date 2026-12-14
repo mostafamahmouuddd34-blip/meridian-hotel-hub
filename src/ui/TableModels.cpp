@@ -241,6 +241,8 @@ void QuoteLinesModel::applyQuotation(const Quotation &q)
                 l.include = true;
                 l.rooms = ql.rooms;
                 l.markup = ql.markupPct;
+                l.checkIn = ql.checkIn;
+                l.checkOut = ql.checkOut;
             }
         }
     }
@@ -261,7 +263,7 @@ QVector<QuoteLineInput> QuoteLinesModel::inputs() const
     QVector<QuoteLineInput> out;
     for (const auto &l : m_lines)
         if (l.include)
-            out << QuoteLineInput{l.option.id, l.rooms, l.markup};
+            out << QuoteLineInput{l.option.id, l.rooms, l.markup, l.checkIn, l.checkOut};
     return out;
 }
 
@@ -281,6 +283,8 @@ QVector<QuotationLine> QuoteLinesModel::lines() const
         q.markupPct = l.markup;
         q.netRate = l.option.netRate;
         q.clientRate = Pricing::clientRate(l.option.netRate, l.markup);
+        q.checkIn = l.checkIn;
+        q.checkOut = l.checkOut;
         out << q;
     }
     return out;
@@ -307,7 +311,7 @@ QVariant QuoteLinesModel::data(const QModelIndex &index, int role) const
         case Rooms: return edit ? QVariant(l.rooms) : QVariant(QStringLiteral("%1 of %2").arg(l.rooms).arg(l.option.roomsAvailable));
         case Markup: return edit ? QVariant(l.markup) : QVariant(Theme::percent(l.markup));
         case ClientRate: return Theme::money(rate, 2);
-        case LineTotal: return l.include ? Theme::money(Pricing::lineSell(rate, l.rooms, m_nights), 0) : QStringLiteral("—");
+        case LineTotal: return l.include ? Theme::money(Pricing::lineSell(rate, l.rooms, l.nights(m_nights)), 0) : QStringLiteral("—");
         }
     }
     if (role == Qt::TextAlignmentRole && index.column() >= Net)

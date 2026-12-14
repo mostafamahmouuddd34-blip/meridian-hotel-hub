@@ -253,6 +253,8 @@ QVector<QuotationLine> QuotationService::previewLines(int eventId, const QVector
         l.markupPct = in.markupPct;
         l.netRate = o.netRate;
         l.clientRate = Pricing::clientRate(o.netRate, in.markupPct);
+        l.checkIn = in.checkIn;
+        l.checkOut = in.checkOut;
         lines << l;
     }
     return lines;
@@ -266,6 +268,8 @@ int QuotationService::saveQuotation(int eventId, const QVector<QuoteLineInput> &
     for (const auto &l : lines) {
         if (l.rooms <= 0) throw DomainError(QStringLiteral("Rooms must be more than zero for every included hotel."));
         if (l.markupPct < 0) throw DomainError(QStringLiteral("Markup cannot be negative."));
+        if (l.checkIn.isValid() != l.checkOut.isValid() || (l.checkIn.isValid() && l.checkOut <= l.checkIn))
+            throw DomainError(QStringLiteral("Check-out must be after check-in for every included hotel."));
     }
     return m_quotes.saveQuotation(eventId, lines, notes);
 }

@@ -113,7 +113,11 @@ CREATE TABLE quotation_lines (
   rooms        int NOT NULL CHECK (rooms > 0),
   markup_pct   numeric(6,2)  NOT NULL CHECK (markup_pct >= 0),
   net_rate     numeric(10,2) NOT NULL,
-  client_rate  numeric(10,2) NOT NULL
+  client_rate  numeric(10,2) NOT NULL,
+  -- the client may take a hotel for only part of the event; filled from the event when not given
+  check_in     date NOT NULL,
+  check_out    date NOT NULL,
+  CHECK (check_out > check_in)
 );
 
 CREATE TABLE bookings (
@@ -125,6 +129,8 @@ CREATE TABLE bookings (
   room_type          text NOT NULL DEFAULT '',
   rooms              int  NOT NULL CHECK (rooms > 0),
   quoted_net         numeric(10,2) NOT NULL,
+  check_in           date NOT NULL,
+  check_out          date NOT NULL,
   status             text NOT NULL DEFAULT 'to_book' CHECK (status IN ('to_book','confirmed','failed','cancelled')),
   gtbeds_booking_ref text NOT NULL DEFAULT '',
   hotel_confirmation text NOT NULL DEFAULT '',
@@ -173,6 +179,25 @@ CREATE TABLE activity_log (
 CREATE INDEX activity_log_staff_at ON activity_log (staff_id, at);
 CREATE INDEX hotel_options_event ON hotel_options (event_id);
 CREATE INDEX bookings_event ON bookings (event_id);
+
+-- Hotel lines and bookings take the event's dates unless other dates are given.
+CREATE FUNCTION fill_line_dates() RETURNS trigger
+LANGUAGE plpgsql SET search_path = app, pg_temp AS $$
+DECLARE ci date; co date;
+BEGIN
+  IF NEW.check_in IS NULL OR NEW.check_out IS NULL THEN
+    IF TG_TABLE_NAME = 'quotation_lines' THEN
+      SELECT e.check_in, e.check_out INTO ci, co FROM quotations q JOIN events e ON e.id = q.event_id WHERE q.id = NEW.quotation_id;
+    ELSE
+      SELECT e.check_in, e.check_out INTO ci, co FROM events e WHERE e.id = NEW.event_id;
+    END IF;
+    NEW.check_in := coalesce(NEW.check_in, ci);
+    NEW.check_out := coalesce(NEW.check_out, co);
+  END IF;
+  RETURN NEW;
+END $$;
+CREATE TRIGGER quotation_lines_dates BEFORE INSERT ON quotation_lines FOR EACH ROW EXECUTE FUNCTION fill_line_dates();
+CREATE TRIGGER bookings_dates BEFORE INSERT ON bookings FOR EACH ROW EXECUTE FUNCTION fill_line_dates();
 
 -- ------------------------------------------------------------------ read access
 GRANT SELECT ON staff, clients, events, activity_log TO ops_team, sales_team, manager_team;
@@ -349,10 +374,12 @@ BEGIN
 END $$;
 
 -- ------------------------------------------------------------------ Sales: quotations
-CREATE FUNCTION save_quotation(p_event int, p_option_ids int[], p_rooms int[], p_markups numeric[], p_notes text)
+CREATE FUNCTION save_quotation(p_event int, p_option_ids int[], p_rooms int[], p_markups numeric[], p_notes text,
+                               p_check_ins date[] DEFAULT NULL, p_check_outs date[] DEFAULT NULL)
 RETURNS int
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = app, pg_temp AS $$
 DECLARE s int := require_team('sales', 'manager'); q int; i int; opt hotel_options%ROWTYPE; ev events%ROWTYPE;
+        ci date; co date;
 BEGIN
   SELECT * INTO ev FROM events WHERE id = p_event;
   IF ev.id IS NULL OR ev.submitted_at IS NULL THEN RAISE EXCEPTION 'Event not found or has no submitted options.'; END IF;
@@ -371,8 +398,14 @@ BEGIN
     IF opt.id IS NULL THEN RAISE EXCEPTION 'Hotel option % is not a submitted option of this event.', p_option_ids[i]; END IF;
     IF p_rooms[i] IS NULL OR p_rooms[i] <= 0 THEN RAISE EXCEPTION 'Rooms must be more than zero for %.', opt.hotel_name; END IF;
     IF p_markups[i] IS NULL OR p_markups[i] < 0 THEN RAISE EXCEPTION 'Markup cannot be negative for %.', opt.hotel_name; END IF;
-    INSERT INTO quotation_lines (quotation_id, option_id, rooms, markup_pct, net_rate, client_rate)
-    VALUES (q, opt.id, p_rooms[i], p_markups[i], opt.net_rate, round(opt.net_rate * (1 + p_markups[i] / 100), 2));
+    ci := coalesce(p_check_ins[i], ev.check_in);
+    co := coalesce(p_check_outs[i], ev.check_out);
+    IF ci < ev.check_in OR co > ev.check_out OR co <= ci THEN
+      RAISE EXCEPTION 'Dates for % must be within the event (% to %), with check-out after check-in.',
+        opt.hotel_name, to_char(ev.check_in, 'DD Mon YYYY'), to_char(ev.check_out, 'DD Mon YYYY');
+    END IF;
+    INSERT INTO quotation_lines (quotation_id, option_id, rooms, markup_pct, net_rate, client_rate, check_in, check_out)
+    VALUES (q, opt.id, p_rooms[i], p_markups[i], opt.net_rate, round(opt.net_rate * (1 + p_markups[i] / 100), 2), ci, co);
   END LOOP;
   PERFORM log_activity('quote_saved', p_event, format('Saved quotation for %s', ev.name), false);
   RETURN q;
@@ -392,7 +425,7 @@ END $$;
 
 CREATE FUNCTION confirm_deal(p_quote int) RETURNS void
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = app, pg_temp AS $$
-DECLARE qt quotations%ROWTYPE; ev events%ROWTYPE; nights int; total numeric; due date; pay_days int;
+DECLARE qt quotations%ROWTYPE; ev events%ROWTYPE; total numeric; due date; pay_days int; first_in date;
 BEGIN
   PERFORM require_team('sales', 'manager');
   SELECT * INTO qt FROM quotations WHERE id = p_quote FOR UPDATE;
@@ -403,16 +436,16 @@ BEGIN
   IF ev.status IN ('deal_confirmed', 'booked', 'cancelled') THEN
     RAISE EXCEPTION 'This event already has a confirmed deal or is cancelled.';
   END IF;
-  nights := ev.check_out - ev.check_in;
   UPDATE quotations SET status = 'accepted', accepted_at = now(), sent_at = coalesce(sent_at, now()) WHERE id = p_quote;
   UPDATE events SET status = 'deal_confirmed', confirmed_at = now() WHERE id = ev.id;
-  INSERT INTO bookings (event_id, quotation_line_id, option_id, hotel_name, room_type, rooms, quoted_net)
-  SELECT ev.id, l.id, o.id, o.hotel_name, o.room_type || ', ' || o.board, l.rooms, l.net_rate
+  INSERT INTO bookings (event_id, quotation_line_id, option_id, hotel_name, room_type, rooms, quoted_net, check_in, check_out)
+  SELECT ev.id, l.id, o.id, o.hotel_name, o.room_type || ', ' || o.board, l.rooms, l.net_rate, l.check_in, l.check_out
     FROM quotation_lines l JOIN hotel_options o ON o.id = l.option_id
    WHERE l.quotation_id = p_quote;
-  SELECT sum(l.client_rate * l.rooms * nights) INTO total FROM quotation_lines l WHERE l.quotation_id = p_quote;
+  SELECT sum(l.client_rate * l.rooms * (l.check_out - l.check_in)), min(l.check_in) INTO total, first_in
+    FROM quotation_lines l WHERE l.quotation_id = p_quote;
   SELECT payment_days_before_arrival INTO pay_days FROM clients WHERE id = ev.client_id;
-  due := greatest(current_date, ev.check_in - pay_days);
+  due := greatest(current_date, coalesce(first_in, ev.check_in) - pay_days);
   INSERT INTO invoices (event_id, quotation_id, amount, due_date) VALUES (ev.id, p_quote, total, due)
   ON CONFLICT (event_id) DO UPDATE SET quotation_id = EXCLUDED.quotation_id, amount = EXCLUDED.amount,
                                        due_date = EXCLUDED.due_date;
@@ -423,7 +456,7 @@ END $$;
 -- Sales replaces a hotel that Operations could not book in GTBeds.
 CREATE FUNCTION replace_failed_booking(p_booking int, p_option int, p_markup numeric) RETURNS void
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = app, pg_temp AS $$
-DECLARE b bookings%ROWTYPE; q int; l int; opt hotel_options%ROWTYPE; nights int;
+DECLARE b bookings%ROWTYPE; q int; l int; opt hotel_options%ROWTYPE;
 BEGIN
   PERFORM require_team('sales', 'manager');
   SELECT * INTO b FROM bookings WHERE id = p_booking FOR UPDATE;
@@ -431,16 +464,15 @@ BEGIN
   SELECT * INTO opt FROM hotel_options WHERE id = p_option AND event_id = b.event_id AND submitted;
   IF opt.id IS NULL THEN RAISE EXCEPTION 'Pick a submitted option of the same event.'; END IF;
   SELECT id INTO q FROM quotations WHERE event_id = b.event_id AND status = 'accepted';
-  INSERT INTO quotation_lines (quotation_id, option_id, rooms, markup_pct, net_rate, client_rate)
-  VALUES (q, opt.id, b.rooms, p_markup, opt.net_rate, round(opt.net_rate * (1 + p_markup / 100), 2))
+  INSERT INTO quotation_lines (quotation_id, option_id, rooms, markup_pct, net_rate, client_rate, check_in, check_out)
+  VALUES (q, opt.id, b.rooms, p_markup, opt.net_rate, round(opt.net_rate * (1 + p_markup / 100), 2), b.check_in, b.check_out)
   RETURNING id INTO l;
   UPDATE bookings SET status = 'cancelled', quotation_line_id = NULL, note = note || ' Replaced by ' || opt.hotel_name
    WHERE id = b.id;
   DELETE FROM quotation_lines WHERE id = b.quotation_line_id;
-  INSERT INTO bookings (event_id, quotation_line_id, option_id, hotel_name, room_type, rooms, quoted_net)
-  VALUES (b.event_id, l, opt.id, opt.hotel_name, opt.room_type || ', ' || opt.board, b.rooms, opt.net_rate);
-  nights := event_nights(b.event_id);
-  UPDATE invoices SET amount = (SELECT sum(client_rate * rooms * nights) FROM quotation_lines WHERE quotation_id = q)
+  INSERT INTO bookings (event_id, quotation_line_id, option_id, hotel_name, room_type, rooms, quoted_net, check_in, check_out)
+  VALUES (b.event_id, l, opt.id, opt.hotel_name, opt.room_type || ', ' || opt.board, b.rooms, opt.net_rate, b.check_in, b.check_out);
+  UPDATE invoices SET amount = (SELECT sum(client_rate * rooms * (check_out - check_in)) FROM quotation_lines WHERE quotation_id = q)
    WHERE event_id = b.event_id;
   UPDATE events SET status = 'deal_confirmed' WHERE id = b.event_id AND status = 'booked';
   PERFORM log_activity('alternative_offered', b.event_id,
@@ -609,6 +641,6 @@ GRANT EXECUTE ON FUNCTION add_option(int,text,int,numeric,text,text,numeric,int,
                           delete_option(int), attach_file(int,text,bytea), submit_options(int),
                           record_booking(int,text,text,numeric,int,date,date,text), mark_unavailable(int,text)
       TO ops_team, manager_team;
-GRANT EXECUTE ON FUNCTION save_quotation(int,int[],int[],numeric[],text), mark_quote_sent(int),
+GRANT EXECUTE ON FUNCTION save_quotation(int,int[],int[],numeric[],text,date[],date[]), mark_quote_sent(int),
                           confirm_deal(int), replace_failed_booking(int,int,numeric)
       TO sales_team, manager_team;

@@ -13,9 +13,10 @@ Pricing::Totals Pricing::totals(const QVector<QuotationLine> &lines, int nights)
 {
     Totals t;
     for (const auto &l : lines) {
+        const int n = l.nights() > 0 ? l.nights() : nights;   // a hotel may be taken for only part of the event
         t.rooms += l.rooms;
-        t.sell += lineSell(l.clientRate, l.rooms, nights);
-        t.cost += lineCost(l.netRate, l.rooms, nights);
+        t.sell += lineSell(l.clientRate, l.rooms, n);
+        t.cost += lineCost(l.netRate, l.rooms, n);
     }
     t.sell = round2(t.sell);
     t.cost = round2(t.cost);

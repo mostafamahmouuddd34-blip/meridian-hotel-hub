@@ -197,21 +197,8 @@ void QuotationPage::updateTotals()
     m_tProfit->setText(Theme::money(t.profit()));
     m_tProfit->setStyleSheet(t.profit() < 0 ? QStringLiteral("color:#B3261E;") : QStringLiteral("color:#0F7B55;"));
     m_tMargin->setText(Theme::percent(t.marginPct()));
-    if (m_current.id) {
-        if (t.rooms == m_current.rooms)
-            Ui::setMessage(m_roomsCheck, QStringLiteral("Rooms match the %1 the client needs.").arg(m_current.rooms), true);
-        else
-            Ui::setMessage(m_roomsCheck, QStringLiteral("The client needs %1 rooms; this quotation has %2.").arg(m_current.rooms).arg(t.rooms), false);
-        double overBudget = 0;
-        for (const auto &l : lines)
-            if (l.clientRate > m_current.budgetPerNight && m_current.budgetPerNight > 0)
-                overBudget = qMax(overBudget, l.clientRate);
-        if (overBudget > 0)
-            m_roomsCheck->setText(m_roomsCheck->text() + QStringLiteral("  Some client rates are above the budget of %1 a night.")
-                                                             .arg(Theme::money(m_current.budgetPerNight)));
-    } else {
-        m_roomsCheck->setVisible(false);
-    }
+    // Sales picks exactly what the client asked for, so there is no rooms-count warning here.
+    m_roomsCheck->setVisible(false);
     m_sentBtn->setEnabled(m_current.id && !lines.isEmpty());
     m_proposal->setHtml(proposalHtml());
 }
@@ -228,9 +215,13 @@ QString QuotationPage::proposalHtml() const
                                "<td style='padding:8px;border-bottom:1px solid #D9E0E8' align='right'>%4</td>"
                                "<td style='padding:8px;border-bottom:1px solid #D9E0E8' align='right'>%5</td>"
                                "<td style='padding:8px;border-bottom:1px solid #D9E0E8' align='right'>%6</td></tr>")
-                    .arg(l.hotel.toHtmlEscaped() + QStringLiteral(" ") + Theme::stars(l.stars), l.roomType.toHtmlEscaped(), l.board)
+                    .arg(l.hotel.toHtmlEscaped() + QStringLiteral(" ") + Theme::stars(l.stars), l.roomType.toHtmlEscaped(),
+                         l.nights() > 0 && l.nights() != m_model->nights()
+                             ? QStringLiteral("%1, %2 to %3 (%4 nights)").arg(l.board, Theme::shortDate(l.checkIn), Theme::date(l.checkOut)).arg(l.nights())
+                             : l.board)
                     .arg(l.rooms)
-                    .arg(Theme::money(l.clientRate, 2), Theme::money(Pricing::lineSell(l.clientRate, l.rooms, m_model->nights())));
+                    .arg(Theme::money(l.clientRate, 2),
+                         Theme::money(Pricing::lineSell(l.clientRate, l.rooms, l.nights() > 0 ? l.nights() : m_model->nights())));
     }
     const QString notes = m_notes->toPlainText().trimmed().toHtmlEscaped().replace(QLatin1Char('\n'), QStringLiteral("<br>"));
     return QStringLiteral(

@@ -243,15 +243,19 @@ int PgRepositories::saveQuotation(int eventId, const QVector<QuoteLineInput> &li
 {
     QVector<int> ids, rooms;
     QVector<double> markups;
+    QVector<QDate> ins, outs;
     for (const auto &l : lines) {
         ids << l.optionId;
         rooms << l.rooms;
         markups << l.markupPct;
+        ins << l.checkIn;
+        outs << l.checkOut;
     }
     auto q = run(QStringLiteral("SELECT app.save_quotation(:e, CAST(:ids AS int[]), CAST(:rooms AS int[]), "
-                                "CAST(:m AS numeric[]), :notes)"),
+                                "CAST(:m AS numeric[]), :notes, CAST(:ins AS date[]), CAST(:outs AS date[]))"),
                  {{":e", eventId}, {":ids", Database::intArray(ids)}, {":rooms", Database::intArray(rooms)},
-                  {":m", Database::numericArray(markups)}, {":notes", notes}});
+                  {":m", Database::numericArray(markups)}, {":notes", notes},
+                  {":ins", Database::dateArray(ins)}, {":outs", Database::dateArray(outs)}});
     q.next();
     return q.value(0).toInt();
 }
@@ -274,7 +278,7 @@ QVector<Quotation> PgRepositories::quotations(int eventId)
         out << qt;
     }
     auto l = run(QStringLiteral("SELECT l.id, l.quotation_id, l.option_id, o.hotel_name, o.room_type, o.board, o.stars, "
-                                "l.rooms, l.markup_pct, l.net_rate, l.client_rate "
+                                "l.rooms, l.markup_pct, l.net_rate, l.client_rate, l.check_in, l.check_out "
                                 "FROM app.quotation_lines l JOIN app.quotations q ON q.id = l.quotation_id "
                                 "JOIN app.hotel_options o ON o.id = l.option_id "
                                 "WHERE (:e1 = 0 OR q.event_id = :e2) ORDER BY l.id"),
@@ -292,6 +296,8 @@ QVector<Quotation> PgRepositories::quotations(int eventId)
         line.markupPct = l.value(8).toDouble();
         line.netRate = l.value(9).toDouble();
         line.clientRate = l.value(10).toDouble();
+        line.checkIn = l.value(11).toDate();
+        line.checkOut = l.value(12).toDate();
         for (auto &qt : out)
             if (qt.id == qid)
                 qt.lines << line;
@@ -318,7 +324,7 @@ void PgRepositories::replaceFailedBooking(int bookingId, int optionId, double ma
 QVector<Booking> PgRepositories::bookings()
 {
     auto q = run(QStringLiteral(
-        "SELECT b.id, b.event_id, e.name, c.name, e.check_in, e.check_out, b.hotel_name, b.room_type, b.rooms, "
+        "SELECT b.id, b.event_id, e.name, c.name, b.check_in, b.check_out, b.hotel_name, b.room_type, b.rooms, "
         "b.quoted_net, b.status, b.gtbeds_booking_ref, b.hotel_confirmation, coalesce(b.booked_net, -1), "
         "b.free_cancel_until, b.gtbeds_pay_by, b.guest_names, b.note, (e.status = 'cancelled') "
         "FROM app.bookings b JOIN app.events e ON e.id = b.event_id JOIN app.clients c ON c.id = e.client_id "
@@ -382,7 +388,7 @@ QVector<EventFinance> PgRepositories::eventFinance()
 {
     auto q = run(QStringLiteral(
         "SELECT e.id, e.name, c.name, e.status, e.check_in, i.amount, "
-        " coalesce((SELECT sum(coalesce(b.booked_net, b.quoted_net) * b.rooms * (e.check_out - e.check_in)) "
+        " coalesce((SELECT sum(coalesce(b.booked_net, b.quoted_net) * b.rooms * (b.check_out - b.check_in)) "
         "           FROM app.bookings b WHERE b.event_id = e.id AND b.status IN ('to_book', 'confirmed')), 0), "
         " coalesce((SELECT sum(p.amount) FROM app.payments p WHERE p.event_id = e.id AND p.direction = 'from_client'), 0), "
         " coalesce((SELECT sum(p.amount) FROM app.payments p WHERE p.event_id = e.id AND p.direction = 'to_gtbeds'), 0), "

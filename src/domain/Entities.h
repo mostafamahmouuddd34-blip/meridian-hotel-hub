@@ -115,6 +115,8 @@ struct QuoteLineInput {
     int optionId = 0;
     int rooms = 0;
     double markupPct = 0;
+    QDate checkIn;    // empty = the event's dates
+    QDate checkOut;
 };
 
 struct QuotationLine {
@@ -128,6 +130,9 @@ struct QuotationLine {
     double markupPct = 0;
     double netRate = 0;
     double clientRate = 0;
+    QDate checkIn;    // this hotel's own dates (may be part of the event)
+    QDate checkOut;
+    int nights() const { return checkIn.isValid() && checkOut.isValid() ? checkIn.daysTo(checkOut) : 0; }
 };
 
 struct Quotation {

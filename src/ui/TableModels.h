@@ -85,6 +85,8 @@ private:
         bool include = false;
         int rooms = 0;
         double markup = 15;
+        QDate checkIn, checkOut;   // kept from a saved quotation; empty = the event's dates
+        int nights(int eventNights) const { return checkIn.isValid() && checkOut > checkIn ? checkIn.daysTo(checkOut) : eventNights; }
     };
     QVector<Line> m_lines;
     int m_nights = 1;

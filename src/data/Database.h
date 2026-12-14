@@ -1,5 +1,6 @@
 #pragma once
 #include <QDate>
+#include <QDate>
 #include <QSqlDatabase>
 #include <QVector>
 #include <QSqlQuery>
@@ -35,4 +36,5 @@ QVariant dateOrNull(const QDate &d);
 QVariant intOrNull(int id);   // 0 -> NULL
 QString intArray(const QVector<int> &v);      // "{1,2,3}" for ::int[] casts
 QString numericArray(const QVector<double> &v);
+QString dateArray(const QVector<QDate> &v);    // "{2027-01-13,NULL}"; an invalid date becomes NULL
 }

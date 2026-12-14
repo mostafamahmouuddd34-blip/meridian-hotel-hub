@@ -101,6 +101,14 @@ QString Database::intArray(const QVector<int> &v)
     return QLatin1Char('{') + parts.join(QLatin1Char(',')) + QLatin1Char('}');
 }
 
+QString Database::dateArray(const QVector<QDate> &v)
+{
+    QStringList parts;
+    for (const QDate &d : v)
+        parts << (d.isValid() ? d.toString(Qt::ISODate) : QStringLiteral("NULL"));
+    return QLatin1Char('{') + parts.join(QLatin1Char(',')) + QLatin1Char('}');
+}
+
 QString Database::numericArray(const QVector<double> &v)
 {
     QStringList parts;
