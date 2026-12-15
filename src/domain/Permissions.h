@@ -2,7 +2,7 @@
 #include "domain/Entities.h"
 #include <QVector>
 
-// Every page / capability in the app. The matrix in Permissions.cpp mirrors CLAUDE.md.
+// Every page / capability in the app. The matrix in Permissions.cpp mirrors the roles table in the project brief.
 enum class Page {
     SendEvent,        // Manager only
     OpsDashboard,

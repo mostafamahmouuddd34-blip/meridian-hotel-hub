@@ -83,7 +83,7 @@ Each employee has their own PostgreSQL login in one group role: `ops_team`, `sal
 - All changes go through `app.*` SECURITY DEFINER functions. Each one checks the caller's team and writes to `activity_log`.
 
 ## Other folders
-- `Design screens/`: the approved design (Claude Design files). Live canvas: https://claude.ai/artifact/2muPTLJTyMR4tvUFj91W97
+- `Design screens/`: the approved design screens.
 - `Working app/`: an older browser prototype, kept for reference only.
 
 Sample data only. Companies, hotels, people and GTBeds references are fictional.

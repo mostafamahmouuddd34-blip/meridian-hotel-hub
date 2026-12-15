@@ -120,7 +120,7 @@ private slots:
         QVERIFY(!b.needsCostAlert());
     }
 
-    // ---------------- permissions matrix (CLAUDE.md)
+    // ---------------- permissions matrix (roles table in the project brief)
     void onlyManagerSendsEvents()
     {
         QVERIFY(Permissions::canOpen(Team::Manager, Page::SendEvent));

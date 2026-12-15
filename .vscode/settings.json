@@ -1,0 +1,11 @@
+{
+  "files.exclude": {
+    "**/.claude": true,
+    "CLAUDE.md": true,
+    "aqtinstall.log": true
+  },
+  "search.exclude": {
+    "**/.claude": true,
+    "CLAUDE.md": true
+  }
+}
