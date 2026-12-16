@@ -61,7 +61,7 @@ QString runWithManagerApproval(const ConnectionSettings &server, const QString &
 ForgotPasswordDialog::ForgotPasswordDialog(const ConnectionSettings &server, const QString &login, QWidget *parent)
     : QDialog(parent), m_server(server)
 {
-    setWindowTitle(QStringLiteral("Forgot password - Meridian Hotel Operations Hub"));
+    setWindowTitle(QStringLiteral("Forgot password - Sobih Operation"));
     setMinimumWidth(520);
     auto *root = new QVBoxLayout(this);
     root->setContentsMargins(36, 28, 36, 24);
@@ -138,7 +138,7 @@ void ForgotPasswordDialog::save()
 // ------------------------------------------------------------------ Change my password
 ChangePasswordDialog::ChangePasswordDialog(AppContext &ctx, QWidget *parent) : QDialog(parent), m_ctx(ctx)
 {
-    setWindowTitle(QStringLiteral("Change password - Meridian Hotel Operations Hub"));
+    setWindowTitle(QStringLiteral("Change password - Sobih Operation"));
     setMinimumWidth(440);
     auto *root = new QVBoxLayout(this);
     root->setContentsMargins(36, 28, 36, 24);

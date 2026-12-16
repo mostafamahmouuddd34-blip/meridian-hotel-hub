@@ -11,7 +11,7 @@
 CreateAccountDialog::CreateAccountDialog(const ConnectionSettings &server, QWidget *parent)
     : QDialog(parent), m_server(server)
 {
-    setWindowTitle(QStringLiteral("Create a new account - Meridian Hotel Operations Hub"));
+    setWindowTitle(QStringLiteral("Create a new account - Sobih Operation"));
     setMinimumWidth(520);
 
     auto *root = new QVBoxLayout(this);

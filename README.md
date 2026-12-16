@@ -1,4 +1,4 @@
-# Meridian Event Stays — Hotel Operations Hub
+# Sobih Operation — hotel operations system for event accommodation
 
 A Windows desktop app (C++17, Qt 6 Widgets, PostgreSQL) for an event-accommodation company that sources and books hotels through **GTBeds B2B**. Staff record what they find and book in GTBeds, quote clients, and track the money here.
 
@@ -38,7 +38,7 @@ powershell -ExecutionPolicy Bypass -File scripts\setup-db.ps1
 This creates the sample staff. Their passwords are written to `database\dev-credentials.local.ini`. Open that file in Notepad to see them. It is never uploaded to GitHub.
 
 **3. Open the app**
-Double-click `D:\Builds\MeridianHub\package\Meridian Hotel Operations Hub\Meridian Hotel Operations Hub.exe`
+Double-click the **Sobih Operation** icon on the desktop (it opens the newest version in `D:\Apps\SobihOperation`)
 Sign in with a name from the table below and its password from the ini file.
 
 | Sign-in name | Person | Role |
@@ -88,11 +88,11 @@ Each employee has their own PostgreSQL login in one group role: `ops_team`, `sal
 
 Sample data only. Companies, hotels, people and GTBeds references are fictional.
 
-## Using Meridian on other office computers
+## Using Sobih Operation on other office computers
 The database runs on the main computer (this one); the other computers connect to it over the office network.
-1. On the main computer run `scripts\package.ps1`. It also makes `D:\Builds\MeridianHub\package\Meridian-for-office-computers.zip`, whose `server.ini` holds this computer's network address.
-2. Copy that zip to the other computer, right-click it, choose **Extract All**, and pick a folder such as `C:\Meridian`.
-3. In the extracted folder double-click **Add desktop icon.cmd**, then open Meridian from the desktop icon and sign in.
+1. On the main computer run `scripts\package.ps1`. It also makes `D:\Builds\MeridianHub\package\Sobih-Operation-for-office-computers.zip` (and a copy on the desktop), whose `server.ini` holds this computer's network address.
+2. Copy that zip to the other computer, right-click it, choose **Extract All**, and pick a folder such as `C:\SobihOperation`.
+3. In the extracted folder double-click **Add desktop icon.cmd**, then open Sobih Operation from the desktop icon and sign in.
 The main computer must be switched on, with the database running, while others work. If its network address changes, edit `host=` in `server.ini` (or press Ctrl+Shift+S on the sign-in screen).
 Network access is limited to the 192.168.1.x office network (PostgreSQL `pg_hba.conf` and the Windows Firewall rule "Meridian database (office network)"); the `postgres` admin account cannot sign in from the network.
 The database runs as the Windows service **MeridianPostgreSQL** (starts automatically with Windows, restarts itself if it stops).

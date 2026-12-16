@@ -15,7 +15,7 @@
 
 LoginDialog::LoginDialog(QWidget *parent) : QDialog(parent)
 {
-    setWindowTitle(QStringLiteral("Sign in - Meridian Hotel Operations Hub"));
+    setWindowTitle(QStringLiteral("Sign in - Sobih Operation"));
     setMinimumWidth(460);
     QSettings s;
 
@@ -29,7 +29,7 @@ LoginDialog::LoginDialog(QWidget *parent) : QDialog(parent)
     brand->addWidget(logo);
     auto *names = new QVBoxLayout;
     names->setSpacing(0);
-    auto *title = Ui::label(QStringLiteral("Meridian"), QStringLiteral("sectionTitle"));
+    auto *title = Ui::label(QStringLiteral("Sobih Operation"), QStringLiteral("sectionTitle"));
     names->addWidget(title);
     names->addWidget(Ui::label(QStringLiteral("Event stays desk"), QStringLiteral("muted")));
     brand->addLayout(names, 1);

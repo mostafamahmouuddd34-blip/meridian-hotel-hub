@@ -85,7 +85,7 @@ add_library(app_icon OBJECT resources/app.rc)
 target_sources(MeridianHub PRIVATE $<TARGET_OBJECTS:app_icon>)
 target_link_libraries(MeridianHub PRIVATE meridian_ui)
 target_compile_definitions(MeridianHub PRIVATE APP_VERSION="${PROJECT_VERSION}")
-set_target_properties(MeridianHub PROPERTIES OUTPUT_NAME "Meridian Hotel Operations Hub")
+set_target_properties(MeridianHub PROPERTIES OUTPUT_NAME "Sobih Operation")
 
 # ---- tests ----
 enable_testing()

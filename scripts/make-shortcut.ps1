@@ -1,13 +1,13 @@
-# Puts a "Meridian Hotel Operations Hub" shortcut on the Windows desktop.
+# Puts a "Sobih Operation" shortcut on the Windows desktop.
 $launcher = Join-Path $PSScriptRoot 'open-app.ps1'
-$lnk = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Meridian Hotel Operations Hub.lnk'
+$lnk = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Sobih Operation.lnk'
 $shell = New-Object -ComObject WScript.Shell
 $s = $shell.CreateShortcut($lnk)
 $s.TargetPath = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
 $s.Arguments = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$launcher`""
 $s.WorkingDirectory = Split-Path $PSScriptRoot
-$s.IconLocation = 'D:\Apps\MeridianHub\app.ico,0'   # copied there by package.ps1
+$s.IconLocation = 'D:\Apps\SobihOperation\app.ico,0'   # copied there by package.ps1
 $s.WindowStyle = 7   # start minimised, so no console flashes up
-$s.Description = 'Meridian Hotel Operations Hub'
+$s.Description = 'Sobih Operation'
 $s.Save()
 Write-Host "Shortcut created: $lnk"

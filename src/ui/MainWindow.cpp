@@ -30,7 +30,7 @@ void AppContext::signIn()
 
 MainWindow::MainWindow(AppContext &ctx, QWidget *parent) : QMainWindow(parent), m_ctx(ctx)
 {
-    setWindowTitle(QStringLiteral("Meridian Hotel Operations Hub"));
+    setWindowTitle(QStringLiteral("Sobih Operation"));
     resize(1440, 900);
     setMinimumSize(1100, 700);
 
@@ -66,7 +66,7 @@ QWidget *MainWindow::buildSidebar()
     brand->addWidget(logo);
     auto *names = new QVBoxLayout;
     names->setSpacing(0);
-    names->addWidget(Ui::label(QStringLiteral("Meridian"), QStringLiteral("brandName")));
+    names->addWidget(Ui::label(QStringLiteral("Sobih Operation"), QStringLiteral("brandName")));
     names->addWidget(Ui::label(QStringLiteral("Event stays desk"), QStringLiteral("brandSub")));
     brand->addLayout(names, 1);
     l->addLayout(brand);

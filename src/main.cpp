@@ -1,4 +1,4 @@
-// Meridian Hotel Operations Hub - Windows desktop app (Qt 6 Widgets + PostgreSQL).
+// Sobih Operation - Windows desktop app (Qt 6 Widgets + PostgreSQL).
 #include "data/Database.h"
 #include "ui/LoginDialog.h"
 #include "ui/MainWindow.h"
@@ -39,7 +39,7 @@ int main(int argc, char *argv[])
     QApplication app(argc, argv);
 
     // Only one copy at a time: a second start just shows the copy that is already open.
-    QLockFile lock(QDir::temp().filePath(QStringLiteral("meridian-hotel-operations-hub.lock")));
+    QLockFile lock(QDir::temp().filePath(QStringLiteral("sobih-operation.lock")));
     lock.setStaleLockTime(0);
     if (!lock.tryLock(100)) {
         qint64 pid = 0;
@@ -52,8 +52,8 @@ int main(int argc, char *argv[])
         return 0;
     }
 
-    QApplication::setApplicationName(QStringLiteral("Meridian Hotel Operations Hub"));
-    QApplication::setOrganizationName(QStringLiteral("Meridian"));
+    QApplication::setApplicationName(QStringLiteral("Sobih Operation"));
+    QApplication::setOrganizationName(QStringLiteral("Sobih"));
     QApplication::setApplicationVersion(QStringLiteral(APP_VERSION));
     QApplication::setWindowIcon(QIcon(QStringLiteral(":/app.ico")));
     Theme::apply(app);

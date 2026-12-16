@@ -38,7 +38,7 @@ void Database::open(const ConnectionSettings &s, const QString &name)
     db.setDatabaseName(s.database);
     db.setUserName(s.user);
     db.setPassword(s.password);
-    db.setConnectOptions(QStringLiteral("connect_timeout=5;application_name=MeridianHub"));
+    db.setConnectOptions(QStringLiteral("connect_timeout=5;application_name=SobihOperation"));
     if (!db.open()) {
         const QString raw = db.lastError().text();
         QString msg;
@@ -50,7 +50,7 @@ void Database::open(const ConnectionSettings &s, const QString &name)
                  || raw.contains(QLatin1String("timeout")))
             msg = (s.host == QLatin1String("localhost") || s.host == QLatin1String("127.0.0.1"))
                       ? QStringLiteral("Cannot reach the database server at %1:%2. Is it running?").arg(s.host).arg(s.port)
-                      : QStringLiteral("Cannot reach the main Meridian computer (%1). Make sure it is switched on and "
+                      : QStringLiteral("Cannot reach the main Sobih Operation computer (%1). Make sure it is switched on and "
                                        "connected to the office network.").arg(s.host);
         else
             msg = raw;
