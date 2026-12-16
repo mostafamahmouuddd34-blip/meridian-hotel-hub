@@ -31,6 +31,14 @@ foreach ($dll in 'libpq.dll', 'libssl-3-x64.dll', 'libcrypto-3-x64.dll', 'libint
                  'libwinpthread-1.dll', 'zlib1.dll', 'liblz4.dll', 'libzstd.dll') {
     if (Test-Path "$pg\$dll") { Copy-Item "$pg\$dll" $out -Force }
 }
+# libpq, OpenSSL, zlib and lz4 are built with Visual C++ and need its runtime. A new PC may not have the
+# Visual C++ Redistributable installed, so the runtime DLLs travel with the app (app-local copy).
+$sys = if ([Environment]::Is64BitProcess) { "$env:windir\System32" } else { "$env:windir\Sysnative" }
+foreach ($dll in 'vcruntime140.dll', 'vcruntime140_1.dll') {
+    if (Test-Path "$sys\$dll") { Copy-Item "$sys\$dll" $out -Force } elseif ($dll -eq 'vcruntime140.dll') { throw "$dll not found on this computer" }
+}
+# Only the PostgreSQL driver is used; the other database drivers need software a PC will not have.
+foreach ($drv in 'qsqlibase.dll', 'qsqlmimer.dll', 'qsqloci.dll', 'qsqlodbc.dll') { Remove-Item "$out\sqldrivers\$drv" -ErrorAction SilentlyContinue }
 Copy-Item "$root\resources\fonts\OFL.txt" "$out\Font licence (OFL).txt"
 if (-not (Test-Path "$out\sqldrivers\qsqlpsql.dll")) { throw 'PostgreSQL driver missing from the package' }
 
