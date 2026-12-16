@@ -31,7 +31,7 @@ private:
     {
         QSettings creds(QStringLiteral(MERIDIAN_DEV_CREDENTIALS), QSettings::IniFormat);
         ConnectionSettings c;
-        c.database = QStringLiteral("meridian_test");
+        c.database = qEnvironmentVariable("MERIDIAN_TEST_DB", QStringLiteral("meridian_test"));   // the report pictures use a copy of the real data
         c.port = creds.value(QStringLiteral("database/port"), 5432).toInt();
         c.user = login;
         c.password = creds.value(QStringLiteral("staff/") + login).toString();
@@ -101,7 +101,7 @@ private slots:
     {
         QSettings creds(QStringLiteral(MERIDIAN_DEV_CREDENTIALS), QSettings::IniFormat);
         ConnectionSettings c;
-        c.database = QStringLiteral("meridian_test");
+        c.database = qEnvironmentVariable("MERIDIAN_TEST_DB", QStringLiteral("meridian_test"));
         c.port = creds.value(QStringLiteral("database/port"), 5432).toInt();
         c.user = login;
         c.password = creds.value(QStringLiteral("staff/") + login).toString();
@@ -129,6 +129,43 @@ private slots:
         QVERIFY(d.settings().host != QStringLiteral("192.168.1.6"));
     }
 
+    // Pictures of the windows shown before sign-in, and of the No access screen (for the project report).
+    void signInWindowsAndNoAccess()
+    {
+        QDir().mkpath(QStringLiteral(MERIDIAN_SHOTS_DIR));
+        auto shoot = [](QWidget &w, const QString &name) {
+            w.show();
+            QVERIFY(QTest::qWaitForWindowExposed(&w));
+            QTest::qWait(30);
+            QVERIFY(w.grab().save(QStringLiteral("%1/%2.png").arg(QStringLiteral(MERIDIAN_SHOTS_DIR), name)));
+        };
+        {
+            LoginDialog d;
+            shoot(d, QStringLiteral("Sign in"));
+        }
+        ConnectionSettings server;
+        {
+            CreateAccountDialog d(server);
+            shoot(d, QStringLiteral("Create a new account"));
+        }
+        {
+            ForgotPasswordDialog d(server, QStringLiteral("nour"));
+            shoot(d, QStringLiteral("Forgot password"));
+        }
+        {
+            AppContext ctx;
+            Staff s;
+            s.fullName = QStringLiteral("Omar Khaled");
+            s.login = QStringLiteral("omar");
+            s.team = Team::None;
+            s.active = true;
+            ctx.session = Session(s);
+            MainWindow w(ctx);
+            w.resize(1440, 900);
+            shoot(w, QStringLiteral("No access"));
+        }
+    }
+
     void editDealDialogOpens()
     {
         try {
@@ -148,9 +185,12 @@ private slots:
         int eventId = 0;
         {
             PgRepositories mgr(QStringLiteral("mustafa")), ops(QStringLiteral("nour")), sales;
+            // tidy sample names when taking the report pictures on a copy of the real data
+            const bool forReport = qEnvironmentVariableIsSet("MERIDIAN_TEST_DB");
             EventDraft d;
-            d.client = QStringLiteral("UI Test Client %1").arg(QDateTime::currentMSecsSinceEpoch());
-            d.name = QStringLiteral("Edit Deal UI Test");
+            d.client = forReport ? QStringLiteral("Delta Conferences")
+                                 : QStringLiteral("UI Test Client %1").arg(QDateTime::currentMSecsSinceEpoch());
+            d.name = forReport ? QStringLiteral("Luxor Pharma Summit") : QStringLiteral("Edit Deal UI Test");
             d.city = QStringLiteral("Cairo");
             d.checkIn = QDate::currentDate().addDays(70);
             d.checkOut = d.checkIn.addDays(3);
@@ -159,12 +199,12 @@ private slots:
             eventId = mgr.sendEvent(d);
             HotelOption a;
             a.eventId = eventId;
-            a.hotel = QStringLiteral("UI Test Nile Hotel");
+            a.hotel = forReport ? QStringLiteral("Nile View Hotel") : QStringLiteral("UI Test Nile Hotel");
             a.roomType = QStringLiteral("Double");
             a.netRate = 120;
             a.roomsAvailable = 20;
             HotelOption b = a;
-            b.hotel = QStringLiteral("UI Test Garden Hotel");
+            b.hotel = forReport ? QStringLiteral("Garden City Hotel") : QStringLiteral("UI Test Garden Hotel");
             b.netRate = 95;
             const int optA = ops.addOption(a);
             ops.addOption(b);
