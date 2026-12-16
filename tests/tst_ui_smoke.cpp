@@ -166,6 +166,23 @@ private slots:
         }
         QFile::remove(file);
         Database::close();
+
+        // The main computer with the network unplugged: the saved server cannot be reached, the database here can.
+        QSettings().setValue(QStringLiteral("db/host"), QStringLiteral("no-such-computer.invalid"));
+        QSettings().setValue(QStringLiteral("db/name"), qEnvironmentVariable("MERIDIAN_TEST_DB", QStringLiteral("meridian_test")));
+        QSettings().setValue(QStringLiteral("db/port"), creds.value(QStringLiteral("database/port"), 5432).toInt());
+        {
+            LoginDialog d;
+            QCOMPARE(d.settings().host, QStringLiteral("no-such-computer.invalid"));
+            for (QLineEdit *e : d.findChildren<QLineEdit *>())
+                if (e->echoMode() == QLineEdit::Password) e->setText(creds.value(QStringLiteral("staff/salma")).toString());
+                else if (e->text() == QStringLiteral("nour")) e->setText(QStringLiteral("salma"));
+            for (QPushButton *b : d.findChildren<QPushButton *>())
+                if (b->text() == QStringLiteral("Sign in")) b->click();
+            QCOMPARE(d.result(), int(QDialog::Accepted));
+        }
+        Database::close();
+        QSettings().remove(QStringLiteral("db"));
     }
 
     // Pictures of the windows shown before sign-in, and of the No access screen (for the project report).

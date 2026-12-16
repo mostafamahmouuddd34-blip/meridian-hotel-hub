@@ -135,20 +135,36 @@ void LoginDialog::trySignIn()
         return;
     }
     QApplication::setOverrideCursor(Qt::WaitCursor);
+    // Where to look, in order: the server set here; then, if it cannot be reached, the main computer's
+    // saved network address from server.ini (backup_host); then this computer itself, so the main
+    // computer (where the database runs) keeps working with no network at all.
+    QStringList hosts{c.host};
+    if (QFileInfo::exists(serverFile())) {
+        QSettings shipped(serverFile(), QSettings::IniFormat);
+        const QString backup = shipped.value(QStringLiteral("database/backup_host")).toString().trimmed();
+        if (!backup.isEmpty() && c.host == shipped.value(QStringLiteral("database/host")).toString().trimmed())
+            hosts << backup;
+    }
+    hosts << QStringLiteral("localhost");
+    hosts.removeDuplicates();
+    if (hosts.contains(QStringLiteral("127.0.0.1")) && c.host == QStringLiteral("127.0.0.1"))
+        hosts.removeAll(QStringLiteral("localhost"));
     try {
-        try {
-            Database::open(c);
-        } catch (const DomainError &) {
-            // server.ini names the main computer by its network name; if that name cannot be found,
-            // try its saved network address (backup_host) before giving up.
-            QSettings shipped(serverFile(), QSettings::IniFormat);
-            const QString backup = shipped.value(QStringLiteral("database/backup_host")).toString().trimmed();
-            if (!QFileInfo::exists(serverFile()) || backup.isEmpty() || backup == c.host
-                || c.host != shipped.value(QStringLiteral("database/host")).toString().trimmed())
-                throw;
-            ConnectionSettings b = c;
-            b.host = backup;
-            Database::open(b);
+        QString firstError;
+        for (int i = 0;; ++i) {
+            try {
+                ConnectionSettings tryHere = c;
+                tryHere.host = hosts.at(i);
+                Database::open(tryHere);
+                break;
+            } catch (const DomainError &e) {
+                if (i == 0) firstError = e.message();
+                // only "cannot reach" moves on; a wrong password or switched-off access is final
+                if (!e.message().startsWith(QLatin1String("Cannot reach")))
+                    throw;
+                if (i + 1 >= hosts.size())
+                    throw DomainError(firstError);   // report the server that was asked for
+            }
         }
         QApplication::restoreOverrideCursor();
     } catch (const DomainError &e) {
