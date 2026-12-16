@@ -129,6 +129,45 @@ private slots:
         QVERIFY(d.settings().host != QStringLiteral("192.168.1.6"));
     }
 
+    // server.ini names the main computer; if that name cannot be found, sign-in falls back to backup_host.
+    void signInFallsBackToBackupAddress()
+    {
+        const QString file = LoginDialog::serverFile();
+        QVERIFY(!QFileInfo::exists(file));
+        QSettings creds(QStringLiteral(MERIDIAN_DEV_CREDENTIALS), QSettings::IniFormat);
+        {
+            QSettings ini(file, QSettings::IniFormat);
+            ini.setValue(QStringLiteral("database/host"), QStringLiteral("no-such-computer.invalid"));
+            ini.setValue(QStringLiteral("database/backup_host"), QStringLiteral("localhost"));
+            ini.setValue(QStringLiteral("database/port"), creds.value(QStringLiteral("database/port"), 5432).toInt());
+            ini.setValue(QStringLiteral("database/name"), qEnvironmentVariable("MERIDIAN_TEST_DB", QStringLiteral("meridian_test")));
+        }
+        {
+            LoginDialog d;
+            const auto edits = d.findChildren<QLineEdit *>();
+            QLineEdit *user = nullptr, *password = nullptr;
+            for (QLineEdit *e : edits) {
+                if (e->echoMode() == QLineEdit::Password) password = e;
+                else if (!user) user = e;
+            }
+            QVERIFY(user && password);
+            user->setText(QStringLiteral("nour"));
+            password->setText(creds.value(QStringLiteral("staff/nour")).toString());
+            QPushButton *signIn = nullptr;
+            for (QPushButton *b : d.findChildren<QPushButton *>())
+                if (b->text() == QStringLiteral("Sign in")) signIn = b;
+            QVERIFY(signIn);
+            signIn->click();
+            QCOMPARE(d.result(), int(QDialog::Accepted));
+        }
+        {
+            QSettings ini(file, QSettings::IniFormat);   // the name stays the first choice
+            QCOMPARE(ini.value(QStringLiteral("database/host")).toString(), QStringLiteral("no-such-computer.invalid"));
+        }
+        QFile::remove(file);
+        Database::close();
+    }
+
     // Pictures of the windows shown before sign-in, and of the No access screen (for the project report).
     void signInWindowsAndNoAccess()
     {

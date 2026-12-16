@@ -54,9 +54,10 @@ $ip = (Get-NetIPAddress -AddressFamily IPv4 | Where-Object {
       } | Sort-Object InterfaceMetric | Select-Object -First 1).IPAddress
 if ($ip) {
     Set-Content -Path "$zipStage\server.ini" -Encoding ascii -Value @(
-        '; Where the shared Sobih Operation database is: the main office computer.',
-        '; If that computer gets a new address, change host= below (or press Ctrl+Shift+S on the sign-in screen).',
-        '[database]', "host=$ip", 'port=5432', 'name=meridian')
+        '; Where the shared Sobih Operation database is: the main office computer, found by its network name.',
+        '; backup_host is its network address, tried only if the name cannot be found.',
+        '; To use another computer, change host= below (or press Ctrl+Shift+S on the sign-in screen).',
+        '[database]', "host=$env:COMPUTERNAME", "backup_host=$ip", 'port=5432', 'name=meridian')
     Set-Content -Path "$zipStage\Add desktop icon.cmd" -Encoding ascii -Value @(
         '@echo off',
         'rem Creates a "Sobih Operation" icon on this computer''s desktop.',
@@ -69,7 +70,7 @@ if ($ip) {
     # a copy on the desktop, ready to send to the other office computers
     $desktopZip = Join-Path ([Environment]::GetFolderPath('Desktop')) (Split-Path $officeZip -Leaf)
     Copy-Item $officeZip $desktopZip -Force
-    Write-Host "Office zip: $officeZip (database at $ip), copy on desktop: $desktopZip"
+    Write-Host "Office zip: $officeZip (database at $env:COMPUTERNAME, backup $ip), copy on desktop: $desktopZip"
 }
 Remove-Item (Split-Path $zipStage) -Recurse -Force
 

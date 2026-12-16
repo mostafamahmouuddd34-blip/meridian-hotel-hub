@@ -136,7 +136,20 @@ void LoginDialog::trySignIn()
     }
     QApplication::setOverrideCursor(Qt::WaitCursor);
     try {
-        Database::open(c);
+        try {
+            Database::open(c);
+        } catch (const DomainError &) {
+            // server.ini names the main computer by its network name; if that name cannot be found,
+            // try its saved network address (backup_host) before giving up.
+            QSettings shipped(serverFile(), QSettings::IniFormat);
+            const QString backup = shipped.value(QStringLiteral("database/backup_host")).toString().trimmed();
+            if (!QFileInfo::exists(serverFile()) || backup.isEmpty() || backup == c.host
+                || c.host != shipped.value(QStringLiteral("database/host")).toString().trimmed())
+                throw;
+            ConnectionSettings b = c;
+            b.host = backup;
+            Database::open(b);
+        }
         QApplication::restoreOverrideCursor();
     } catch (const DomainError &e) {
         QApplication::restoreOverrideCursor();

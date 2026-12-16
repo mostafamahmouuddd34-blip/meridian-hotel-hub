@@ -90,9 +90,9 @@ Sample data only. Companies, hotels, people and GTBeds references are fictional.
 
 ## Using Sobih Operation on other office computers
 The database runs on the main computer (this one); the other computers connect to it over the office network.
-1. On the main computer run `scripts\package.ps1`. It also makes `D:\Builds\MeridianHub\package\Sobih-Operation-for-office-computers.zip` (and a copy on the desktop), whose `server.ini` holds this computer's network address.
+1. On the main computer run `scripts\package.ps1`. It also makes `D:\Builds\MeridianHub\package\Sobih-Operation-for-office-computers.zip` (and a copy on the desktop), whose `server.ini` names this computer by its network name (with its network address as a backup).
 2. Copy that zip to the other computer, right-click it, choose **Extract All**, and pick a folder such as `C:\SobihOperation`.
 3. In the extracted folder double-click **Add desktop icon.cmd**, then open Sobih Operation from the desktop icon and sign in.
-The main computer must be switched on, with the database running, while others work. If its network address changes, edit `host=` in `server.ini` (or press Ctrl+Shift+S on the sign-in screen).
+The main computer must be switched on, with the database running, while others work. Office computers find it by its network name; if that fails they try the saved address. To point them elsewhere, edit `host=` in `server.ini` (or press Ctrl+Shift+S on the sign-in screen).
 Network access is limited to the 192.168.1.x office network (PostgreSQL `pg_hba.conf` and the Windows Firewall rule "Meridian database (office network)"); the `postgres` admin account cannot sign in from the network.
 The database runs as the Windows service **MeridianPostgreSQL** (starts automatically with Windows, restarts itself if it stops).
